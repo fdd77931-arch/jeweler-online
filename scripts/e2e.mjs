@@ -283,6 +283,11 @@ async function runScenario() {
     null,
     { timeout: 8000 },
   );
+  await guest.waitForFunction(
+    () => [...document.querySelectorAll('.feed-item__copy p')].some((node) => node.textContent?.includes('购入了')),
+    null,
+    { timeout: 8000 },
+  );
   const feedOnGuest = await guest.locator('.feed').innerText();
   if (!feedOnGuest.includes('购入了')) throw new Error('Purchase did not synchronize to guest');
 
@@ -303,6 +308,10 @@ async function runScenario() {
   );
 
   // Share a chat message and confirm it appears live on both screens.
+  await host.locator('.topbar-chat').click();
+  await guest.locator('.topbar-chat').click();
+  await host.waitForSelector('.side-panel.is-open');
+  await guest.waitForSelector('.side-panel.is-open');
   await host.locator('.side-tab').filter({ hasText: '闲谈' }).click();
   await guest.locator('.side-tab').filter({ hasText: '闲谈' }).click();
   const message = '今晚的宝石，我全都要。';
@@ -320,6 +329,8 @@ async function runScenario() {
   await guest.waitForSelector('.board', { timeout: 15000 });
   const gateCount = await guest.locator('.gate').count();
   if (gateCount > 0) throw new Error('Reloaded guest was sent back to the invite gate');
+  await guest.locator('.topbar-chat').click();
+  await guest.waitForSelector('.side-panel.is-open');
   await guest.locator('.side-tab').filter({ hasText: '闲谈' }).click();
   await guest.waitForFunction(
     (text) => [...document.querySelectorAll('.chat-message__body p')].some((node) => node.textContent?.includes(text)),
