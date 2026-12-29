@@ -42,7 +42,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
             <span v-if="player.isBot" class="tableau__tag"><Bot :size="11" aria-hidden="true" /> 电脑</span>
             <span v-if="!player.connected" class="tableau__tag tableau__tag--offline">暂时离线</span>
           </div>
-          <p>{{ self ? '这是你正在经营的牌桌版图。' : '工匠加成、宝石与贵族对所有人公开；留牌牌面是私密信息。' }}</p>
+          <p>{{ self ? '这是你正在经营的牌桌版图。' : '奖励、宝石与贵族对所有人公开；留牌牌面是私密信息。' }}</p>
         </div>
         <div class="tableau__score">
           <span class="tableau__score-label">声望</span>
@@ -73,7 +73,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
       <div class="tableau__grid">
         <section class="tableau__block">
           <header class="tableau__block-title">
-            <span><Sparkles :size="14" :stroke-width="1.5" aria-hidden="true" /> 永久工匠加成</span>
+            <span><Sparkles :size="14" :stroke-width="1.5" aria-hidden="true" /> 永久奖励</span>
             <small>每次购买都会自动抵扣</small>
           </header>
           <div class="tableau__gems">
@@ -112,7 +112,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
           <div v-if="player.nobles.length" class="tableau__nobles">
             <NobleCard v-for="noble in player.nobles" :key="noble.id" :noble="noble" quiet />
           </div>
-          <p v-else class="tableau__empty">还没有贵族来访。集齐永久工匠加成，他们会不请自来。</p>
+          <p v-else class="tableau__empty">还没有贵族来访。集齐永久奖励，他们会不请自来。</p>
         </section>
 
         <section class="tableau__block tableau__block--full">
@@ -123,7 +123,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
           <div v-if="player.purchased.length" class="tableau__cards">
             <GameCard v-for="card in player.purchased" :key="card.id" :card="card" mini :interactive="false" />
           </div>
-          <p v-else class="tableau__empty">还没有购得发展卡。第一张工匠卡，往往决定整晚的节奏。</p>
+          <p v-else class="tableau__empty">还没有购得发展卡。第一张发展卡，往往决定整晚的节奏。</p>
         </section>
 
         <section class="tableau__block tableau__block--full">
@@ -426,7 +426,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 .tableau__back {
   display: flex;
   width: 70px;
-  aspect-ratio: 1.44;
+  aspect-ratio: 0.72;
   flex-direction: column;
   align-items: center;
   justify-content: center;

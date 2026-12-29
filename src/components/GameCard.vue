@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import type { Card } from '@shared/types';
 import GemIcon from './GemIcon.vue';
 import { GEM_META, GEM_ORDER, ROMAN } from '@/lib/ui';
+import { cardArtwork } from '@/lib/art';
 
 const props = withDefaults(
   defineProps<{
@@ -25,17 +26,19 @@ const props = withDefaults(
 const emit = defineEmits<{ click: [] }>();
 
 const meta = computed(() => GEM_META[props.card.bonus]);
+const artwork = computed(() => cardArtwork(props.card.bonus, props.card.tier));
 const costParts = computed(() =>
   GEM_ORDER.filter((color) => (props.card.cost[color] ?? 0) > 0).map(
     (color) => `${(props.card.cost[color] ?? 0) + ' 枚' + GEM_META[color].label}`,
   ),
 );
 const label = computed(() => {
-  const type = props.mini ? '留牌' : '市场卡牌';
-  return `${type}：${meta.value.label}，${props.card.tier} 级，${props.card.points} 分，费用 ${costParts.value.join('、') || '免费'}`;
+  const prefix = props.mini ? '留牌' : '市场发展卡';
+  return `${prefix}：${meta.value.label}主题，${props.card.tier} 级，${props.card.points} 分，费用 ${
+    costParts.value.join('、') || '免费'
+  }`;
 });
-
-const cardStyle = computed(() => ({
+const style = computed(() => ({
   '--gem-accent': meta.value.accent,
   '--gem-light': meta.value.light,
 }));
@@ -58,80 +61,86 @@ function onClick(): void {
         'is-clickable': interactive,
       },
     ]"
-    :style="cardStyle"
+    :style="style"
     :type="interactive ? 'button' : undefined"
     :aria-label="label"
     :aria-pressed="interactive ? selected : undefined"
     @click="interactive && onClick()"
   >
-    <span class="gem-card" :class="[`gem-card--${meta.code}`, { 'gem-card--mini': mini }]">
-    <template v-if="mini">
-      <span class="gem-card__mini-gem">
-        <GemIcon :color="card.bonus" size="20" />
-      </span>
-      <span class="gem-card__mini-copy">
-        <span class="gem-card__mini-name">{{ meta.label }}</span>
-        <span class="gem-card__mini-tier">TIER {{ ROMAN[card.tier] }}</span>
-      </span>
-      <span class="gem-card__mini-points">
-        <template v-if="card.points > 0">{{ card.points }}<small>分</small></template>
-        <template v-else>·</template>
-      </span>
-    </template>
-
-    <template v-else>
-      <span class="gem-card__aura" aria-hidden="true"></span>
-      <span class="gem-card__watermark" aria-hidden="true">
-        <GemIcon :color="card.bonus" size="9.2em" />
-      </span>
-      <span class="gem-card__top">
-        <span class="gem-card__bonus">
-          <GemIcon :color="card.bonus" size="1.75em" />
-          <span class="gem-card__bonus-copy">
-            <span class="gem-card__bonus-en">{{ meta.english }}</span>
-            <span class="gem-card__bonus-cn">{{ meta.label }}</span>
-          </span>
+    <span class="art-card" :class="[`art-card--${meta.code}`, { 'art-card--mini': mini }]">
+      <template v-if="mini">
+        <span class="art-card__mini-art">
+          <img :src="artwork.src" alt="" loading="lazy" decoding="async" draggable="false" />
         </span>
-        <span v-if="card.points > 0" class="gem-card__points">
+        <span class="art-card__mini-copy">
+          <b>{{ meta.label }}</b>
+          <small>{{ ROMAN[card.tier] }} 级发展卡</small>
+        </span>
+        <span v-if="card.points > 0" class="art-card__mini-points">
           <b>{{ card.points }}</b>
           <small>分</small>
         </span>
-        <span v-else class="gem-card__zero-tier">{{ ROMAN[card.tier] }}</span>
-      </span>
+      </template>
 
-      <span class="gem-card__body">
-        <span class="gem-card__title">{{ meta.label }}工匠</span>
-        <span class="gem-card__subtitle">Tier {{ ROMAN[card.tier] }} · Atelier</span>
-      </span>
+      <template v-else>
+        <span class="art-card__media">
+          <img :src="artwork.src" alt="" loading="lazy" decoding="async" draggable="false" />
+        </span>
+        <span class="art-card__shade" aria-hidden="true"></span>
+        <span class="art-card__frame" aria-hidden="true"></span>
+        <span class="art-card__grain" aria-hidden="true"></span>
 
-      <span class="gem-card__cost" aria-hidden="true">
-        <span v-for="color in GEM_ORDER" :key="color">
-          <span v-if="(card.cost[color] ?? 0) > 0" class="gem-card__cost-chip">
-            <GemIcon :color="color" size="1.14em" />
+        <span v-if="card.points > 0" class="art-card__points">
+          <b>{{ card.points }}</b>
+        </span>
+        <span class="art-card__bonus">
+          <GemIcon :color="card.bonus" size="2.15em" />
+        </span>
+
+        <span class="art-card__cost" aria-hidden="true">
+          <span
+            v-for="color in GEM_ORDER"
+            v-show="(card.cost[color] ?? 0) > 0"
+            :key="color"
+            class="art-card__token"
+            :style="{ '--token-accent': GEM_META[color].accent, '--token-light': GEM_META[color].light }"
+          >
             <b>{{ card.cost[color] }}</b>
+            <GemIcon :color="color" size="0.62em" />
           </span>
         </span>
-      </span>
-      <span class="gem-card__shine" aria-hidden="true"></span>
-    </template>
+
+        <span class="art-card__tier" aria-hidden="true">
+          <i v-for="dot in 3" :key="dot" :class="{ 'is-filled': dot <= card.tier }"></i>
+        </span>
+        <span class="art-card__shine" aria-hidden="true"></span>
+      </template>
     </span>
   </component>
 </template>
 
 <style scoped>
 .gem-card-hit {
+  --gem-accent: #e2b46a;
+  --gem-light: #ffe2a9;
   position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 0.72;
   padding: 0;
   border: 0;
-  border-radius: clamp(10px, 2.2cqw, 17px);
+  border-radius: 13px;
   color: inherit;
   font: inherit;
   text-align: left;
   background: none;
   container-type: inline-size;
   appearance: none;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gem-card-hit--mini {
+  aspect-ratio: auto;
 }
 
 .gem-card-hit.is-clickable {
@@ -143,352 +152,423 @@ function onClick(): void {
   outline-offset: 3px;
 }
 
-.gem-card-hit.is-clickable:hover .gem-card {
-  z-index: 2;
-  border-color: color-mix(in srgb, var(--gem-accent) 68%, #fff 8%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 15px 32px rgba(0, 0, 0, 0.38),
-    0 0 0 1px color-mix(in srgb, var(--gem-accent) 22%, transparent);
+.gem-card-hit.is-clickable:hover {
+  z-index: 4;
   transform: translateY(-3px);
 }
 
-.gem-card-hit.is-clickable:active .gem-card {
-  transform: translateY(-1px) scale(0.992);
-}
-
-.gem-card-hit.is-selected .gem-card {
-  border-color: var(--gem-light);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--gem-accent) 60%, transparent),
-    0 16px 32px rgba(0, 0, 0, 0.38);
+.gem-card-hit.is-selected {
+  z-index: 3;
   transform: translateY(-3px);
 }
 
-.gem-card-hit.is-dimmed .gem-card {
+.gem-card-hit.is-dimmed {
   filter: saturate(0.68) brightness(0.8);
 }
 
-.gem-card-hit.is-quiet .gem-card {
+.gem-card-hit.is-quiet {
   pointer-events: none;
 }
 
-.gem-card {
+.art-card {
   --gem-accent: #e2b46a;
   --gem-light: #ffe2a9;
-  position: relative;
-  display: flex;
-  width: 100%;
-  aspect-ratio: 1.44;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0.95em;
-  border: 1px solid color-mix(in srgb, var(--gem-accent) 33%, rgba(255, 255, 255, 0.08));
-  border-radius: clamp(10px, 2.2cqw, 17px);
-  color: #f4eddf;
-  font-family: "Manrope Variable", "Manrope", "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 5.2cqw;
-  line-height: 1.2;
-  text-align: left;
-  text-decoration: none;
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--gem-accent) 30%, transparent), transparent 52%),
-    radial-gradient(90% 100% at 0% 100%, rgba(0, 0, 0, 0.28), transparent 62%),
-    linear-gradient(148deg, #182c23 0%, #0c1a14 54%, #07110d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 10px 24px rgba(0, 0, 0, 0.25);
-  isolation: isolate;
-  transition:
-    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    filter 220ms ease;
-  appearance: none;
-}
-
-.gem-card::after {
   position: absolute;
-  top: 0;
-  left: 12%;
-  width: 56%;
-  height: 1px;
-  content: "";
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gem-accent) 85%, #fff), transparent);
-  opacity: 0.65;
-}
-
-.gem-card__aura {
-  position: absolute;
-  top: -30%;
-  right: -26%;
-  width: 60%;
-  aspect-ratio: 1;
-  border-radius: 999px;
-  background: var(--gem-accent);
-  filter: blur(30px);
-  opacity: 0.14;
-  z-index: -1;
-}
-
-.gem-card__watermark {
-  position: absolute;
-  right: -0.3em;
-  bottom: 0.25em;
   display: block;
-  opacity: 0.13;
-  transform: rotate(12deg);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.gem-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5em;
-}
-
-.gem-card__bonus {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.46em;
-}
-
-.gem-card__bonus-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.16em;
-  line-height: 1;
-}
-
-.gem-card__bonus-en {
   overflow: hidden;
-  max-width: 8.5em;
-  color: color-mix(in srgb, var(--gem-light) 76%, #fff);
-  font-size: 0.62em;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
+  inset: 0;
+  border: 1px solid rgba(228, 197, 143, 0.5);
+  border-radius: 13px;
+  color: #f7eedf;
+  font-family: "Manrope Variable", "Manrope", "PingFang SC", sans-serif;
+  font-size: 5.65cqw;
+  line-height: 1.2;
+  background:
+    radial-gradient(circle at 80% 12%, color-mix(in srgb, var(--gem-accent) 32%, transparent), transparent 46%),
+    linear-gradient(155deg, #243327, #0a1510 70%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.42);
+  transition:
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+  isolation: isolate;
 }
 
-.gem-card__bonus-cn {
-  color: rgba(248, 241, 227, 0.86);
-  font-size: 0.84em;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
+.gem-card-hit.is-clickable:hover .art-card,
+.gem-card-hit.is-selected .art-card {
+  border-color: color-mix(in srgb, var(--gem-light) 78%, #fff 12%);
+  box-shadow:
+    0 19px 36px rgba(0, 0, 0, 0.4),
+    0 0 0 1px color-mix(in srgb, var(--gem-light) 28%, transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.42);
 }
 
-.gem-card__points {
-  display: flex;
-  flex: none;
-  align-items: baseline;
-  gap: 0.15em;
-  color: #f7e5c1;
+.gem-card-hit.is-selected .art-card {
+  box-shadow:
+    0 19px 36px rgba(0, 0, 0, 0.4),
+    0 0 0 2px color-mix(in srgb, var(--gem-light) 72%, transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.42);
+}
+
+.art-card__media,
+.art-card__shade,
+.art-card__frame,
+.art-card__grain {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.art-card__media {
+  z-index: -3;
+  inset: 0;
+}
+
+.art-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95) contrast(1.05) brightness(0.95);
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 500ms ease;
+}
+
+.gem-card-hit.is-clickable:hover .art-card__media img {
+  filter: saturate(1.04) contrast(1.06) brightness(1);
+  transform: scale(1.035);
+}
+
+.art-card__shade {
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 9, 6, 0.72) 0%, rgba(4, 10, 7, 0.06) 30%, rgba(4, 10, 7, 0.08) 56%, rgba(3, 8, 5, 0.88) 100%),
+    radial-gradient(circle at 86% 15%, color-mix(in srgb, var(--gem-accent) 23%, transparent), transparent 37%),
+    radial-gradient(ellipse at 14% 88%, color-mix(in srgb, var(--gem-accent) 14%, transparent), transparent 48%);
+}
+
+.art-card__frame {
+  z-index: 4;
+  inset: 0.55em;
+  border: 1px solid rgba(244, 221, 182, 0.68);
+  border-radius: 0.62em;
+  box-shadow:
+    inset 0 0 0 0.12em rgba(5, 13, 9, 0.28),
+    0 0 0 1px rgba(4, 9, 7, 0.35);
+}
+
+.art-card__frame::before {
+  position: absolute;
+  inset: 0.22em;
+  border: 1px solid rgba(234, 199, 140, 0.24);
+  border-radius: 0.38em;
+  content: "";
+}
+
+.art-card__grain {
+  z-index: 5;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.art-card__points {
+  position: absolute;
+  z-index: 7;
+  top: 0.63em;
+  left: 0.63em;
+  display: grid;
+  width: 3.45em;
+  height: 3.75em;
+  place-items: center;
+  padding-bottom: 0.25em;
+  border: 1px solid rgba(246, 223, 183, 0.85);
+  border-radius: 0.67em 0.67em 1.9em 1.9em;
+  color: #fff5e2;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.23), transparent 30%),
+    linear-gradient(160deg, #3b291b 0%, #1c140d 50%, #0a0c09 100%);
+  box-shadow:
+    0 0.28em 0.62em rgba(0, 0, 0, 0.45),
+    inset 0 0 0 0.18em rgba(0, 0, 0, 0.3),
+    0 0 0 0.06em rgba(0, 0, 0, 0.42);
+  text-shadow: 0 0.08em 0.2em rgba(0, 0, 0, 0.55);
+}
+
+.art-card__points::after {
+  position: absolute;
+  bottom: 0.28em;
+  width: 0.38em;
+  height: 0.38em;
+  border: 1px solid rgba(236, 199, 138, 0.65);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.art-card__points b {
   font-family: "Cormorant Garamond", Georgia, serif;
-  line-height: 0.8;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
-}
-
-.gem-card__points b {
-  font-size: 2.7em;
+  font-size: 3.05em;
   font-weight: 600;
   letter-spacing: -0.04em;
+  line-height: 0.82;
 }
 
-.gem-card__points small {
-  color: rgba(243, 226, 194, 0.64);
-  font-family: "Manrope Variable", "PingFang SC", sans-serif;
-  font-size: 0.62em;
-  font-weight: 600;
-}
-
-.gem-card__zero-tier {
-  display: grid;
-  width: 1.8em;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--gem-accent) 34%, transparent);
-  border-radius: 50%;
-  color: color-mix(in srgb, var(--gem-light) 72%, transparent);
-  font-family: "Cormorant Garamond", serif;
-  font-size: 0.85em;
-  font-weight: 600;
-}
-
-.gem-card__body {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.3em;
-  padding: 0.15em 0 0.4em;
-}
-
-.gem-card__title {
-  overflow: hidden;
-  color: #fbf3e4;
-  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
-  font-size: 1.55em;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-  text-overflow: ellipsis;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.26);
-  white-space: nowrap;
-}
-
-.gem-card__subtitle {
-  color: rgba(237, 223, 198, 0.45);
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.gem-card__cost {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  min-height: 1.55em;
-}
-
-.gem-card__cost > span {
-  display: contents;
-}
-
-.gem-card__cost-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.24em;
-  padding: 0.18em 0.46em 0.18em 0.32em;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 999px;
-  color: #f4ead9;
-  font-size: 0.84em;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  line-height: 1;
-  background: rgba(2, 10, 7, 0.48);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-.gem-card__cost-chip b {
-  font-weight: 700;
-}
-
-.gem-card__shine {
+.art-card__bonus {
   position: absolute;
-  top: -80%;
-  left: -65%;
-  width: 46%;
-  height: 260%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transform: rotate(24deg) translateX(-20%);
+  z-index: 7;
+  top: 0.63em;
+  right: 0.63em;
+  display: grid;
+  width: 3.45em;
+  height: 3.45em;
+  place-items: center;
+  border: 1px solid rgba(247, 218, 170, 0.9);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.37), transparent 28%),
+    radial-gradient(circle at 52% 55%, color-mix(in srgb, var(--gem-accent) 38%, #0a1510), #07110c 74%);
+  box-shadow:
+    0 0.28em 0.62em rgba(0, 0, 0, 0.42),
+    inset 0 0 0 0.18em rgba(4, 11, 8, 0.32),
+    0 0 0 0.07em rgba(0, 0, 0, 0.35);
+}
+
+.art-card__bonus::before {
+  position: absolute;
+  inset: 0.3em;
+  border: 1px solid rgba(239, 202, 140, 0.32);
+  border-radius: 50%;
+  content: "";
+}
+
+.art-card__cost {
+  position: absolute;
+  z-index: 8;
+  bottom: 0.78em;
+  left: 0.7em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18em;
+}
+
+.art-card__token {
+  --token-accent: #e2b46a;
+  --token-light: #ffe2a9;
+  position: relative;
+  display: grid;
+  width: 2.08em;
+  height: 2.08em;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--token-light) 62%, rgba(255, 255, 255, 0.2));
+  border-radius: 50%;
+  color: #fff9eb;
+  background:
+    radial-gradient(circle at 32% 23%, rgba(255, 255, 255, 0.5), transparent 27%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--token-accent) 54%, #13241b), color-mix(in srgb, var(--token-accent) 22%, #07100c));
+  box-shadow:
+    inset 0 0 0 0.14em rgba(3, 11, 7, 0.25),
+    0 0.18em 0.36em rgba(0, 0, 0, 0.38);
+  text-shadow: 0 0.06em 0.15em rgba(0, 0, 0, 0.65);
+}
+
+.art-card__token b {
+  font-family: "Manrope Variable", "Manrope", sans-serif;
+  font-size: 1.04em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.art-card__token :deep(.gem-icon) {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.1em;
+  filter: drop-shadow(0 0.08em 0.15em rgba(0, 0, 0, 0.45));
+}
+
+.art-card__tier {
+  position: absolute;
+  z-index: 7;
+  right: 0.85em;
+  bottom: 0.76em;
+  display: flex;
+  align-items: center;
+  gap: 0.26em;
+}
+
+.art-card__tier i {
+  display: block;
+  width: 0.44em;
+  height: 0.44em;
+  border: 1px solid rgba(237, 207, 153, 0.55);
+  transform: rotate(45deg);
+  background: rgba(3, 10, 7, 0.42);
+}
+
+.art-card__tier i.is-filled {
+  border-color: rgba(247, 221, 174, 0.9);
+  background: linear-gradient(135deg, #f3d7a5, #c38f4d);
+  box-shadow: 0 0 0.3em rgba(231, 181, 102, 0.3);
+}
+
+.art-card__shine {
+  position: absolute;
+  z-index: 6;
+  top: -70%;
+  left: -60%;
+  width: 45%;
+  height: 250%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
   opacity: 0;
+  transform: rotate(22deg) translateX(-30%);
   pointer-events: none;
   transition:
     transform 650ms ease,
     opacity 250ms ease;
 }
 
-.gem-card-hit.is-clickable:hover .gem-card__shine {
+.gem-card-hit.is-clickable:hover .art-card__shine {
   opacity: 1;
-  transform: rotate(24deg) translateX(470%);
+  transform: rotate(22deg) translateX(490%);
 }
 
-/* Compact card used for reserved cards and player collections. */
-.gem-card--mini {
-  box-sizing: border-box;
+/* Gem-color grading keeps each painting recognizable while giving the card a family tint. */
+.art-card--white { --gem-accent: #f1eadc; --gem-light: #fffaf0; }
+.art-card--white .art-card__media img { filter: saturate(0.76) contrast(1.04) brightness(1.03); }
+.art-card--white .art-card__shade {
+  background:
+    linear-gradient(180deg, rgba(3, 9, 6, 0.74) 0%, rgba(7, 12, 9, 0.05) 30%, rgba(5, 9, 7, 0.08) 56%, rgba(4, 8, 6, 0.9) 100%),
+    radial-gradient(circle at 86% 15%, rgba(243, 236, 222, 0.3), transparent 37%);
+}
+
+.art-card--blue { --gem-accent: #5b91f5; --gem-light: #a8c7ff; }
+.art-card--blue .art-card__media img { filter: saturate(0.96) contrast(1.04) brightness(0.9) hue-rotate(-3deg); }
+
+.art-card--green { --gem-accent: #2cba86; --gem-light: #8ef0c4; }
+.art-card--green .art-card__media img { filter: saturate(0.98) contrast(1.05) brightness(0.93) hue-rotate(2deg); }
+
+.art-card--red { --gem-accent: #e85a6c; --gem-light: #ffa6ae; }
+.art-card--red .art-card__media img { filter: saturate(1.03) contrast(1.05) brightness(0.93) hue-rotate(-3deg); }
+
+.art-card--black { --gem-accent: #aaa1c2; --gem-light: #d9d1ea; }
+.art-card--black .art-card__media img { filter: saturate(0.76) contrast(1.08) brightness(0.82); }
+.art-card--black .art-card__shade {
+  background:
+    linear-gradient(180deg, rgba(2, 6, 4, 0.82) 0%, rgba(4, 9, 6, 0.1) 30%, rgba(4, 9, 6, 0.08) 56%, rgba(2, 7, 4, 0.94) 100%),
+    radial-gradient(circle at 86% 15%, rgba(180, 170, 206, 0.24), transparent 38%);
+}
+
+/* Compact upright card used inside collections and the reserved-card tray. */
+.gem-card-hit--mini {
+  border-radius: 9px;
+}
+
+.art-card--mini {
+  position: relative;
+  inset: auto;
   display: grid;
-  width: 100%;
-  aspect-ratio: auto;
-  min-height: 3.5rem;
+  min-height: 3.65rem;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.55rem 0.72rem;
-  border-radius: 0.72rem;
+  gap: 0.5rem;
+  padding: 0.36rem 0.55rem 0.36rem 0.38rem;
+  border: 1px solid color-mix(in srgb, var(--gem-accent) 32%, rgba(255, 255, 255, 0.08));
+  border-radius: 9px;
+  color: #f4eddf;
+  font-family: "Manrope Variable", "Manrope", "PingFang SC", sans-serif;
   font-size: 0.75rem;
+  line-height: 1.15;
   background:
-    radial-gradient(100% 160% at 100% 0%, color-mix(in srgb, var(--gem-accent) 24%, transparent), transparent 55%),
-    linear-gradient(140deg, #16271f, #08130e);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    radial-gradient(100% 150% at 100% 0%, color-mix(in srgb, var(--gem-accent) 19%, transparent), transparent 55%),
+    linear-gradient(145deg, #172a20, #08140e);
+  box-shadow:
+    0 7px 17px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.gem-card--mini::after {
-  left: 18%;
-  width: 50%;
+.art-card__mini-art {
+  display: block;
+  width: 2.25rem;
+  height: 3.05rem;
+  overflow: hidden;
+  border: 1px solid rgba(236, 208, 158, 0.45);
+  border-radius: 0.36rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-.gem-card__mini-gem {
-  display: grid;
-  width: 2.05rem;
-  height: 2.05rem;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--gem-accent) 22%, transparent);
-  border-radius: 0.62rem;
-  background: rgba(0, 0, 0, 0.22);
+.art-card__mini-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.04) brightness(0.94);
 }
 
-.gem-card__mini-copy {
+.art-card__mini-copy {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.15rem;
-  text-align: left;
+  gap: 0.2rem;
 }
 
-.gem-card__mini-name {
+.art-card__mini-copy b {
   overflow: hidden;
   color: #f7eedf;
   font-family: "Songti SC", "STSong", Georgia, serif;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.gem-card__mini-tier {
-  color: color-mix(in srgb, var(--gem-light) 50%, rgba(255, 255, 255, 0.38));
-  font-size: 0.56rem;
+.art-card__mini-copy small {
+  color: color-mix(in srgb, var(--gem-light) 48%, rgba(255, 255, 255, 0.3));
+  font-size: 0.55rem;
   font-weight: 650;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
 }
 
-.gem-card__mini-points {
+.art-card__mini-points {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
   color: #f3dfb9;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 600;
   line-height: 1;
 }
 
-.gem-card__mini-points small {
-  margin-left: 0.12rem;
-  color: rgba(243, 226, 194, 0.6);
-  font-family: "Manrope Variable", "PingFang SC", sans-serif;
-  font-size: 0.55rem;
+.art-card__mini-points b {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
   font-weight: 600;
 }
 
-.gem-card-hit--mini.is-clickable:hover .gem-card--mini {
-  transform: translateY(-2px);
+.art-card__mini-points small {
+  color: rgba(243, 226, 194, 0.54);
+  font-size: 0.55rem;
+}
+
+.gem-card-hit--mini.is-clickable:hover .art-card--mini,
+.gem-card-hit--mini.is-selected .art-card--mini {
+  border-color: color-mix(in srgb, var(--gem-light) 70%, transparent);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.3),
+    0 0 0 1px color-mix(in srgb, var(--gem-light) 26%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gem-card {
+  .gem-card-hit,
+  .art-card,
+  .art-card__media img,
+  .art-card__shine {
     transition: none;
   }
-  .gem-card__shine {
+  .art-card__shine {
     display: none;
   }
 }

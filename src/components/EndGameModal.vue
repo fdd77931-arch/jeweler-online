@@ -28,7 +28,7 @@ const headline = computed(() => {
 const subline = computed(() => {
   if (winners.value.length > 1) return '同样的声望，同样少的发展卡——这是一场势均力敌的胜利。';
   if (winners.value[0]?.isBot) return '电脑对手赢得了这一局。牌桌还在，下一局再把它赢回来。';
-  if (selfWon.value) return '贵族、工匠与每一次取舍，都在此刻为你加冕。';
+  if (selfWon.value) return '贵族、奖励与每一次取舍，都在此刻为你加冕。';
   return '牌局已经落定。握一握对手的手，下一局的故事由你重新开篇。';
 });
 const winnerScore = computed(() => winners.value[0]?.score ?? 0);

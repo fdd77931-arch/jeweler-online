@@ -839,7 +839,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="rail-note">
               <span class="rail-note__line"></span>
-              <p>点击任意一位宾客，<br />查看对方的工匠、贵族与留牌。</p>
+              <p>点击任意一位宾客，<br />查看对方的奖励、贵族与留牌。</p>
             </div>
           </aside>
 
@@ -881,7 +881,7 @@ onBeforeUnmount(() => {
                   <button
                     type="button"
                     class="deck-tile"
-                    :class="{ 'is-empty': state.deckCounts[tier] === 0 }"
+                    :class="[`deck-tile--${tier}`, { 'is-empty': state.deckCounts[tier] === 0 }]"
                     :disabled="state.deckCounts[tier] === 0"
                     :aria-label="`${tier} 级牌堆，余 ${state.deckCounts[tier]} 张，点击秘密预留`"
                     @click="openDeck(tier)"
@@ -889,7 +889,7 @@ onBeforeUnmount(() => {
                     <span class="deck-tile__stack deck-tile__stack--back" aria-hidden="true"></span>
                     <span class="deck-tile__stack deck-tile__stack--mid" aria-hidden="true"></span>
                     <span class="deck-tile__cover">
-                      <span class="deck-tile__topline">Maison Jade</span>
+                      <BrandMark class="deck-tile__crest" :size="25" />
                       <span class="deck-tile__roman">{{ ROMAN[tier] }}</span>
                       <span class="deck-tile__label">{{ state.deckCounts[tier] > 0 ? '秘密预留' : '牌堆已空' }}</span>
                       <span class="deck-tile__count">余 {{ state.deckCounts[tier] }} 张</span>
@@ -909,6 +909,7 @@ onBeforeUnmount(() => {
               </div>
             </section>
 
+            <div class="board__bottom">
             <section v-if="me" class="reserved-zone">
               <div class="section-label section-label--inline">
                 <span><Lock :size="13" :stroke-width="1.5" aria-hidden="true" /> 我的留牌</span>
@@ -994,6 +995,7 @@ onBeforeUnmount(() => {
                 </div>
               </div>
             </section>
+            </div>
           </section>
 
           <button
@@ -1515,6 +1517,8 @@ onBeforeUnmount(() => {
 }
 
 .table-layout {
+  --market-card-w: clamp(92px, 12vh, 128px);
+  --noble-tile-size: clamp(92px, 10.6vh, 112px);
   display: grid;
   min-height: 0;
   flex: 1;
@@ -1585,7 +1589,7 @@ onBeforeUnmount(() => {
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   overflow-y: auto;
   padding: 1px 4px 8px 2px;
   scrollbar-color: rgba(224, 188, 126, 0.28) transparent;
@@ -1683,13 +1687,20 @@ onBeforeUnmount(() => {
 }
 
 .nobles__row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 9px;
 }
 
+.nobles__row > * {
+  flex: 0 0 var(--noble-tile-size);
+  width: var(--noble-tile-size);
+}
+
 .nobles__empty {
-  grid-column: 1 / -1;
+  flex: 1 1 100% !important;
+  width: auto !important;
   padding: 12px;
   border: 1px dashed rgba(226, 194, 137, 0.15);
   border-radius: 10px;
@@ -1755,7 +1766,8 @@ onBeforeUnmount(() => {
 
 .market-tier__cards {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(5, var(--market-card-w));
+  justify-content: center;
   gap: 8px;
   min-width: 0;
 }
@@ -1764,10 +1776,10 @@ onBeforeUnmount(() => {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1.44;
+  aspect-ratio: 0.72;
   padding: 0;
   border: 0;
-  border-radius: 13px;
+  border-radius: 12px;
   background: transparent;
   cursor: pointer;
   container-type: inline-size;
@@ -1810,13 +1822,14 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4.5cqw;
+  gap: 3.4cqw;
+  padding: 5cqw 4cqw;
   color: #efd5a6;
   text-align: center;
   background:
-    repeating-linear-gradient(45deg, transparent 0 9px, rgba(228, 190, 124, 0.055) 9px 10px),
-    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(228, 190, 124, 0.045) 9px 10px),
-    radial-gradient(circle at 50% 40%, rgba(66, 137, 106, 0.55), transparent 58%),
+    repeating-linear-gradient(45deg, transparent 0 8px, rgba(228, 190, 124, 0.05) 8px 9px),
+    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(228, 190, 124, 0.04) 8px 9px),
+    radial-gradient(circle at 50% 38%, rgba(66, 137, 106, 0.52), transparent 58%),
     linear-gradient(145deg, #1a372c, #071a12);
   box-shadow:
     inset 0 0 0 5px rgba(4, 16, 11, 0.32),
@@ -1837,18 +1850,15 @@ onBeforeUnmount(() => {
   transform: translateY(-3px);
 }
 
-.deck-tile__topline {
-  color: rgba(239, 210, 166, 0.56);
-  font-size: 4.3cqw;
-  font-weight: 650;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.deck-tile__crest {
+  flex: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.28));
 }
 
 .deck-tile__roman {
   font-family: var(--font-serif);
-  font-size: 18cqw;
+  font-size: 23cqw;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 0.8;
@@ -1856,17 +1866,18 @@ onBeforeUnmount(() => {
 
 .deck-tile__label {
   color: rgba(240, 213, 169, 0.66);
-  font-size: 5.2cqw;
+  font-size: 5.4cqw;
   font-weight: 550;
   letter-spacing: 0.07em;
   white-space: nowrap;
 }
 
 .deck-tile__count {
-  padding-top: 2.9cqw;
+  width: 66%;
+  padding-top: 2.5cqw;
   border-top: 1px solid rgba(230, 199, 144, 0.14);
   color: rgba(236, 207, 162, 0.39);
-  font-size: 4.7cqw;
+  font-size: 4.6cqw;
   font-weight: 550;
   letter-spacing: 0.07em;
   white-space: nowrap;
@@ -1878,9 +1889,34 @@ onBeforeUnmount(() => {
   opacity: 0.48;
 }
 
+.deck-tile--2 .deck-tile__cover {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 8px, rgba(180, 210, 230, 0.05) 8px 9px),
+    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(180, 210, 230, 0.04) 8px 9px),
+    radial-gradient(circle at 50% 38%, rgba(55, 106, 134, 0.55), transparent 58%),
+    linear-gradient(145deg, #183445, #071822);
+}
+
+.deck-tile--2 .deck-tile__stack {
+  background: linear-gradient(145deg, #1a3544, #071822);
+}
+
+.deck-tile--3 .deck-tile__cover {
+  border-color: rgba(236, 196, 130, 0.58);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 8px, rgba(240, 204, 146, 0.055) 8px 9px),
+    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(240, 204, 146, 0.045) 8px 9px),
+    radial-gradient(circle at 50% 38%, rgba(137, 64, 58, 0.62), transparent 58%),
+    linear-gradient(145deg, #3a211f, #170b0a);
+}
+
+.deck-tile--3 .deck-tile__stack {
+  background: linear-gradient(145deg, #38201e, #160b0a);
+}
+
 .market-empty {
   display: grid;
-  aspect-ratio: 1.44;
+  aspect-ratio: 0.72;
   place-items: center;
   border: 1px dashed rgba(228, 196, 142, 0.11);
   border-radius: 12px;
@@ -1888,6 +1924,19 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.012);
   font-size: 9px;
   letter-spacing: 0.1em;
+}
+
+.board__bottom {
+  display: grid;
+  min-width: 0;
+  flex: none;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.board__bottom > * {
+  min-width: 0;
 }
 
 .market-empty span {
@@ -1909,6 +1958,16 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
+}
+
+.board__bottom .reserved-zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.board__bottom .bank {
+  align-self: end;
 }
 
 .reserved-empty {
@@ -2827,6 +2886,8 @@ onBeforeUnmount(() => {
 
   .nobles__row {
     display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
     padding: 3px 2px 6px;
     scrollbar-width: none;
@@ -2836,9 +2897,9 @@ onBeforeUnmount(() => {
     display: none;
   }
 
-  .nobles__row :deep(.noble-card) {
-    width: 152px;
-    flex: none;
+  .nobles__row > * {
+    width: 132px;
+    flex: 0 0 132px;
   }
 
   .section-label small {
@@ -2890,8 +2951,13 @@ onBeforeUnmount(() => {
   }
 
   .market-tier__cards > * {
-    flex: 0 0 132px;
+    flex: 0 0 126px;
     scroll-snap-align: start;
+  }
+
+  .board__bottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
 
   .market {
@@ -3001,17 +3067,14 @@ onBeforeUnmount(() => {
     font-size: 4.8cqw;
   }
 
-  .deck-tile__topline {
-    display: none;
-  }
-
   .deck-tile__count {
     padding-top: 2.2cqw;
     font-size: 4.6cqw;
   }
 
-  .nobles__row :deep(.noble-card) {
-    width: 143px;
+  .nobles__row > * {
+    width: 122px;
+    flex: 0 0 122px;
   }
 
   .reserved-zone {
@@ -3022,32 +3085,30 @@ onBeforeUnmount(() => {
     gap: 5px;
   }
 
-  .reserved-zone__cards :deep(.gem-card--mini) {
+  .reserved-zone__cards :deep(.art-card--mini) {
     min-height: 3.1rem;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.36rem;
-    padding: 0.45rem 0.48rem;
+    gap: 0.34rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.3rem;
   }
 
-  .reserved-zone__cards :deep(.gem-card__mini-gem) {
-    width: 1.7rem;
-    height: 1.7rem;
+  .reserved-zone__cards :deep(.art-card__mini-art) {
+    width: 1.85rem;
+    height: 2.5rem;
   }
 
-  .reserved-zone__cards :deep(.gem-card__mini-gem svg) {
-    width: 16px;
-    height: 16px;
+  .reserved-zone__cards :deep(.art-card__mini-copy) {
+    gap: 0.14rem;
   }
 
-  .reserved-zone__cards :deep(.gem-card__mini-name) {
-    font-size: 0.78rem;
+  .reserved-zone__cards :deep(.art-card__mini-copy b) {
+    font-size: 0.74rem;
   }
 
-  .reserved-zone__cards :deep(.gem-card__mini-tier) {
-    font-size: 0.48rem;
+  .reserved-zone__cards :deep(.art-card__mini-copy small) {
+    font-size: 0.46rem;
   }
 
-  .reserved-zone__cards :deep(.gem-card__mini-points) {
+  .reserved-zone__cards :deep(.art-card__mini-points) {
     display: none;
   }
 

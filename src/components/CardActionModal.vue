@@ -8,6 +8,7 @@ import GemIcon from './GemIcon.vue';
 import ModalShell from './ModalShell.vue';
 import { GEM_LABELS } from '@shared/engine';
 import { GEM_META, GEM_ORDER, ROMAN } from '@/lib/ui';
+import { cardArtwork } from '@/lib/art';
 
 const props = defineProps<{
   open: boolean;
@@ -29,10 +30,11 @@ const emit = defineEmits<{
 
 const confirmingReserve = ref(false);
 const hasCard = computed(() => !!props.card);
+const artwork = computed(() => (props.card ? cardArtwork(props.card.bonus, props.card.tier) : null));
 const title = computed(() => {
   if (props.mode === 'deck') return '秘密预留一张牌';
   if (!props.card) return '';
-  return `${GEM_META[props.card.bonus].label}工匠`;
+  return `${GEM_META[props.card.bonus].label}发展卡`;
 });
 const eyebrow = computed(() => {
   if (props.mode === 'deck') return `Tier ${ROMAN[props.tier ?? 1]} · Blind Reserve`;
@@ -148,6 +150,10 @@ function close(): void {
             <Lock :size="12" :stroke-width="1.7" aria-hidden="true" />
             只有你能看到这张留牌
           </span>
+          <p v-if="artwork" class="card-action__credit">
+            <span>{{ artwork.title }}</span>
+            {{ artwork.artist }}<template v-if="artwork.date">，{{ artwork.date }}</template> · The Met 公有领域
+          </p>
         </div>
 
         <div class="card-action__details">
@@ -156,9 +162,9 @@ function close(): void {
               <GemIcon :color="card.bonus" size="27" />
             </span>
             <div>
-              <h3>{{ GEM_META[card.bonus].label }}工匠</h3>
+              <h3>{{ GEM_META[card.bonus].label }}发展卡</h3>
               <p>
-                购得后获得 <b>1 枚{{ GEM_META[card.bonus].label }}永久加成</b>
+                购得后获得 <b>1 枚{{ GEM_META[card.bonus].label }}永久奖励</b>
                 <template v-if="card.points > 0">与 <b>{{ card.points }} 分</b></template>。
               </p>
             </div>
@@ -181,7 +187,7 @@ function close(): void {
                 </span>
                 <span class="pay-ledger__math">
                   <span class="pay-ledger__cost">{{ row.required }}</span>
-                  <span v-if="row.discount > 0" class="pay-ledger__discount">−{{ row.discount }} 工匠</span>
+                  <span v-if="row.discount > 0" class="pay-ledger__discount">−{{ row.discount }} 奖励</span>
                   <span class="pay-ledger__arrow">→</span>
                   <span v-if="row.fromTokens > 0" class="pay-ledger__pay">
                     {{ row.fromTokens }} 枚
@@ -194,7 +200,7 @@ function close(): void {
               </div>
             </div>
             <div v-if="player" class="pay-ledger__summary">
-              <span v-if="discountCount > 0"><ShieldCheck :size="12" :stroke-width="1.7" aria-hidden="true" /> 工匠抵扣 {{ discountCount }} 枚</span>
+              <span v-if="discountCount > 0"><ShieldCheck :size="12" :stroke-width="1.7" aria-hidden="true" /> 奖励抵扣 {{ discountCount }} 枚</span>
               <span v-if="goldUsed > 0" class="pay-ledger__summary-gold">
                 <GemIcon color="gold" size="13" /> 黄金补足 {{ goldUsed }} 枚
               </span>
@@ -224,7 +230,7 @@ function close(): void {
 
     <template v-else-if="mode === 'deck' && tier">
       <div class="deck-action">
-        <div class="deck-action__visual" aria-hidden="true">
+        <div class="deck-action__visual" :class="`deck-action__visual--${tier}`" aria-hidden="true">
           <div class="deck-fan deck-fan--back1"><span>MAISON</span></div>
           <div class="deck-fan deck-fan--back2"><span>JADE</span></div>
           <div class="deck-fan deck-fan--front">
@@ -266,21 +272,23 @@ function close(): void {
 
     <template #footer>
       <template v-if="mode === 'card'">
-        <button type="button" class="btn btn--quiet" @click="close">再想想</button>
-        <button
-          v-if="source === 'market'"
-          type="button"
-          class="btn btn--ghost"
-          :disabled="reserveDisabled"
-          @click="doReserve"
-        >
-          <Lock :size="14" :stroke-width="1.7" aria-hidden="true" />
-          预留卡牌
-        </button>
-        <button type="button" class="btn btn--primary" :disabled="buyDisabled" @click="doBuy">
-          <Crown :size="15" :stroke-width="1.7" aria-hidden="true" />
-          {{ affordable ? `购买卡牌${card?.points ? ` · +${card.points} 分` : ''}` : '宝石不足' }}
-        </button>
+        <div class="card-action__footer">
+          <button type="button" class="btn btn--quiet" @click="close">再想想</button>
+          <button
+            v-if="source === 'market'"
+            type="button"
+            class="btn btn--ghost"
+            :disabled="reserveDisabled"
+            @click="doReserve"
+          >
+            <Lock :size="14" :stroke-width="1.7" aria-hidden="true" />
+            预留卡牌
+          </button>
+          <button type="button" class="btn btn--primary" :disabled="buyDisabled" @click="doBuy">
+            <Crown :size="15" :stroke-width="1.7" aria-hidden="true" />
+            {{ affordable ? `购买卡牌${card?.points ? ` · +${card.points} 分` : ''}` : '宝石不足' }}
+          </button>
+        </div>
       </template>
       <template v-else>
         <button type="button" class="btn btn--quiet" @click="close">返回牌桌</button>
@@ -340,6 +348,44 @@ function close(): void {
   gap: 5px;
   color: rgba(232, 214, 181, 0.46);
   font-size: 10px;
+}
+
+.card-action__credit {
+  margin: 0 auto;
+  color: rgba(230, 212, 180, 0.36);
+  font-size: 9px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.card-action__credit span {
+  display: block;
+  overflow: hidden;
+  color: rgba(235, 218, 189, 0.58);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-style: italic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .card-action__footer {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .card-action__footer .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 10px;
+  }
+
+  .card-action__footer .btn--primary {
+    grid-column: 1 / -1;
+  }
 }
 
 .card-action__details {
@@ -554,8 +600,8 @@ function close(): void {
 
 .deck-action__visual {
   position: relative;
-  width: min(100%, 230px);
-  aspect-ratio: 1.44;
+  width: min(100%, 190px);
+  aspect-ratio: 0.72;
   margin: 0 auto;
 }
 
@@ -604,6 +650,23 @@ function close(): void {
 
 .deck-fan--front {
   z-index: 2;
+}
+
+.deck-action__visual--2 .deck-fan {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(190, 218, 238, 0.06) 10px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(190, 218, 238, 0.045) 10px 11px),
+    radial-gradient(circle at 50% 40%, rgba(55, 106, 134, 0.55), transparent 55%),
+    linear-gradient(145deg, #17303f, #07151f);
+}
+
+.deck-action__visual--3 .deck-fan {
+  border-color: rgba(236, 196, 130, 0.58);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(240, 204, 146, 0.06) 10px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(240, 204, 146, 0.045) 10px 11px),
+    radial-gradient(circle at 50% 40%, rgba(137, 64, 58, 0.62), transparent 55%),
+    linear-gradient(145deg, #3a211f, #170b0a);
 }
 
 .deck-fan__roman {
