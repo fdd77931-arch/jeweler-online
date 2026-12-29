@@ -13,6 +13,7 @@ const props = withDefaults(
 );
 
 const meta = computed(() => GEM_META[props.color]);
+const isOnyx = computed(() => props.color === 'black');
 const pixelSize = computed(() =>
   typeof props.size === 'number' ? `${props.size}px` : props.size,
 );
@@ -35,12 +36,12 @@ const pixelSize = computed(() =>
       </linearGradient>
     </defs>
     <path d="M22 8h56l18 29L50 104 4 37Z" fill="currentColor" />
-    <path d="M22 8h56l-9 29H31Z" fill="#fff" opacity="0.34" />
-    <path d="M22 8 4 37h27Zm56 0 18 29H69Z" fill="#fff" opacity="0.17" />
+    <path d="M22 8h56l-9 29H31Z" fill="#fff" :opacity="isOnyx ? 0.08 : 0.34" />
+    <path d="M22 8 4 37h27Zm56 0 18 29H69Z" fill="#fff" :opacity="isOnyx ? 0.04 : 0.17" />
     <path d="M31 37h38L50 104Z" fill="#000" opacity="0.16" />
-    <path d="m31 37 19 67-8-40Zm38 0L50 104l8-40Z" fill="#fff" opacity="0.16" />
+    <path d="m31 37 19 67-8-40Zm38 0L50 104l8-40Z" fill="#fff" :opacity="isOnyx ? 0.04 : 0.16" />
     <path d="M4 37h27l8 40Zm92 0H69L61 77Z" fill="#000" opacity="0.19" />
-    <path d="M22 8h56l18 29L50 104 4 37Z" fill="url(#shine)" />
+    <path d="M22 8h56l18 29L50 104 4 37Z" fill="url(#shine)" :opacity="isOnyx ? 0.16 : 1" />
     <path
       d="M22 8h56l18 29L50 104 4 37Z"
       fill="none"
@@ -49,7 +50,13 @@ const pixelSize = computed(() =>
       :stroke-width="meta.edge ? 1.8 : 1.4"
       stroke-linejoin="round"
     />
-    <path d="M31 37h38M22 8l9 29M78 8l-9 29" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1" />
+    <path
+      d="M31 37h38M22 8l9 29M78 8l-9 29"
+      fill="none"
+      stroke="#fff"
+      :stroke-opacity="isOnyx ? 0.1 : 0.25"
+      stroke-width="1"
+    />
   </svg>
 </template>
 

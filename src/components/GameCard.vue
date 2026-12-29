@@ -437,7 +437,7 @@ function onClick(): void {
 }
 
 /* Gem-color grading keeps each painting recognizable while giving the card a family tint. */
-.art-card--white { --gem-accent: #f8f3e8; --gem-light: #ffffff; }
+.art-card--white { --gem-accent: #ffffff; --gem-light: #ffffff; }
 .art-card--white .art-card__media img { filter: saturate(0.76) contrast(1.04) brightness(1.03); }
 .art-card--white .art-card__shade {
   background:
@@ -454,7 +454,7 @@ function onClick(): void {
 .art-card--red { --gem-accent: #e85a6c; --gem-light: #ffa6ae; }
 .art-card--red .art-card__media img { filter: saturate(1.03) contrast(1.05) brightness(0.93) hue-rotate(-3deg); }
 
-.art-card--black { --gem-accent: #3f4656; --gem-light: #929cb5; }
+.art-card--black { --gem-accent: #08090c; --gem-light: #252932; }
 .art-card--black .art-card__media img { filter: saturate(0.76) contrast(1.08) brightness(0.82); }
 .art-card--black .art-card__shade {
   background:
