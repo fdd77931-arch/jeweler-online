@@ -1526,12 +1526,15 @@ onBeforeUnmount(() => {
 }
 
 .table-layout {
-  --market-card-w: clamp(92px, min(9vw, 11.5vh), 128px);
-  --noble-tile-size: clamp(92px, min(8.2vw, 10.6vh), 112px);
+  --rail-w: 408px;
+  --side-w: 204px;
+  --rail-inline: 18px;
+  --market-card-w: clamp(92px, min(7.9vw, 11.5vh), 128px);
+  --noble-tile-size: clamp(92px, min(7.8vw, 10.6vh), 112px);
   display: grid;
   min-height: 0;
   flex: 1;
-  grid-template-columns: 240px minmax(0, 1fr) 296px;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--side-w);
   gap: 13px;
   padding: 12px 18px 17px;
 }
@@ -1541,6 +1544,7 @@ onBeforeUnmount(() => {
   min-height: 0;
   flex-direction: column;
   overflow-y: auto;
+  margin-bottom: 152px;
   padding: 3px 1px 0;
   scrollbar-width: none;
 }
@@ -1559,19 +1563,19 @@ onBeforeUnmount(() => {
 
 .rail-heading .eyebrow {
   color: rgba(225, 189, 126, 0.62);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.18em;
 }
 
 .rail-heading small {
-  color: rgba(233, 214, 181, 0.32);
-  font-size: 11.5px;
+  color: rgba(233, 216, 187, 0.55);
+  font-size: 12.5px;
 }
 
 .rail-legend {
-  margin: 0 4px 9px;
-  color: rgba(232, 214, 181, 0.56);
-  font-size: 11.5px;
+  margin: 0 4px 10px;
+  color: rgba(236, 220, 191, 0.7);
+  font-size: 12.5px;
   line-height: 1.45;
 }
 
@@ -1991,7 +1995,7 @@ onBeforeUnmount(() => {
   display: grid;
   min-width: 0;
   flex: none;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 10px;
 }
@@ -2055,6 +2059,11 @@ onBeforeUnmount(() => {
 }
 
 .bank {
+  position: fixed;
+  z-index: 30;
+  bottom: 17px;
+  left: var(--rail-inline);
+  width: var(--rail-w);
   flex: none;
   padding: 10px 12px 11px;
   border: 1px solid rgba(229, 199, 149, 0.14);
@@ -2062,10 +2071,10 @@ onBeforeUnmount(() => {
   background:
     radial-gradient(100% 140% at 100% 0%, rgba(48, 113, 86, 0.15), transparent 52%),
     linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent 48%),
-    rgba(4, 16, 11, 0.56);
+    rgba(4, 16, 11, 0.96);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 10px 23px rgba(0, 0, 0, 0.14);
+    0 18px 38px rgba(0, 0, 0, 0.38);
 }
 
 .bank__head {
@@ -2085,7 +2094,7 @@ onBeforeUnmount(() => {
 
 .bank__title {
   color: rgba(240, 226, 204, 0.82);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.07em;
 }
@@ -2093,7 +2102,7 @@ onBeforeUnmount(() => {
 .bank__copy small {
   overflow: hidden;
   color: rgba(235, 219, 189, 0.56);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2137,7 +2146,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
 }
 
 .bank-token {
@@ -2177,7 +2186,7 @@ onBeforeUnmount(() => {
 .bank-token__disc {
   position: relative;
   display: grid;
-  width: clamp(42px, 4vw, 52px);
+  width: clamp(42px, 3.8vw, 48px);
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--token-accent) 52%, rgba(255, 255, 255, 0.2));
@@ -2207,7 +2216,7 @@ onBeforeUnmount(() => {
   border-radius: 99px;
   color: #f2e4ca;
   font-family: "Manrope Variable", var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 750;
   line-height: 1;
   background: #122a20;
@@ -2247,7 +2256,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   max-width: 100%;
   color: rgba(237, 221, 193, 0.7);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 550;
   letter-spacing: 0.015em;
   line-height: 1.2;
@@ -2771,7 +2780,9 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1400px) {
   .table-layout {
-    grid-template-columns: 228px minmax(0, 1fr) 280px;
+    --rail-w: 392px;
+    --side-w: 190px;
+    --rail-inline: 13px;
     gap: 11px;
     padding-right: 13px;
     padding-left: 13px;
@@ -2819,7 +2830,20 @@ onBeforeUnmount(() => {
   .players-rail {
     display: block;
     overflow: visible;
+    margin-bottom: 0;
     padding: 0;
+  }
+
+  .bank {
+    position: static;
+    z-index: auto;
+    width: auto;
+    left: auto;
+    bottom: auto;
+  }
+
+  .board__bottom {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
   }
 
   .rail-heading {
@@ -2850,6 +2874,11 @@ onBeforeUnmount(() => {
     width: 34px;
     height: 34px;
     font-size: 15px;
+  }
+
+  .rail-list :deep(.player-card__bonus) {
+    flex-direction: column;
+    gap: 1px;
   }
 
   .rail-list :deep(.player-card__meta) {
@@ -2939,6 +2968,15 @@ onBeforeUnmount(() => {
 
   .rail-list :deep(.player-card__bonuses) {
     gap: 2px;
+  }
+
+  .rail-list :deep(.player-card__bonus) {
+    font-size: 13px;
+  }
+
+  .rail-list :deep(.player-card__bonus .gem-icon) {
+    width: 16px !important;
+    height: 16px !important;
   }
 
   .board__prompt {

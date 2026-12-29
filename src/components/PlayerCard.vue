@@ -86,7 +86,7 @@ const gemsAria = computed(
               : `${gem.label}：永久奖励 ${gem.bonus} + 手牌 ${gem.held} = 可用 ${gem.total} 枚`
           "
         >
-          <GemIcon :color="gem.color" size="16" :muted="gem.total === 0" />
+          <GemIcon :color="gem.color" size="24" :muted="gem.total === 0" />
           <b>{{ gem.total }}</b>
         </span>
       </span>
@@ -109,11 +109,11 @@ const gemsAria = computed(
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 94px;
+  min-height: 100px;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   overflow: hidden;
-  padding: 12px 14px 11px 15px;
+  padding: 10px 14px 9px 15px;
   border: 1px solid rgba(233, 215, 184, 0.09);
   border-radius: 14px;
   color: #f2eadc;
@@ -183,15 +183,15 @@ const gemsAria = computed(
 .player-card__avatar {
   position: relative;
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   flex: none;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--seat-accent) 58%, #fff 10%);
   border-radius: 50%;
   color: #1a201a;
   font-family: "Songti SC", "STSong", Georgia, serif;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   background:
     radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.9), transparent 32%),
@@ -206,7 +206,7 @@ const gemsAria = computed(
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
 .player-card__name-row {
@@ -221,7 +221,7 @@ const gemsAria = computed(
   overflow: hidden;
   margin-right: 1px;
   color: #f7f0e3;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 650;
   letter-spacing: 0.015em;
   text-overflow: ellipsis;
@@ -234,7 +234,7 @@ const gemsAria = computed(
   border: 1px solid rgba(227, 188, 123, 0.3);
   border-radius: 99px;
   color: #efd5aa;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.08em;
@@ -256,18 +256,18 @@ const gemsAria = computed(
   width: 100%;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: start;
-  gap: 3px;
+  gap: 4px;
 }
 
 .player-card__bonus {
   display: flex;
   min-width: 0;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   color: #e9d9bd;
-  font-size: 12.5px;
+  font-size: 17px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1;
@@ -286,7 +286,7 @@ const gemsAria = computed(
   align-items: center;
   gap: 6px;
   color: rgba(232, 218, 192, 0.68);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 550;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -311,7 +311,7 @@ const gemsAria = computed(
 }
 
 .player-card__score b {
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -319,7 +319,7 @@ const gemsAria = computed(
 .player-card__score small {
   color: rgba(235, 212, 174, 0.55);
   font-family: "Manrope Variable", "PingFang SC", sans-serif;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
