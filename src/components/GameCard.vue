@@ -94,7 +94,7 @@ function onClick(): void {
           <b>{{ card.points }}</b>
         </span>
         <span class="art-card__bonus">
-          <GemIcon :color="card.bonus" size="2.4em" />
+          <GemIcon :color="card.bonus" size="2.65em" />
         </span>
 
         <span class="art-card__cost" aria-hidden="true">
@@ -106,7 +106,7 @@ function onClick(): void {
             :style="{ '--token-accent': GEM_META[color].accent, '--token-light': GEM_META[color].light }"
           >
             <b>{{ card.cost[color] }}</b>
-            <GemIcon :color="color" size="0.82em" />
+            <GemIcon :color="color" size="0.9em" />
           </span>
         </span>
 
@@ -279,11 +279,11 @@ function onClick(): void {
 .art-card__points {
   position: absolute;
   z-index: 7;
-  top: 0.63em;
-  left: 0.63em;
+  top: 0.58em;
+  left: 0.58em;
   display: grid;
-  width: 3.8em;
-  height: 4.1em;
+  width: 4.15em;
+  height: 4.45em;
   place-items: center;
   padding-bottom: 0.25em;
   border: 1px solid rgba(246, 223, 183, 0.85);
@@ -302,8 +302,8 @@ function onClick(): void {
 .art-card__points::after {
   position: absolute;
   bottom: 0.28em;
-  width: 0.38em;
-  height: 0.38em;
+  width: 0.42em;
+  height: 0.42em;
   border: 1px solid rgba(236, 199, 138, 0.65);
   content: "";
   transform: rotate(45deg);
@@ -311,7 +311,7 @@ function onClick(): void {
 
 .art-card__points b {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 3.4em;
+  font-size: 3.75em;
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 0.82;
@@ -320,11 +320,11 @@ function onClick(): void {
 .art-card__bonus {
   position: absolute;
   z-index: 7;
-  top: 0.63em;
-  right: 0.63em;
+  top: 0.58em;
+  right: 0.58em;
   display: grid;
-  width: 3.8em;
-  height: 3.8em;
+  width: 4.15em;
+  height: 4.15em;
   place-items: center;
   border: 1px solid rgba(247, 218, 170, 0.9);
   border-radius: 50%;
@@ -348,8 +348,8 @@ function onClick(): void {
 .art-card__cost {
   position: absolute;
   z-index: 8;
-  bottom: 0.78em;
-  left: 0.7em;
+  bottom: 0.72em;
+  left: 0.68em;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -361,8 +361,8 @@ function onClick(): void {
   --token-light: #ffe2a9;
   position: relative;
   display: grid;
-  width: 3em;
-  height: 3em;
+  width: 3.4em;
+  height: 3.4em;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--token-light) 62%, rgba(255, 255, 255, 0.2));
   border-radius: 50%;
@@ -378,7 +378,7 @@ function onClick(): void {
 
 .art-card__token b {
   font-family: "Manrope Variable", "Manrope", sans-serif;
-  font-size: 1.7em;
+  font-size: 1.95em;
   font-weight: 800;
   line-height: 1;
 }
