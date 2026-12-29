@@ -152,7 +152,7 @@ function close(): void {
           </span>
           <p v-if="artwork" class="card-action__credit">
             <span>{{ artwork.title }}</span>
-            {{ artwork.artist }}<template v-if="artwork.date">，{{ artwork.date }}</template> · The Met 公有领域
+            {{ artwork.artist }}<template v-if="artwork.date">，{{ artwork.date }}</template> · {{ artwork.sourceLabel }}
           </p>
         </div>
 

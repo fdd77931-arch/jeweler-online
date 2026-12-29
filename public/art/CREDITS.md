@@ -1,30 +1,37 @@
-# 牌面艺术作品出处
+# 牌面美术来源
 
-游戏牌面使用的美术图像均来自 **The Metropolitan Museum of Art（纽约大都会艺术博物馆）Open Access** 公共领域馆藏。图片经过裁切、缩放与界面调色；作品本身属于公有领域，可自由使用。
+本项目的牌面美术分为两部分：
 
-授权说明：<https://www.metmuseum.org/about-the-met/policies-and-documents/open-access>
+- **发展卡**：15 张项目专用、由 AI 图像生成工具制作的原创插画，不来自任何官方 Splendor 产品、规则书或第三方美术库。
+- **贵族**：10 张来自 **The Metropolitan Museum of Art（纽约大都会艺术博物馆）Open Access** 的公有领域肖像。
+
+所有图像都经过裁切、缩放与界面压缩，以适配游戏内的竖版发展卡和方形贵族牌面。
 
 ## 发展卡
 
-| 游戏内文件 | 作品 | 艺术家 | 年代 | 馆藏页面 |
-| --- | --- | --- | --- | --- |
-| `white-1.jpg` | Young Woman with a Water Pitcher | Johannes Vermeer | ca. 1662 | [The Met 437881](https://www.metmuseum.org/art/collection/search/437881) |
-| `white-2.jpg` | A Goldsmith in his Shop | Petrus Christus | 1449 | [The Met 459052](https://www.metmuseum.org/art/collection/search/459052) |
-| `white-3.jpg` | Portrait of a Woman, Probably Susanna Lunden (Susanna Fourment, 1599–1628) | Peter Paul Rubens | ca. 1625–27 | [The Met 437531](https://www.metmuseum.org/art/collection/search/437531) |
-| `blue-1.jpg` | Harbor Scene: An English Ship with Sails Loosened Firing a Gun | Peter Monamy |  | [The Met 437103](https://www.metmuseum.org/art/collection/search/437103) |
-| `blue-2.jpg` | The Outer Harbor of Brest | Henri Joseph van Blarenberghe | 1773 | [The Met 435673](https://www.metmuseum.org/art/collection/search/435673) |
-| `blue-3.jpg` | The Golden State Entering New York Harbor | Fitz Henry Lane (formerly Fitz Hugh Lane) | 1854 | [The Met 11395](https://www.metmuseum.org/art/collection/search/11395) |
-| `green-1.jpg` | A Forest at Dawn with a Deer Hunt | Peter Paul Rubens | ca. 1635 | [The Met 437526](https://www.metmuseum.org/art/collection/search/437526) |
-| `green-2.jpg` | The Harvesters | Pieter Bruegel the Elder | 1565 | [The Met 435809](https://www.metmuseum.org/art/collection/search/435809) |
-| `green-3.jpg` | Fish Market | Joachim Beuckelaer | 1568 | [The Met 679844](https://www.metmuseum.org/art/collection/search/679844) |
-| `red-1.jpg` | A Banquet | Dirck Hals | 1628 | [The Met 436615](https://www.metmuseum.org/art/collection/search/436615) |
-| `red-2.jpg` | Kitchen Scene | Peter Wtewael | 1620s | [The Met 437956](https://www.metmuseum.org/art/collection/search/437956) |
-| `red-3.jpg` | The Marriage Feast at Cana | Juan de Flandes | ca. 1497 | [The Met 436801](https://www.metmuseum.org/art/collection/search/436801) |
-| `black-1.jpg` | The Forge | Léonard Defrance |  | [The Met 436118](https://www.metmuseum.org/art/collection/search/436118) |
-| `black-2.jpg` | In the Laboratory | Henry Alexander | ca. 1885–87 | [The Met 10062](https://www.metmuseum.org/art/collection/search/10062) |
-| `black-3.jpg` | A Musical Party | Gabriël Metsu | 1659 | [The Met 437070](https://www.metmuseum.org/art/collection/search/437070) |
+> 这些是为本项目单独生成的原创画面，不是博物馆藏品，也不是官方 Splendor 的卡牌插画。牌面只保留绘画本身，不包含生成工具的文字、Logo 或水印。
 
-## 贵族板块
+| 游戏内文件 | 场景标题 | 来源 |
+| --- | --- | --- |
+| `white-1.jpg` | A Quiet Atelier | AI 生成原创插画，本项目专用 |
+| `white-2.jpg` | The Goldsmith's Table | AI 生成原创插画，本项目专用 |
+| `white-3.jpg` | The Ivory Salon | AI 生成原创插画，本项目专用 |
+| `blue-1.jpg` | A Storm-lit Harbor | AI 生成原创插画，本项目专用 |
+| `blue-2.jpg` | The Blue Map Room | AI 生成原创插画，本项目专用 |
+| `blue-3.jpg` | The Sapphire Ballroom | AI 生成原创插画，本项目专用 |
+| `green-1.jpg` | The Forest Path | AI 生成原创插画，本项目专用 |
+| `green-2.jpg` | The Harvest Field | AI 生成原创插画，本项目专用 |
+| `green-3.jpg` | The Orangery | AI 生成原创插画，本项目专用 |
+| `red-1.jpg` | The Candlelit Banquet | AI 生成原创插画，本项目专用 |
+| `red-2.jpg` | The Ruby Kitchen | AI 生成原创插画，本项目专用 |
+| `red-3.jpg` | The Ruby Feast | AI 生成原创插画，本项目专用 |
+| `black-1.jpg` | The Forge | AI 生成原创插画，本项目专用 |
+| `black-2.jpg` | The Onyx Laboratory | AI 生成原创插画，本项目专用 |
+| `black-3.jpg` | The Night Music Room | AI 生成原创插画，本项目专用 |
+
+## 贵族肖像
+
+贵族牌面继续使用 The Met Open Access 的公有领域馆藏。授权说明：<https://www.metmuseum.org/about-the-met/policies-and-documents/open-access>
 
 | 游戏内文件 | 作品 | 艺术家 | 年代 | 馆藏页面 |
 | --- | --- | --- | --- | --- |

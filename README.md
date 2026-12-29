@@ -5,7 +5,7 @@
 [![Live Demo](https://img.shields.io/badge/demo-online-d4ad6d)](https://jeweler-online.fdd77931-drug-safety.workers.dev)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2cba86.svg)](LICENSE)
 
-一个从界面到实时服务完整重写的 **2–4 人在线宝石商人**。经典 90 张发展卡与 10 位贵族、服务端权威规则、邀请码与公开大厅、断线续局、聊天、回合计时、电脑对手，以及以博物馆公版画作重做的竖版发展卡、方形贵族和适配手机的奢华牌桌界面，开箱即可部署到 Cloudflare。
+一个从界面到实时服务完整重写的 **2–4 人在线宝石商人**。经典 90 张发展卡与 10 位贵族、服务端权威规则、邀请码与公开大厅、断线续局、聊天、回合计时、电脑对手，以及以原创 AI 画作和博物馆公版贵族肖像重做的竖版发展卡、方形贵族和适配手机的奢华牌桌界面，开箱即可部署到 Cloudflare。
 
 **在线体验：** <https://jeweler-online.fdd77931-drug-safety.workers.dev>
 
@@ -69,16 +69,16 @@
 ### 界面与可访问性
 
 - 原创品牌视觉：墨绿丝绒、香槟金、衬线标题与宝石切面插画；首页、牌桌大厅、等待房间、牌桌、牌堆、贵族、玩家牌桌详情与结算页风格统一。
-- **Atelier 画作牌面**：发展卡采用约 63.5 × 88 mm 的竖版比例，贵族采用方形版式；15 张发展卡与 10 位贵族分别使用 15 幅和 10 幅公版古典绘画作为满版主视觉。左上角是声望点数，右上角是永久奖励宝石，左下角是竖排圆形费用筹码，双金线细框与右下角的三枚菱形标记区分等级。
+- **Atelier 画作牌面**：发展卡采用约 63.5 × 88 mm 的竖版比例，贵族采用方形版式；15 张发展卡使用项目专用 AI 原创插画，10 位贵族使用 The Met Open Access 的公版肖像。左上角是声望点数，右上角是永久奖励宝石，左下角是竖排圆形费用筹码，双金线细框与右下角的三枚菱形标记区分等级。
 - **三款竖版卡背**：一级、二级、三级牌堆分别使用墨绿、深青蓝与酒红金线卡背，牌堆数量与「秘密预留」提示随卡牌姿态重新排版。
 - **清晰的牌桌信息层级**：牌桌上常驻显示「率先达到 15 声望」的获胜条件；费用数字、奖励宝石、贵族条件、银行数量与左侧宾客宝石均已放大，玩家分数与宝石分行排布，避免挤压和重叠。
 - **一眼可读的宝石栏**：每位玩家按颜色直接显示「永久奖励 + 手牌」的可用宝石合计，黄金也单独显示，无需打开玩家详情；悬停可查看「永久奖励 + 手牌 = 可用总数」的拆分。
 - **高区分度宝石配色**：钻石调整为纯白，缟玛瑙调整为近黑色并压低内部高光、保留银亮细描边，让两者在明度上直接分开；蓝、绿、红、金保持各自独立色相，便于在银行、费用区和玩家栏快速辨认。
 - **整体字号调整**：牌桌各区块说明、宝石数量、玩家状态、牌堆、聊天栏与弹窗正文统一提高字号与对比度，桌面 1440 × 1000 下无需缩放即可阅读，手机端同样支持横向滑动与底部抽屉。
-- 卡牌详情会实时拆解费用：哪些用奖励抵扣、哪些用彩色宝石支付、哪些用黄金补足；宝石不足时会明确说明差多少，并标注牌面画作的标题、作者与馆藏出处。
+- 卡牌详情会实时拆解费用：哪些用奖励抵扣、哪些用彩色宝石支付、哪些用黄金补足；宝石不足时会明确说明差多少，并标注牌面画作的标题与来源。
 - 桌面端三栏牌桌采用「宽宾客栏、主牌桌、窄动态栏」：宾客栏扩大到 392–408px，头像、宝石与分数更大；动态 / 闲谈栏收窄至 190–204px。宝石银行固定在宾客栏底部，页面无需向下滚动即可直接看到银行余量。
 - 平板与手机端自动切换为横向宾客栏、可横向滑动的贵族和卡牌行、侧滑面板；桌面端的固定银行恢复为牌桌底部区域。
-- 美术资源随站点打包：卡牌与贵族绘画为 The Met Open Access 公版作品；宝石、品牌标识、卡框与主视觉由 SVG / CSS 绘制。完整作品清单见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
+- 美术资源随站点打包：发展卡为项目专用 AI 原创插画，贵族肖像为 The Met Open Access 公版作品；宝石、品牌标识、卡框与主视觉由 SVG / CSS 绘制。完整来源记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
 - 音效由 Web Audio 合成，无外链资源；可在设置中关闭，动效偏好同样会保存。
 - 完整中文规则说明、清晰的倒计时与紧急状态提示、键盘焦点样式、`prefers-reduced-motion` 与减少动效选项。
 - 响应头包含 CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy` 等基础安全设置。
@@ -204,9 +204,9 @@ jeweler-online/
 │  ├─ lib/                      # API、本地会话、WebSocket 连接、音效、提示、画作映射
 │  └─ styles/base.css           # 全局设计变量与基础样式
 ├─ public/art/
-│  ├─ cards/                    # 15 张公版发展卡画作（按颜色与等级排列）
-│  ├─ nobles/                   # 10 张公版贵族肖像
-│  └─ CREDITS.md                # 作品、作者、年代与 The Met 原始链接
+│  ├─ cards/                    # 15 张项目专用 AI 发展卡画作（按颜色与等级排列）
+│  ├─ nobles/                   # 10 张 The Met 公版贵族肖像
+│  └─ CREDITS.md                # AI 插画说明与 The Met 贵族肖像来源
 ├─ shared/
 │  ├─ engine.ts                 # 纯规则引擎
 │  ├─ bot.ts                    # 电脑对手策略
@@ -229,10 +229,11 @@ jeweler-online/
 - 本项目**没有复制参考仓库的代码或素材**：原项目是 Vue 前端 + 外部 Java/Netty 后端；本仓库是独立的 Vue 3 + TypeScript 全栈实现，包含自己的界面设计、服务端规则引擎、房间服务、电脑对手和部署配置。
 - 经典卡牌与贵族数值来自公开数据集 [TheGoldenChicken/splendor](https://github.com/TheGoldenChicken/splendor)，经由 [CalvinNeo/OpenBoardGame](https://github.com/CalvinNeo/OpenBoardGame) 的 `game/splendor_data.py` 可验证，完整数据保存在 [`shared/cards.ts`](shared/cards.ts)。
 - 品牌名「Maison Jade / 宝石商人」、界面构图与文案均为本项目原创。官方 Splendor 参考图只用于确认竖卡、方形贵族和四角信息层级，没有把官方插画、Logo 或牌面直接用于游戏。
-- 发展卡与贵族牌面的 25 幅画作均来自 [The Metropolitan Museum of Art Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)，为公版作品；在本项目中经过裁切、缩放与轻微调色，完整署名与馆藏链接见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
+- 发展卡的 15 幅画作为本项目专用 AI 生成原创插画，不来自官方 Splendor 产品、规则书或第三方美术库；它们经过裁切、缩放与界面压缩，记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
+- 贵族的 10 幅肖像来自 [The Metropolitan Museum of Art Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)，为公版作品；在本项目中经过裁切、缩放与界面调色，完整署名与馆藏链接见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
 
 ## 致谢与许可
 
 感谢 LiusCraft 的原始项目把这款桌游带到了线上，也感谢所有公开分享卡牌数据与规则说明的桌游社区成员。
 
-代码以 [MIT License](LICENSE) 发布。经典桌游本身的名称与美术权利归其各自权利人所有；本项目为非官方、非商业的爱好者重制。绘画作品的公有领域状态与使用条件见上述馆藏说明。
+代码以 [MIT License](LICENSE) 发布。经典桌游本身的名称与美术权利归其各自权利人所有；本项目为非官方、非商业的爱好者重制。贵族肖像的公有领域状态与使用条件见上述馆藏说明；发展卡插画为本项目专用 AI 生成素材。
