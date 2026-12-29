@@ -65,6 +65,7 @@ const label = computed(() => {
       </svg>
       <span class="timer-ring__seconds">{{ seconds }}</span>
     </div>
+    <img class="timer-ring__hourglass" src="/art/ui/hourglass.webp" alt="" draggable="false" />
     <div class="timer-ring__copy">
       <span class="timer-ring__eyebrow">{{ pending ? 'DECISION' : active ? 'YOUR TURN' : 'TABLE CLOCK' }}</span>
       <strong class="timer-ring__label">{{ label }}</strong>
@@ -133,6 +134,14 @@ const label = computed(() => {
   line-height: 1;
 }
 
+.timer-ring__hourglass {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.34));
+}
+
 .timer-ring__eyebrow {
   color: rgba(231, 201, 153, 0.52);
   font-family: "Manrope Variable", "Manrope", sans-serif;
@@ -148,6 +157,12 @@ const label = computed(() => {
   font-weight: 600;
   letter-spacing: 0.03em;
   text-overflow: ellipsis;
+}
+
+@media (max-width: 560px) {
+  .timer-ring__hourglass {
+    display: none;
+  }
 }
 
 .timer-ring.is-active .timer-ring__progress {

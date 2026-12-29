@@ -231,13 +231,9 @@ function close(): void {
     <template v-else-if="mode === 'deck' && tier">
       <div class="deck-action">
         <div class="deck-action__visual" :class="`deck-action__visual--${tier}`" aria-hidden="true">
-          <div class="deck-fan deck-fan--back1"><span>MAISON</span></div>
-          <div class="deck-fan deck-fan--back2"><span>JADE</span></div>
-          <div class="deck-fan deck-fan--front">
-            <span class="deck-fan__roman">{{ ROMAN[tier] }}</span>
-            <span class="deck-fan__brand">MAISON JADE</span>
-            <span class="deck-fan__caption">TIER {{ ROMAN[tier] }} · ATELIER</span>
-          </div>
+          <div class="deck-fan deck-fan--back1"></div>
+          <div class="deck-fan deck-fan--back2"></div>
+          <div class="deck-fan deck-fan--front"></div>
         </div>
         <div class="deck-action__copy">
           <span class="eyebrow eyebrow--plain">{{ ROMAN[tier] === 'I' ? '初阶' : ROMAN[tier] === 'II' ? '名家' : '传奇' }}牌堆的秘密</span>
@@ -599,10 +595,19 @@ function close(): void {
 }
 
 .deck-action__visual {
+  --deck-art: url('/art/backs/compass.webp');
   position: relative;
   width: min(100%, 190px);
   aspect-ratio: 0.72;
   margin: 0 auto;
+}
+
+.deck-action__visual--2 {
+  --deck-art: url('/art/backs/sphere.webp');
+}
+
+.deck-action__visual--3 {
+  --deck-art: url('/art/backs/sun.webp');
 }
 
 .deck-fan {
@@ -612,17 +617,14 @@ function close(): void {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
   overflow: hidden;
   border: 1px solid rgba(233, 201, 144, 0.46);
   border-radius: 15px;
   color: #f1dfc0;
   font-family: "Cormorant Garamond", Georgia, serif;
   background:
-    repeating-linear-gradient(45deg, transparent 0 10px, rgba(229, 193, 131, 0.06) 10px 11px),
-    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(229, 193, 131, 0.045) 10px 11px),
-    radial-gradient(circle at 50% 40%, rgba(57, 124, 96, 0.5), transparent 55%),
-    linear-gradient(145deg, #173128, #071710);
+    linear-gradient(180deg, rgba(4, 14, 10, 0.16) 0%, transparent 26%, transparent 74%, rgba(4, 14, 10, 0.22) 100%),
+    var(--deck-art) center / 100% 100% no-repeat;
   box-shadow:
     0 18px 30px rgba(0, 0, 0, 0.35),
     inset 0 0 0 5px rgba(5, 18, 13, 0.35),
@@ -640,68 +642,20 @@ function close(): void {
 
 .deck-fan--back1 {
   transform: translate(-14px, 15px) rotate(-8deg);
-  opacity: 0.36;
+  opacity: 0.5;
 }
 
 .deck-fan--back2 {
   transform: translate(13px, 10px) rotate(7deg);
-  opacity: 0.5;
+  opacity: 0.64;
 }
 
 .deck-fan--front {
   z-index: 2;
 }
 
-.deck-action__visual--2 .deck-fan {
-  background:
-    repeating-linear-gradient(45deg, transparent 0 10px, rgba(190, 218, 238, 0.06) 10px 11px),
-    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(190, 218, 238, 0.045) 10px 11px),
-    radial-gradient(circle at 50% 40%, rgba(55, 106, 134, 0.55), transparent 55%),
-    linear-gradient(145deg, #17303f, #07151f);
-}
-
 .deck-action__visual--3 .deck-fan {
   border-color: rgba(236, 196, 130, 0.58);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 10px, rgba(240, 204, 146, 0.06) 10px 11px),
-    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(240, 204, 146, 0.045) 10px 11px),
-    radial-gradient(circle at 50% 40%, rgba(137, 64, 58, 0.62), transparent 55%),
-    linear-gradient(145deg, #3a211f, #170b0a);
-}
-
-.deck-fan__roman {
-  color: #ebd0a0;
-  font-size: 70px;
-  font-weight: 500;
-  line-height: 0.85;
-}
-
-.deck-fan__brand {
-  color: rgba(236, 207, 160, 0.7);
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-}
-
-.deck-fan__caption {
-  color: rgba(234, 209, 168, 0.38);
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.17em;
-}
-
-.deck-fan > span {
-  position: relative;
-  z-index: 1;
-}
-
-.deck-fan--back1 > span,
-.deck-fan--back2 > span {
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 9.5px;
-  letter-spacing: 0.25em;
 }
 
 .deck-action__copy .eyebrow {

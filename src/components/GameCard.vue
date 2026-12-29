@@ -94,7 +94,7 @@ function onClick(): void {
           <b>{{ card.points }}</b>
         </span>
         <span class="art-card__bonus">
-          <GemIcon :color="card.bonus" size="2.65em" />
+          <GemIcon :color="card.bonus" size="2.65em" cut="facet" />
         </span>
 
         <span class="art-card__cost" aria-hidden="true">

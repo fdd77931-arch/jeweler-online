@@ -6,8 +6,6 @@ import {
   ArrowUpRight,
   Check,
   Clock,
-  Crown,
-  Gem,
   Github,
   LoaderCircle,
   Lock,
@@ -19,7 +17,6 @@ import {
 } from 'lucide-vue-next';
 import BrandMark from '@/components/BrandMark.vue';
 import GameRules from '@/components/GameRules.vue';
-import HeroArt from '@/components/HeroArt.vue';
 import ModalShell from '@/components/ModalShell.vue';
 import { ApiRequestError, createRoom, fetchRooms, joinRoom, previewRoom, type RoomPreview } from '@/lib/api';
 import {
@@ -320,7 +317,19 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="hero__art">
-          <HeroArt />
+          <figure class="hero-painting">
+            <div class="hero-painting__frame">
+              <img
+                src="/art/backgrounds/hero.webp"
+                alt="文艺复兴时期的宝石商人在海港边的露台上查看宝石，桌上摆着珠宝、天平和账本"
+              />
+            </div>
+            <figcaption>
+              <i aria-hidden="true"></i>
+              EST. 2026 · 为知己而设的牌桌
+              <i aria-hidden="true"></i>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -449,7 +458,9 @@ onBeforeUnmount(() => {
         </div>
         <div class="feature-list">
           <div class="feature">
-            <span class="feature__icon"><Gem :size="22" :stroke-width="1.4" aria-hidden="true" /></span>
+            <span class="feature__icon">
+              <img class="feature__art" src="/art/gems/facet/green.webp" alt="" draggable="false" />
+            </span>
             <div>
               <span class="feature__index">01</span>
               <h3>每一次取舍，都有回响</h3>
@@ -457,7 +468,9 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="feature">
-            <span class="feature__icon"><Crown :size="22" :stroke-width="1.4" aria-hidden="true" /></span>
+            <span class="feature__icon">
+              <img class="feature__art" src="/art/ui/crown.webp" alt="" draggable="false" />
+            </span>
             <div>
               <span class="feature__index">02</span>
               <h3>贵族只青睐有准备的人</h3>
@@ -1025,6 +1038,62 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
+.hero-painting {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.hero-painting__frame {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 1px solid rgba(238, 210, 159, 0.42);
+  border-radius: 28px;
+  background: #091710;
+  box-shadow:
+    0 30px 62px rgba(0, 0, 0, 0.4),
+    0 0 0 6px rgba(221, 183, 116, 0.045);
+}
+
+.hero-painting__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+.hero-painting__frame::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(3, 10, 7, 0.1), transparent 34%, rgba(3, 10, 7, 0.3));
+  box-shadow: inset 0 0 0 1px rgba(240, 213, 167, 0.16);
+}
+
+.hero-painting figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 19px;
+  color: rgba(232, 209, 171, 0.42);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-painting figcaption i {
+  width: 48px;
+  height: 1px;
+  background: rgba(223, 188, 126, 0.18);
+}
+
 .ledger {
   display: grid;
   max-width: 1314px;
@@ -1449,6 +1518,13 @@ onBeforeUnmount(() => {
   color: #dfb87a;
   background: rgba(223, 183, 117, 0.055);
   box-shadow: inset 0 0 0 4px rgba(4, 14, 10, 0.2);
+}
+
+.feature__art {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.32));
 }
 
 .feature__index {

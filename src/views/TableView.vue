@@ -6,7 +6,6 @@ import {
   Check,
   Clock,
   Copy,
-  Crown,
   Gem as GemGlyph,
   Link2,
   LoaderCircle,
@@ -14,7 +13,6 @@ import {
   LogOut,
   MessageCircle,
   Plus,
-  ScrollText,
   Send,
   Settings,
   Sparkles,
@@ -794,7 +792,7 @@ onBeforeUnmount(() => {
             <Link2 v-else :size="17" :stroke-width="1.5" aria-hidden="true" />
           </button>
           <button type="button" class="icon-button" aria-label="玩法规则" title="玩法规则" @click="rulesOpen = true">
-            <ScrollText :size="17" :stroke-width="1.5" aria-hidden="true" />
+            <img class="topbar-art-icon" src="/art/ui/scroll.webp" alt="" draggable="false" />
           </button>
           <button type="button" class="icon-button" aria-label="牌桌设置" title="牌桌设置" @click="settingsOpen = true">
             <Settings :size="17" :stroke-width="1.5" aria-hidden="true" />
@@ -866,7 +864,7 @@ onBeforeUnmount(() => {
 
             <section class="nobles">
               <div class="section-label">
-                <span><Crown :size="14" :stroke-width="1.5" aria-hidden="true" /> 贵族的青睐</span>
+                <span><img class="section-art-icon" src="/art/ui/crown.webp" alt="" draggable="false" /> 贵族的青睐</span>
                 <small>满足任意一位的条件，即可受邀 · 每位 3 分</small>
               </div>
               <div class="nobles__row">
@@ -921,7 +919,7 @@ onBeforeUnmount(() => {
             <div class="board__bottom">
             <section v-if="me" class="reserved-zone">
               <div class="section-label section-label--inline">
-                <span><Lock :size="13" :stroke-width="1.5" aria-hidden="true" /> 我的留牌</span>
+                <span><img class="section-art-icon" src="/art/ui/pouch.webp" alt="" draggable="false" /> 我的留牌</span>
                 <small>{{ me.reservedCount }} / 3{{ me.reservedCount >= 3 ? ' · 留牌位已满' : ' · 点击查看或购买' }}</small>
               </div>
               <div class="reserved-zone__cards">
@@ -1292,8 +1290,9 @@ onBeforeUnmount(() => {
 .table-view {
   min-height: 100dvh;
   background:
+    linear-gradient(180deg, rgba(7, 19, 14, 0.72), rgba(5, 14, 10, 0.88)),
     radial-gradient(1100px 600px at 70% -10%, rgba(34, 93, 70, 0.2), transparent 60%),
-    linear-gradient(180deg, #07130e, #050e0a);
+    url('/art/backgrounds/table.webp') center / cover no-repeat;
 }
 
 .table-loading,
@@ -1449,6 +1448,14 @@ onBeforeUnmount(() => {
 .table-topbar__right .icon-button {
   width: 36px;
   height: 36px;
+}
+
+.topbar-art-icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.36));
 }
 
 .topbar-chat {
@@ -1741,6 +1748,14 @@ onBeforeUnmount(() => {
   color: rgba(224, 185, 121, 0.77);
 }
 
+.section-art-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.34));
+}
+
 .section-label small {
   color: rgba(232, 212, 178, 0.31);
   font-size: 11.5px;
@@ -1838,6 +1853,7 @@ onBeforeUnmount(() => {
 }
 
 .deck-tile {
+  --deck-art: url('/art/backs/compass.webp');
   position: relative;
   display: block;
   width: 100%;
@@ -1849,6 +1865,14 @@ onBeforeUnmount(() => {
   cursor: pointer;
   container-type: inline-size;
   appearance: none;
+}
+
+.deck-tile--2 {
+  --deck-art: url('/art/backs/sphere.webp');
+}
+
+.deck-tile--3 {
+  --deck-art: url('/art/backs/sun.webp');
 }
 
 .deck-tile:focus-visible {
@@ -1892,10 +1916,9 @@ onBeforeUnmount(() => {
   color: #efd5a6;
   text-align: center;
   background:
-    repeating-linear-gradient(45deg, transparent 0 8px, rgba(228, 190, 124, 0.05) 8px 9px),
-    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(228, 190, 124, 0.04) 8px 9px),
-    radial-gradient(circle at 50% 38%, rgba(66, 137, 106, 0.52), transparent 58%),
-    linear-gradient(145deg, #1a372c, #071a12);
+    linear-gradient(180deg, rgba(4, 14, 10, 0.7) 0%, rgba(4, 14, 10, 0.08) 32%, rgba(4, 14, 10, 0.18) 60%, rgba(4, 14, 10, 0.84) 100%),
+    radial-gradient(ellipse at 50% 45%, rgba(3, 10, 7, 0.72) 0%, rgba(3, 10, 7, 0.28) 38%, transparent 68%),
+    var(--deck-art) center / 100% 100% no-repeat;
   box-shadow:
     inset 0 0 0 5px rgba(4, 16, 11, 0.32),
     inset 0 0 0 6px rgba(231, 197, 138, 0.13),
@@ -1954,25 +1977,8 @@ onBeforeUnmount(() => {
   opacity: 0.48;
 }
 
-.deck-tile--2 .deck-tile__cover {
-  background:
-    repeating-linear-gradient(45deg, transparent 0 8px, rgba(180, 210, 230, 0.05) 8px 9px),
-    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(180, 210, 230, 0.04) 8px 9px),
-    radial-gradient(circle at 50% 38%, rgba(55, 106, 134, 0.55), transparent 58%),
-    linear-gradient(145deg, #183445, #071822);
-}
-
 .deck-tile--2 .deck-tile__stack {
   background: linear-gradient(145deg, #1a3544, #071822);
-}
-
-.deck-tile--3 .deck-tile__cover {
-  border-color: rgba(236, 196, 130, 0.58);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 8px, rgba(240, 204, 146, 0.055) 8px 9px),
-    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(240, 204, 146, 0.045) 8px 9px),
-    radial-gradient(circle at 50% 38%, rgba(137, 64, 58, 0.62), transparent 58%),
-    linear-gradient(145deg, #3a211f, #170b0a);
 }
 
 .deck-tile--3 .deck-tile__stack {
