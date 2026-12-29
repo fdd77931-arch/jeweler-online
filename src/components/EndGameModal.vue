@@ -262,7 +262,7 @@ function isWinner(row: ScoreRow): boolean {
 .finale__eyebrow {
   margin-bottom: 7px;
   color: rgba(226, 190, 128, 0.68);
-  font-size: 8.5px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.27em;
 }
@@ -282,7 +282,7 @@ function isWinner(row: ScoreRow): boolean {
   max-width: 470px;
   margin-top: 9px;
   color: rgba(234, 218, 194, 0.52);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.75;
 }
 
@@ -292,7 +292,7 @@ function isWinner(row: ScoreRow): boolean {
   gap: 7px;
   margin-top: 13px;
   color: rgba(236, 215, 180, 0.54);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -309,7 +309,7 @@ function isWinner(row: ScoreRow): boolean {
   border: 1px solid rgba(229, 192, 129, 0.25);
   border-radius: 99px;
   color: #e9c38a;
-  font-size: 8px;
+  font-size: 10px;
   font-style: normal;
   letter-spacing: 0.06em;
 }
@@ -325,14 +325,14 @@ function isWinner(row: ScoreRow): boolean {
   gap: 14px;
   margin-bottom: 9px;
   color: rgba(241, 226, 202, 0.78);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.06em;
 }
 
 .finale__ranking-head small {
   color: rgba(231, 212, 180, 0.34);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0;
 }
@@ -353,7 +353,7 @@ function isWinner(row: ScoreRow): boolean {
   border: 1px solid transparent;
   border-radius: 11px;
   color: rgba(233, 216, 186, 0.6);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .finale__row--header {
@@ -361,7 +361,7 @@ function isWinner(row: ScoreRow): boolean {
   padding-top: 0;
   padding-bottom: 3px;
   color: rgba(231, 211, 178, 0.32);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.08em;
 }
 
@@ -409,7 +409,7 @@ function isWinner(row: ScoreRow): boolean {
 .finale__player b {
   overflow: hidden;
   color: #f1e5d2;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -417,7 +417,7 @@ function isWinner(row: ScoreRow): boolean {
 
 .finale__player small {
   color: rgba(231, 212, 179, 0.34);
-  font-size: 8.5px;
+  font-size: 10.5px;
 }
 
 .finale__spark {
@@ -437,7 +437,7 @@ function isWinner(row: ScoreRow): boolean {
   align-items: center;
   gap: 6px;
   color: rgba(233, 215, 184, 0.45);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .finale__review {

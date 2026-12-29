@@ -74,7 +74,7 @@ function onClick(): void {
         </span>
         <span class="art-card__mini-copy">
           <b>{{ meta.label }}</b>
-          <small>{{ ROMAN[card.tier] }} 级发展卡</small>
+          <small>{{ ROMAN[card.tier] }} 级</small>
         </span>
         <span v-if="card.points > 0" class="art-card__mini-points">
           <b>{{ card.points }}</b>
@@ -94,7 +94,7 @@ function onClick(): void {
           <b>{{ card.points }}</b>
         </span>
         <span class="art-card__bonus">
-          <GemIcon :color="card.bonus" size="2.15em" />
+          <GemIcon :color="card.bonus" size="2.4em" />
         </span>
 
         <span class="art-card__cost" aria-hidden="true">
@@ -106,7 +106,7 @@ function onClick(): void {
             :style="{ '--token-accent': GEM_META[color].accent, '--token-light': GEM_META[color].light }"
           >
             <b>{{ card.cost[color] }}</b>
-            <GemIcon :color="color" size="0.62em" />
+            <GemIcon :color="color" size="0.82em" />
           </span>
         </span>
 
@@ -282,8 +282,8 @@ function onClick(): void {
   top: 0.63em;
   left: 0.63em;
   display: grid;
-  width: 3.45em;
-  height: 3.75em;
+  width: 3.8em;
+  height: 4.1em;
   place-items: center;
   padding-bottom: 0.25em;
   border: 1px solid rgba(246, 223, 183, 0.85);
@@ -311,7 +311,7 @@ function onClick(): void {
 
 .art-card__points b {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 3.05em;
+  font-size: 3.4em;
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 0.82;
@@ -323,8 +323,8 @@ function onClick(): void {
   top: 0.63em;
   right: 0.63em;
   display: grid;
-  width: 3.45em;
-  height: 3.45em;
+  width: 3.8em;
+  height: 3.8em;
   place-items: center;
   border: 1px solid rgba(247, 218, 170, 0.9);
   border-radius: 50%;
@@ -353,7 +353,7 @@ function onClick(): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.18em;
+  gap: 0.2em;
 }
 
 .art-card__token {
@@ -361,8 +361,8 @@ function onClick(): void {
   --token-light: #ffe2a9;
   position: relative;
   display: grid;
-  width: 2.08em;
-  height: 2.08em;
+  width: 3em;
+  height: 3em;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--token-light) 62%, rgba(255, 255, 255, 0.2));
   border-radius: 50%;
@@ -378,15 +378,15 @@ function onClick(): void {
 
 .art-card__token b {
   font-family: "Manrope Variable", "Manrope", sans-serif;
-  font-size: 1.04em;
+  font-size: 1.7em;
   font-weight: 800;
   line-height: 1;
 }
 
 .art-card__token :deep(.gem-icon) {
   position: absolute;
-  right: -0.08em;
-  bottom: -0.1em;
+  right: -0.1em;
+  bottom: -0.12em;
   filter: drop-shadow(0 0.08em 0.15em rgba(0, 0, 0, 0.45));
 }
 
@@ -402,8 +402,8 @@ function onClick(): void {
 
 .art-card__tier i {
   display: block;
-  width: 0.44em;
-  height: 0.44em;
+  width: 0.5em;
+  height: 0.5em;
   border: 1px solid rgba(237, 207, 153, 0.55);
   transform: rotate(45deg);
   background: rgba(3, 10, 7, 0.42);
@@ -471,7 +471,7 @@ function onClick(): void {
   position: relative;
   inset: auto;
   display: grid;
-  min-height: 3.65rem;
+  min-height: 3.85rem;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.5rem;
@@ -492,8 +492,8 @@ function onClick(): void {
 
 .art-card__mini-art {
   display: block;
-  width: 2.25rem;
-  height: 3.05rem;
+  width: 2.45rem;
+  height: 3.25rem;
   overflow: hidden;
   border: 1px solid rgba(236, 208, 158, 0.45);
   border-radius: 0.36rem;
@@ -519,7 +519,7 @@ function onClick(): void {
   overflow: hidden;
   color: #f7eedf;
   font-family: "Songti SC", "STSong", Georgia, serif;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.015em;
   text-overflow: ellipsis;
@@ -528,7 +528,7 @@ function onClick(): void {
 
 .art-card__mini-copy small {
   color: color-mix(in srgb, var(--gem-light) 48%, rgba(255, 255, 255, 0.3));
-  font-size: 0.55rem;
+  font-size: 0.64rem;
   font-weight: 650;
   letter-spacing: 0.07em;
   white-space: nowrap;
@@ -544,13 +544,13 @@ function onClick(): void {
 
 .art-card__mini-points b {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 
 .art-card__mini-points small {
   color: rgba(243, 226, 194, 0.54);
-  font-size: 0.55rem;
+  font-size: 0.64rem;
 }
 
 .gem-card-hit--mini.is-clickable:hover .art-card--mini,

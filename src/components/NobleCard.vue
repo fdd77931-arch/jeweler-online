@@ -52,7 +52,7 @@ const ariaLabel = computed(
         :style="{ '--token-accent': GEM_META[item.color].accent, '--token-light': GEM_META[item.color].light }"
       >
         <b>{{ item.count }}</b>
-        <GemIcon :color="item.color" size="0.62em" />
+        <GemIcon :color="item.color" size="0.82em" />
       </span>
     </span>
     <span v-if="met" class="noble-card__met">
@@ -181,8 +181,8 @@ const ariaLabel = computed(
   top: 5.6cqw;
   left: 5.6cqw;
   display: grid;
-  width: 23cqw;
-  height: 25cqw;
+  width: 25cqw;
+  height: 27cqw;
   place-items: center;
   padding-bottom: 1.4cqw;
   border: 1px solid rgba(247, 225, 187, 0.86);
@@ -199,7 +199,7 @@ const ariaLabel = computed(
 
 .noble-card__points b {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 17cqw;
+  font-size: 19cqw;
   font-weight: 600;
   line-height: 0.8;
 }
@@ -241,8 +241,8 @@ const ariaLabel = computed(
   --token-light: #ffe2a9;
   position: relative;
   display: grid;
-  width: 22cqw;
-  height: 22cqw;
+  width: 24cqw;
+  height: 24cqw;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--token-light) 65%, rgba(255, 255, 255, 0.2));
   border-radius: 50%;
@@ -258,7 +258,7 @@ const ariaLabel = computed(
 
 .noble-card__requirement b {
   font-family: "Manrope Variable", "Manrope", sans-serif;
-  font-size: 10.4cqw;
+  font-size: 11.8cqw;
   font-weight: 800;
   line-height: 1;
 }
@@ -282,7 +282,7 @@ const ariaLabel = computed(
   border: 1px solid rgba(241, 213, 160, 0.5);
   border-radius: 99px;
   color: #184b37;
-  font-size: 4.6cqw;
+  font-size: 6.2cqw;
   font-weight: 750;
   line-height: 1;
   white-space: nowrap;
@@ -292,8 +292,8 @@ const ariaLabel = computed(
 
 .noble-card__met :deep(svg) {
   flex: none;
-  width: 3.8cqw;
-  height: 3.8cqw;
+  width: 5.2cqw;
+  height: 5.2cqw;
 }
 
 @media (prefers-reduced-motion: reduce) {

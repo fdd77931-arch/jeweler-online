@@ -193,7 +193,7 @@ const gemValidation = computed<{ valid: boolean; message: string }>(() => {
   if (total === 0) {
     return {
       valid: false,
-      message: '选择 3 枚不同宝石，或同一颜色 2 枚（库存至少 4 枚）',
+      message: '选 3 种不同宝石，或同色 2 枚（库存≥4 枚）',
     };
   }
   if (colors.length === 3) {
@@ -855,6 +855,14 @@ onBeforeUnmount(() => {
               </div>
             </header>
 
+            <div class="board__objective" role="note">
+              <span class="board__objective-main">
+                <Trophy :size="15" :stroke-width="1.6" aria-hidden="true" />
+                获胜条件：率先达到 <b>15 声望</b>
+              </span>
+              <span class="board__objective-note">同分时，发展卡更少者获胜</span>
+            </div>
+
             <section class="nobles">
               <div class="section-label">
                 <span><Crown :size="14" :stroke-width="1.5" aria-hidden="true" /> 贵族的青睐</span>
@@ -975,7 +983,7 @@ onBeforeUnmount(() => {
                   @click="toggleGem(color)"
                 >
                   <span class="bank-token__disc">
-                    <GemIcon :color="color" :size="26" :muted="state.bank[color] === 0" />
+                    <GemIcon :color="color" :size="32" :muted="state.bank[color] === 0" />
                     <b>{{ state.bank[color] }}</b>
                     <em v-if="gemSelection[color] > 0">−{{ gemSelection[color] }}</em>
                   </span>
@@ -988,7 +996,7 @@ onBeforeUnmount(() => {
                   title="黄金只能通过预留卡牌获得"
                 >
                   <span class="bank-token__disc">
-                    <GemIcon color="gold" :size="26" :muted="state.bank.gold === 0" />
+                    <GemIcon color="gold" :size="32" :muted="state.bank.gold === 0" />
                     <b>{{ state.bank.gold }}</b>
                   </span>
                   <span class="bank-token__name">黄金 <i>万能</i></span>
@@ -1304,7 +1312,7 @@ onBeforeUnmount(() => {
 .table-takeover .eyebrow {
   margin-top: 4px;
   color: rgba(224, 187, 124, 0.55);
-  font-size: 9px;
+  font-size: 10.5px;
 }
 
 .table-loading h1,
@@ -1411,7 +1419,7 @@ onBeforeUnmount(() => {
   border: 0;
   color: rgba(231, 198, 139, 0.57);
   font-family: "Manrope Variable", var(--font-sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.2;
@@ -1463,7 +1471,7 @@ onBeforeUnmount(() => {
   border: 1px solid #0b1d15;
   border-radius: 99px;
   color: #251c10;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   line-height: 1;
   background: linear-gradient(135deg, #f0d3a0, #ca9651);
@@ -1484,7 +1492,7 @@ onBeforeUnmount(() => {
   border-radius: 99px;
   color: #ecd0a2;
   font: inherit;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   background: rgba(217, 178, 110, 0.07);
   cursor: pointer;
@@ -1506,7 +1514,7 @@ onBeforeUnmount(() => {
   padding: 8px 14px;
   border-bottom: 1px solid rgba(229, 177, 108, 0.11);
   color: #e5bf8b;
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1.5;
   text-align: center;
   background: rgba(120, 78, 34, 0.32);
@@ -1517,12 +1525,12 @@ onBeforeUnmount(() => {
 }
 
 .table-layout {
-  --market-card-w: clamp(92px, 12vh, 128px);
-  --noble-tile-size: clamp(92px, 10.6vh, 112px);
+  --market-card-w: clamp(92px, min(9vw, 11.5vh), 128px);
+  --noble-tile-size: clamp(92px, min(8.2vw, 10.6vh), 112px);
   display: grid;
   min-height: 0;
   flex: 1;
-  grid-template-columns: 231px minmax(0, 1fr) 286px;
+  grid-template-columns: 240px minmax(0, 1fr) 296px;
   gap: 13px;
   padding: 12px 18px 17px;
 }
@@ -1550,13 +1558,13 @@ onBeforeUnmount(() => {
 
 .rail-heading .eyebrow {
   color: rgba(225, 189, 126, 0.62);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.18em;
 }
 
 .rail-heading small {
   color: rgba(233, 214, 181, 0.32);
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .rail-list {
@@ -1572,7 +1580,7 @@ onBeforeUnmount(() => {
   margin-top: auto;
   padding: 19px 5px 0;
   color: rgba(231, 211, 176, 0.28);
-  font-size: 9.5px;
+  font-size: 11.5px;
   line-height: 1.75;
 }
 
@@ -1612,7 +1620,7 @@ onBeforeUnmount(() => {
 .board__prompt-wrap .eyebrow {
   margin-bottom: 4px;
   color: rgba(224, 187, 123, 0.58);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.2em;
 }
 
@@ -1640,7 +1648,7 @@ onBeforeUnmount(() => {
 }
 
 .board__round span {
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 650;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -1653,12 +1661,57 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
+.board__objective {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  padding: 7px 12px;
+  border: 1px solid rgba(228, 193, 130, 0.2);
+  border-radius: 11px;
+  color: rgba(243, 227, 200, 0.86);
+  background:
+    linear-gradient(90deg, rgba(191, 144, 76, 0.13), transparent 62%),
+    rgba(4, 16, 11, 0.42);
+  line-height: 1.35;
+}
+
+.board__objective-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.board__objective-main svg {
+  flex: none;
+  color: #e0b36e;
+}
+
+.board__objective-main b {
+  color: #f3d59f;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.board__objective-note {
+  color: rgba(235, 217, 185, 0.58);
+  font-size: 11.5px;
+  letter-spacing: 0.015em;
+}
+
 .section-label {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
   padding: 0 2px;
 }
 
@@ -1667,7 +1720,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   color: rgba(239, 224, 200, 0.77);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 650;
   letter-spacing: 0.06em;
 }
@@ -1678,7 +1731,7 @@ onBeforeUnmount(() => {
 
 .section-label small {
   color: rgba(232, 212, 178, 0.31);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.015em;
 }
 
@@ -1705,7 +1758,7 @@ onBeforeUnmount(() => {
   border: 1px dashed rgba(226, 194, 137, 0.15);
   border-radius: 10px;
   color: rgba(233, 212, 177, 0.36);
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -1740,7 +1793,7 @@ onBeforeUnmount(() => {
 .market-tier__sign b {
   color: rgba(237, 209, 163, 0.76);
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 0.9;
@@ -1748,7 +1801,7 @@ onBeforeUnmount(() => {
 
 .market-tier__sign span {
   font-family: var(--font-cn-serif);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.18em;
   writing-mode: vertical-rl;
 }
@@ -1858,7 +1911,7 @@ onBeforeUnmount(() => {
 
 .deck-tile__roman {
   font-family: var(--font-serif);
-  font-size: 23cqw;
+  font-size: 29cqw;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 0.8;
@@ -1866,7 +1919,7 @@ onBeforeUnmount(() => {
 
 .deck-tile__label {
   color: rgba(240, 213, 169, 0.66);
-  font-size: 5.4cqw;
+  font-size: 9.3cqw;
   font-weight: 550;
   letter-spacing: 0.07em;
   white-space: nowrap;
@@ -1877,7 +1930,7 @@ onBeforeUnmount(() => {
   padding-top: 2.5cqw;
   border-top: 1px solid rgba(230, 199, 144, 0.14);
   color: rgba(236, 207, 162, 0.39);
-  font-size: 4.6cqw;
+  font-size: 8.8cqw;
   font-weight: 550;
   letter-spacing: 0.07em;
   white-space: nowrap;
@@ -1922,7 +1975,7 @@ onBeforeUnmount(() => {
   border-radius: 12px;
   color: rgba(230, 207, 170, 0.22);
   background: rgba(255, 255, 255, 0.012);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
 }
 
@@ -1979,7 +2032,7 @@ onBeforeUnmount(() => {
   border: 1px dashed rgba(229, 196, 139, 0.13);
   border-radius: 11px;
   color: rgba(231, 208, 172, 0.25);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.03em;
 }
 
@@ -2024,15 +2077,15 @@ onBeforeUnmount(() => {
 
 .bank__title {
   color: rgba(240, 226, 204, 0.82);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 650;
   letter-spacing: 0.07em;
 }
 
 .bank__copy small {
   overflow: hidden;
-  color: rgba(231, 212, 178, 0.34);
-  font-size: 9px;
+  color: rgba(235, 219, 189, 0.56);
+  font-size: 11.5px;
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2052,13 +2105,13 @@ onBeforeUnmount(() => {
 .bank__clear {
   min-height: 31px;
   padding: 0 7px;
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .bank__confirm {
   min-height: 32px;
   padding: 0 12px;
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .bank__confirm span {
@@ -2068,7 +2121,7 @@ onBeforeUnmount(() => {
   place-items: center;
   border-radius: 99px;
   color: #2e2415;
-  font-size: 8px;
+  font-size: 10px;
   background: rgba(255, 247, 228, 0.38);
 }
 
@@ -2116,7 +2169,7 @@ onBeforeUnmount(() => {
 .bank-token__disc {
   position: relative;
   display: grid;
-  width: clamp(35px, 3.6vw, 45px);
+  width: clamp(42px, 4vw, 52px);
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--token-accent) 52%, rgba(255, 255, 255, 0.2));
@@ -2135,18 +2188,18 @@ onBeforeUnmount(() => {
 
 .bank-token__disc > b {
   position: absolute;
-  right: -3px;
-  bottom: -4px;
+  right: -4px;
+  bottom: -5px;
   display: grid;
-  min-width: 19px;
-  height: 19px;
+  min-width: 24px;
+  height: 24px;
   place-items: center;
   padding: 0 4px;
   border: 1px solid rgba(6, 19, 13, 0.9);
   border-radius: 99px;
   color: #f2e4ca;
   font-family: "Manrope Variable", var(--font-sans);
-  font-size: 9px;
+  font-size: 12.5px;
   font-weight: 750;
   line-height: 1;
   background: #122a20;
@@ -2158,14 +2211,14 @@ onBeforeUnmount(() => {
   top: -4px;
   left: -4px;
   display: grid;
-  min-width: 19px;
-  height: 19px;
+  min-width: 23px;
+  height: 23px;
   place-items: center;
   padding: 0 4px;
   border: 1px solid rgba(255, 232, 195, 0.45);
   border-radius: 99px;
   color: #241b11;
-  font-size: 9px;
+  font-size: 11.5px;
   font-style: normal;
   font-weight: 800;
   line-height: 1;
@@ -2185,9 +2238,9 @@ onBeforeUnmount(() => {
 .bank-token__name {
   overflow: hidden;
   max-width: 100%;
-  color: rgba(232, 214, 182, 0.49);
-  font-size: 8.5px;
-  font-weight: 500;
+  color: rgba(237, 221, 193, 0.7);
+  font-size: 11.5px;
+  font-weight: 550;
   letter-spacing: 0.015em;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -2195,8 +2248,8 @@ onBeforeUnmount(() => {
 }
 
 .bank-token__name i {
-  color: rgba(227, 190, 126, 0.52);
-  font-size: 7.5px;
+  color: rgba(235, 201, 141, 0.68);
+  font-size: 10px;
   font-style: normal;
 }
 
@@ -2272,7 +2325,7 @@ onBeforeUnmount(() => {
   border: 0;
   color: rgba(233, 214, 182, 0.43);
   font: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
   background: transparent;
@@ -2313,7 +2366,7 @@ onBeforeUnmount(() => {
   padding: 0 4px;
   border-radius: 99px;
   color: #261b0f;
-  font-size: 8px;
+  font-size: 10px;
   font-style: normal;
   font-weight: 800;
   line-height: 1;
@@ -2395,7 +2448,7 @@ onBeforeUnmount(() => {
 
 .feed-item__copy p {
   color: rgba(235, 219, 193, 0.65);
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.65;
 }
 
@@ -2408,7 +2461,7 @@ onBeforeUnmount(() => {
   display: block;
   margin-top: 2px;
   color: rgba(229, 207, 170, 0.28);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.05em;
 }
 
@@ -2463,7 +2516,7 @@ onBeforeUnmount(() => {
 
 .chat-empty p {
   max-width: 210px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.75;
 }
 
@@ -2487,13 +2540,13 @@ onBeforeUnmount(() => {
   gap: 6px;
   margin-bottom: 3px;
   color: rgba(232, 213, 181, 0.3);
-  font-size: 8px;
+  font-size: 10.5px;
   line-height: 1.2;
 }
 
 .chat-message__meta b {
   color: rgba(237, 219, 188, 0.58);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
 }
 
@@ -2502,7 +2555,7 @@ onBeforeUnmount(() => {
 }
 
 .chat-message__meta time {
-  font-size: 8px;
+  font-size: 10.5px;
 }
 
 .chat-message__body p {
@@ -2510,7 +2563,7 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(231, 205, 161, 0.1);
   border-radius: 3px 12px 12px 12px;
   color: rgba(240, 227, 205, 0.82);
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.65;
   overflow-wrap: anywhere;
   background: rgba(255, 255, 255, 0.038);
@@ -2545,7 +2598,7 @@ onBeforeUnmount(() => {
   border-radius: 99px;
   color: rgba(233, 214, 182, 0.52);
   font: inherit;
-  font-size: 8.5px;
+  font-size: 11px;
   line-height: 1.2;
   white-space: nowrap;
   background: rgba(255, 255, 255, 0.025);
@@ -2577,7 +2630,7 @@ onBeforeUnmount(() => {
   flex: 1;
   padding: 0 10px;
   border-radius: 10px;
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
 
 .chat-send {
@@ -2642,7 +2695,7 @@ onBeforeUnmount(() => {
 
 .setting-row small {
   color: rgba(232, 213, 181, 0.38);
-  font-size: 9.5px;
+  font-size: 11.5px;
   line-height: 1.5;
 }
 
@@ -2688,7 +2741,7 @@ onBeforeUnmount(() => {
 .settings-note {
   margin-top: 11px;
   color: rgba(231, 211, 176, 0.32);
-  font-size: 9.5px;
+  font-size: 11.5px;
   line-height: 1.7;
 }
 
@@ -2710,7 +2763,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1400px) {
   .table-layout {
-    grid-template-columns: 219px minmax(0, 1fr) 270px;
+    grid-template-columns: 228px minmax(0, 1fr) 280px;
     gap: 11px;
     padding-right: 13px;
     padding-left: 13px;
@@ -2786,9 +2839,9 @@ onBeforeUnmount(() => {
   }
 
   .rail-list :deep(.player-card__avatar) {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
   }
 
   .rail-list :deep(.player-card__bonuses) {
@@ -2800,7 +2853,7 @@ onBeforeUnmount(() => {
   }
 
   .rail-list :deep(.player-card__score b) {
-    font-size: 25px;
+    font-size: 28px;
   }
 
   .rail-note {
@@ -2872,7 +2925,7 @@ onBeforeUnmount(() => {
   }
 
   .rail-list :deep(.player-card) {
-    flex: 0 0 166px;
+    flex: 0 0 176px;
   }
 
   .rail-list :deep(.player-card__self-tag),
@@ -2902,10 +2955,6 @@ onBeforeUnmount(() => {
     flex: 0 0 132px;
   }
 
-  .section-label small {
-    display: none;
-  }
-
   .market-tier {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -2929,7 +2978,7 @@ onBeforeUnmount(() => {
   }
 
   .market-tier__sign span {
-    font-size: 9px;
+    font-size: 10.5px;
     letter-spacing: 0.1em;
     writing-mode: horizontal-tb;
   }
@@ -2990,8 +3039,8 @@ onBeforeUnmount(() => {
   }
 
   .table-topbar__room > b {
-    max-width: 92px;
-    font-size: 13px;
+    max-width: 118px;
+    font-size: 14.5px;
   }
 
   .table-topbar__room {
@@ -2999,7 +3048,7 @@ onBeforeUnmount(() => {
   }
 
   .table-topbar__code {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .table-topbar__center {
@@ -3115,7 +3164,7 @@ onBeforeUnmount(() => {
   .reserved-empty {
     min-height: 3.1rem;
     gap: 3px;
-    font-size: 8px;
+    font-size: 10.5px;
   }
 
   .reserved-empty span {
@@ -3134,15 +3183,15 @@ onBeforeUnmount(() => {
   }
 
   .bank__copy small {
-    max-width: 180px;
-    font-size: 8px;
+    max-width: 200px;
+    font-size: 11px;
     white-space: normal;
   }
 
   .bank__confirm {
     min-height: 31px;
     padding: 0 9px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .bank__tokens {
@@ -3150,27 +3199,27 @@ onBeforeUnmount(() => {
   }
 
   .bank-token__disc {
-    width: 36px;
+    width: 42px;
   }
 
   .bank-token__disc > b {
     right: -2px;
     bottom: -3px;
-    min-width: 17px;
-    height: 17px;
-    font-size: 8px;
+    min-width: 21px;
+    height: 21px;
+    font-size: 10.5px;
   }
 
   .bank-token__disc > em {
     top: -4px;
     left: -3px;
-    min-width: 17px;
-    height: 17px;
-    font-size: 8px;
+    min-width: 20px;
+    height: 20px;
+    font-size: 10px;
   }
 
   .bank-token__name {
-    font-size: 7.5px;
+    font-size: 10px;
   }
 
   .bank-token__name i {
@@ -3178,14 +3227,14 @@ onBeforeUnmount(() => {
   }
 
   .table-reconnect {
-    font-size: 9px;
+    font-size: 10.5px;
     padding: 7px 11px;
   }
 }
 
 @media (max-width: 380px) {
   .table-topbar__room > b {
-    max-width: 62px;
+    max-width: 104px;
   }
 
   .table-topbar__right .icon-button:nth-child(2) {

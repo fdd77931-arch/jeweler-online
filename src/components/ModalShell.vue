@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
 
 .modal-header__eyebrow {
   color: rgba(226, 194, 141, 0.7);
-  font-size: 9px;
+  font-size: 10.5px;
 }
 
 .modal-header__title {

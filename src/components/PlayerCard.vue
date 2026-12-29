@@ -39,26 +39,30 @@ const tokenCount = computed(() =>
         <Crown
           v-if="player.isHost"
           class="player-card__host"
-          :size="12"
+          :size="14"
           :stroke-width="1.7"
           aria-label="房主"
         />
-        <Bot v-if="player.isBot" :size="13" :stroke-width="1.8" aria-label="电脑对手" />
+        <Bot v-if="player.isBot" :size="15" :stroke-width="1.8" aria-label="电脑对手" />
         <WifiOff
           v-if="!player.connected"
           class="player-card__offline-icon"
-          :size="12"
+          :size="14"
           aria-label="暂时离线"
         />
+        <span class="player-card__score">
+          <b>{{ player.score }}</b>
+          <small>分</small>
+        </span>
       </span>
-      <span class="player-card__bonuses" aria-label="永久宝石加成">
+      <span class="player-card__bonuses" aria-label="永久宝石奖励">
         <span
           v-for="color in GEM_ORDER"
           :key="color"
           class="player-card__bonus"
           :class="{ 'is-zero': player.bonuses[color] === 0 }"
         >
-          <GemIcon :color="color" size="13" :muted="player.bonuses[color] === 0" />
+          <GemIcon :color="color" size="16" :muted="player.bonuses[color] === 0" />
           <b>{{ player.bonuses[color] }}</b>
         </span>
       </span>
@@ -72,11 +76,6 @@ const tokenCount = computed(() =>
         <span v-else>{{ active ? '行动中' : '在场' }}</span>
       </span>
     </span>
-    <span class="player-card__score">
-      <b>{{ player.score }}</b>
-      <small>分</small>
-    </span>
-    <span v-if="active" class="player-card__turn-dot" aria-hidden="true"></span>
   </button>
 </template>
 
@@ -86,11 +85,11 @@ const tokenCount = computed(() =>
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 88px;
+  min-height: 94px;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   overflow: hidden;
-  padding: 11px 12px 10px 14px;
+  padding: 12px 14px 11px 15px;
   border: 1px solid rgba(233, 215, 184, 0.09);
   border-radius: 14px;
   color: #f2eadc;
@@ -160,15 +159,15 @@ const tokenCount = computed(() =>
 .player-card__avatar {
   position: relative;
   display: grid;
-  width: 39px;
-  height: 39px;
+  width: 42px;
+  height: 42px;
   flex: none;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--seat-accent) 58%, #fff 10%);
   border-radius: 50%;
   color: #1a201a;
   font-family: "Songti SC", "STSong", Georgia, serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   background:
     radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.9), transparent 32%),
@@ -183,14 +182,14 @@ const tokenCount = computed(() =>
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .player-card__name-row {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   color: rgba(237, 221, 194, 0.72);
 }
 
@@ -198,7 +197,7 @@ const tokenCount = computed(() =>
   overflow: hidden;
   margin-right: 1px;
   color: #f7f0e3;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.015em;
   text-overflow: ellipsis;
@@ -211,7 +210,7 @@ const tokenCount = computed(() =>
   border: 1px solid rgba(227, 188, 123, 0.3);
   border-radius: 99px;
   color: #efd5aa;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.08em;
@@ -230,23 +229,28 @@ const tokenCount = computed(() =>
 
 .player-card__bonuses {
   display: flex;
+  width: 100%;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 4px;
 }
 
 .player-card__bonus {
   display: inline-flex;
+  min-width: 0;
+  flex: 1 1 0;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
+  gap: 3px;
   color: #e9d9bd;
-  font-size: 9px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1;
 }
 
 .player-card__bonus.is-zero {
-  color: rgba(234, 221, 199, 0.28);
+  color: rgba(234, 221, 199, 0.42);
 }
 
 .player-card__bonus b {
@@ -256,9 +260,9 @@ const tokenCount = computed(() =>
 .player-card__meta {
   display: flex;
   align-items: center;
-  gap: 5px;
-  color: rgba(232, 218, 192, 0.45);
-  font-size: 9px;
+  gap: 6px;
+  color: rgba(232, 218, 192, 0.68);
+  font-size: 12px;
   font-weight: 550;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -275,14 +279,15 @@ const tokenCount = computed(() =>
   display: flex;
   flex: none;
   align-items: baseline;
-  gap: 2px;
+  gap: 3px;
+  margin-left: auto;
   color: #f2dbae;
   font-family: "Cormorant Garamond", Georgia, serif;
   line-height: 0.85;
 }
 
 .player-card__score b {
-  font-size: 29px;
+  font-size: 32px;
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -290,40 +295,13 @@ const tokenCount = computed(() =>
 .player-card__score small {
   color: rgba(235, 212, 174, 0.55);
   font-family: "Manrope Variable", "PingFang SC", sans-serif;
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 600;
-}
-
-.player-card__turn-dot {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #f2d7a3;
-  box-shadow: 0 0 0 3px rgba(240, 211, 162, 0.13);
-  animation: turn-pulse 2s ease-in-out infinite;
-}
-
-@keyframes turn-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .player-card {
     transition: none;
-  }
-  .player-card__turn-dot {
-    animation: none;
   }
 }
 </style>

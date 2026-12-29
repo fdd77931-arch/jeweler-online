@@ -328,7 +328,7 @@ function close(): void {
   justify-content: center;
   gap: 8px;
   color: rgba(233, 213, 182, 0.5);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -347,13 +347,13 @@ function close(): void {
   justify-content: center;
   gap: 5px;
   color: rgba(232, 214, 181, 0.46);
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .card-action__credit {
   margin: 0 auto;
   color: rgba(230, 212, 180, 0.36);
-  font-size: 9px;
+  font-size: 10.5px;
   line-height: 1.65;
   text-align: center;
 }
@@ -363,7 +363,7 @@ function close(): void {
   overflow: hidden;
   color: rgba(235, 218, 189, 0.58);
   font-family: var(--font-serif);
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -423,7 +423,7 @@ function close(): void {
 
 .card-action__headline p {
   color: rgba(234, 218, 194, 0.56);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -446,14 +446,14 @@ function close(): void {
   gap: 10px;
   margin-bottom: 11px;
   color: rgba(238, 221, 194, 0.78);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 650;
   letter-spacing: 0.07em;
 }
 
 .pay-ledger__player {
   color: rgba(233, 213, 181, 0.4);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0;
 }
@@ -485,7 +485,7 @@ function close(): void {
   align-items: center;
   gap: 7px;
   color: rgba(239, 226, 206, 0.8);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 550;
   white-space: nowrap;
 }
@@ -497,7 +497,7 @@ function close(): void {
   justify-content: flex-end;
   gap: 5px;
   color: rgba(236, 220, 194, 0.55);
-  font-size: 10.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -539,7 +539,7 @@ function close(): void {
   padding-top: 10px;
   border-top: 1px solid rgba(231, 205, 161, 0.09);
   color: rgba(230, 213, 184, 0.4);
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .pay-ledger__summary span {
@@ -567,13 +567,13 @@ function close(): void {
   gap: 8px;
   padding: 8px 0;
   color: #a8dac1;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .pay-ledger__short {
   margin-top: 10px;
   color: #eab38e;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.65;
 }
 
@@ -586,7 +586,7 @@ function close(): void {
   border: 1px solid rgba(231, 182, 108, 0.16);
   border-radius: 11px;
   color: #e7c393;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.6;
   background: rgba(147, 96, 40, 0.1);
 }
@@ -679,7 +679,7 @@ function close(): void {
 .deck-fan__brand {
   color: rgba(236, 207, 160, 0.7);
   font-family: "Manrope Variable", sans-serif;
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.28em;
 }
@@ -687,7 +687,7 @@ function close(): void {
 .deck-fan__caption {
   color: rgba(234, 209, 168, 0.38);
   font-family: "Manrope Variable", sans-serif;
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.17em;
 }
@@ -700,14 +700,14 @@ function close(): void {
 .deck-fan--back1 > span,
 .deck-fan--back2 > span {
   font-family: "Manrope Variable", sans-serif;
-  font-size: 8px;
+  font-size: 9.5px;
   letter-spacing: 0.25em;
 }
 
 .deck-action__copy .eyebrow {
   margin-bottom: 12px;
   color: rgba(228, 195, 139, 0.7);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .deck-action__copy h3 {
@@ -721,7 +721,7 @@ function close(): void {
 
 .deck-action__copy > p {
   color: rgba(234, 218, 194, 0.57);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.85;
 }
 
@@ -750,13 +750,13 @@ function close(): void {
 
 .deck-action__facts b {
   color: #eeddc4;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
 .deck-action__facts small {
   color: rgba(232, 214, 181, 0.38);
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .deck-action__confirm {
@@ -765,7 +765,7 @@ function close(): void {
   border: 1px solid rgba(231, 183, 109, 0.2);
   border-radius: 10px;
   color: #e9c18b !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   background: rgba(139, 90, 40, 0.12);
 }
 

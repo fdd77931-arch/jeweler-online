@@ -195,7 +195,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
   border: 1px solid rgba(231, 201, 149, 0.17);
   border-radius: 99px;
   color: rgba(237, 217, 183, 0.68);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -215,7 +215,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 
 .tableau__identity p {
   color: rgba(232, 215, 186, 0.46);
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.55;
 }
 
@@ -232,7 +232,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
   align-self: center;
   margin-right: 3px;
   color: rgba(232, 212, 177, 0.4);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   writing-mode: vertical-rl;
 }
@@ -246,7 +246,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 
 .tableau__score small {
   color: rgba(232, 211, 175, 0.5);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .tableau__stats {
@@ -284,7 +284,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 
 .tableau__stats small {
   color: rgba(231, 213, 181, 0.4);
-  font-size: 8.5px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -319,7 +319,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
   align-items: center;
   gap: 5px;
   color: rgba(243, 228, 203, 0.82);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.045em;
 }
@@ -330,7 +330,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 
 .tableau__block-title small {
   color: rgba(231, 213, 181, 0.34);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .tableau__gems {
@@ -360,7 +360,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 
 .tableau__gem small {
   color: rgba(232, 214, 184, 0.4);
-  font-size: 8px;
+  font-size: 10.5px;
   white-space: nowrap;
 }
 
@@ -381,14 +381,14 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
   padding: 5px 6px;
   border-radius: 8px;
   color: rgba(235, 220, 195, 0.63);
-  font-size: 9.5px;
+  font-size: 11.5px;
   background: rgba(255, 255, 255, 0.025);
 }
 
 .tableau__token b {
   margin-left: auto;
   color: #e6cfa9;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
@@ -412,7 +412,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
 .tableau__empty {
   padding: 7px 0 4px;
   color: rgba(231, 214, 183, 0.4);
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.7;
 }
 
@@ -435,7 +435,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
   border-radius: 8px;
   color: rgba(232, 200, 148, 0.55);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 6px;
+  font-size: 9px;
   letter-spacing: 0.1em;
   background:
     repeating-linear-gradient(45deg, transparent 0 7px, rgba(229, 193, 131, 0.06) 7px 8px),
@@ -446,7 +446,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
   flex: 1;
   min-width: 180px;
   color: rgba(231, 214, 183, 0.4);
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.65;
 }
 

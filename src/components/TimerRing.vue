@@ -136,7 +136,7 @@ const label = computed(() => {
 .timer-ring__eyebrow {
   color: rgba(231, 201, 153, 0.52);
   font-family: "Manrope Variable", "Manrope", sans-serif;
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
 }

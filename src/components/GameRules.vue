@@ -156,7 +156,7 @@
   flex: none;
   padding-top: 2px;
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
   white-space: nowrap;
@@ -164,7 +164,7 @@
 
 .rules__note p {
   color: rgba(237, 222, 199, 0.66);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
