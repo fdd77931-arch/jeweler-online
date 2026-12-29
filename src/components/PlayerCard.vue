@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { Bot, Crown, WifiOff } from 'lucide-vue-next';
 import type { PlayerView } from '@shared/types';
 import GemIcon from './GemIcon.vue';
-import { GEM_ORDER, seatAccent } from '@/lib/ui';
+import { GEM_META, TOKEN_ORDER, seatAccent } from '@/lib/ui';
 
 const props = defineProps<{
   player: PlayerView;
@@ -16,6 +16,25 @@ const initial = computed(() => Array.from(props.player.name)[0] ?? '宾');
 const accent = computed(() => seatAccent(props.player.seat));
 const tokenCount = computed(() =>
   Object.values(props.player.tokens).reduce((sum, count) => sum + count, 0),
+);
+const gems = computed(() =>
+  TOKEN_ORDER.map((color) => {
+    const bonus = color === 'gold' ? 0 : props.player.bonuses[color];
+    const held = props.player.tokens[color];
+    return {
+      color,
+      label: GEM_META[color].label,
+      bonus,
+      held,
+      total: bonus + held,
+    };
+  }),
+);
+const gemsAria = computed(
+  () =>
+    `可用宝石（永久奖励加手牌）：${gems.value
+      .map((gem) => `${gem.label} ${gem.total} 枚`)
+      .join('，')}`,
 );
 </script>
 
@@ -55,15 +74,20 @@ const tokenCount = computed(() =>
           <small>分</small>
         </span>
       </span>
-      <span class="player-card__bonuses" aria-label="永久宝石奖励">
+      <span class="player-card__bonuses" :aria-label="gemsAria">
         <span
-          v-for="color in GEM_ORDER"
-          :key="color"
+          v-for="gem in gems"
+          :key="gem.color"
           class="player-card__bonus"
-          :class="{ 'is-zero': player.bonuses[color] === 0 }"
+          :class="{ 'is-zero': gem.total === 0 }"
+          :title="
+            gem.color === 'gold'
+              ? `黄金（万能）：手牌 ${gem.held} 枚`
+              : `${gem.label}：永久奖励 ${gem.bonus} + 手牌 ${gem.held} = 可用 ${gem.total} 枚`
+          "
         >
-          <GemIcon :color="color" size="16" :muted="player.bonuses[color] === 0" />
-          <b>{{ player.bonuses[color] }}</b>
+          <GemIcon :color="gem.color" size="16" :muted="gem.total === 0" />
+          <b>{{ gem.total }}</b>
         </span>
       </span>
       <span class="player-card__meta">
@@ -228,20 +252,20 @@ const tokenCount = computed(() =>
 }
 
 .player-card__bonuses {
-  display: flex;
+  display: grid;
   width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 3px;
 }
 
 .player-card__bonus {
-  display: inline-flex;
+  display: flex;
   min-width: 0;
-  flex: 1 1 0;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   color: #e9d9bd;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
@@ -250,7 +274,7 @@ const tokenCount = computed(() =>
 }
 
 .player-card__bonus.is-zero {
-  color: rgba(234, 221, 199, 0.42);
+  color: rgba(234, 221, 199, 0.5);
 }
 
 .player-card__bonus b {

@@ -44,9 +44,9 @@ const pixelSize = computed(() =>
     <path
       d="M22 8h56l18 29L50 104 4 37Z"
       fill="none"
-      stroke="#fff"
-      stroke-opacity="0.32"
-      stroke-width="1.4"
+      :stroke="meta.edge ?? '#ffffff'"
+      :stroke-opacity="meta.edge ? 0.82 : 0.38"
+      :stroke-width="meta.edge ? 1.8 : 1.4"
       stroke-linejoin="round"
     />
     <path d="M31 37h38M22 8l9 29M78 8l-9 29" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1" />

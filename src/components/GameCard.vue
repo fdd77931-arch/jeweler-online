@@ -437,7 +437,7 @@ function onClick(): void {
 }
 
 /* Gem-color grading keeps each painting recognizable while giving the card a family tint. */
-.art-card--white { --gem-accent: #f1eadc; --gem-light: #fffaf0; }
+.art-card--white { --gem-accent: #f8f3e8; --gem-light: #ffffff; }
 .art-card--white .art-card__media img { filter: saturate(0.76) contrast(1.04) brightness(1.03); }
 .art-card--white .art-card__shade {
   background:
@@ -454,12 +454,12 @@ function onClick(): void {
 .art-card--red { --gem-accent: #e85a6c; --gem-light: #ffa6ae; }
 .art-card--red .art-card__media img { filter: saturate(1.03) contrast(1.05) brightness(0.93) hue-rotate(-3deg); }
 
-.art-card--black { --gem-accent: #aaa1c2; --gem-light: #d9d1ea; }
+.art-card--black { --gem-accent: #3f4656; --gem-light: #929cb5; }
 .art-card--black .art-card__media img { filter: saturate(0.76) contrast(1.08) brightness(0.82); }
 .art-card--black .art-card__shade {
   background:
     linear-gradient(180deg, rgba(2, 6, 4, 0.82) 0%, rgba(4, 9, 6, 0.1) 30%, rgba(4, 9, 6, 0.08) 56%, rgba(2, 7, 4, 0.94) 100%),
-    radial-gradient(circle at 86% 15%, rgba(180, 170, 206, 0.24), transparent 38%);
+    radial-gradient(circle at 86% 15%, rgba(170, 184, 210, 0.22), transparent 38%);
 }
 
 /* Compact upright card used inside collections and the reserved-card tray. */

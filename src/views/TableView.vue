@@ -827,6 +827,7 @@ onBeforeUnmount(() => {
               <span class="eyebrow eyebrow--plain">At This Table</span>
               <small>{{ state.players.length }} 位宾客</small>
             </div>
+            <p class="rail-legend">宝石数字 = 永久奖励 + 手牌</p>
             <div class="rail-list">
               <PlayerCard
                 v-for="player in state.players"
@@ -1565,6 +1566,13 @@ onBeforeUnmount(() => {
 .rail-heading small {
   color: rgba(233, 214, 181, 0.32);
   font-size: 11.5px;
+}
+
+.rail-legend {
+  margin: 0 4px 9px;
+  color: rgba(232, 214, 181, 0.56);
+  font-size: 11.5px;
+  line-height: 1.45;
 }
 
 .rail-list {
@@ -2844,10 +2852,6 @@ onBeforeUnmount(() => {
     font-size: 15px;
   }
 
-  .rail-list :deep(.player-card__bonuses) {
-    display: none;
-  }
-
   .rail-list :deep(.player-card__meta) {
     display: none;
   }
@@ -2931,6 +2935,10 @@ onBeforeUnmount(() => {
   .rail-list :deep(.player-card__self-tag),
   .rail-list :deep(.player-card__host) {
     display: none;
+  }
+
+  .rail-list :deep(.player-card__bonuses) {
+    gap: 2px;
   }
 
   .board__prompt {

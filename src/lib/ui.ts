@@ -9,6 +9,7 @@ export interface GemMeta {
   english: string;
   accent: string;
   light: string;
+  edge?: string;
   code: string;
 }
 
@@ -17,8 +18,8 @@ export const GEM_META: Record<TokenColor, GemMeta> = {
     label: '钻石',
     short: '钻',
     english: 'Diamond',
-    accent: '#f1e9da',
-    light: '#fffaf0',
+    accent: '#f8f3e8',
+    light: '#ffffff',
     code: 'white',
   },
   blue: {
@@ -49,8 +50,9 @@ export const GEM_META: Record<TokenColor, GemMeta> = {
     label: '缟玛瑙',
     short: '缟',
     english: 'Onyx',
-    accent: '#aaa1c2',
-    light: '#d9d1ea',
+    accent: '#3f4656',
+    light: '#929cb5',
+    edge: '#c9d2e6',
     code: 'black',
   },
   gold: {
