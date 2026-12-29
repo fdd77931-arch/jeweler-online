@@ -106,7 +106,7 @@ function onClick(): void {
             :style="{ '--token-accent': GEM_META[color].accent, '--token-light': GEM_META[color].light }"
           >
             <b>{{ card.cost[color] }}</b>
-            <GemIcon :color="color" size="0.9em" />
+            <GemIcon :color="color" size="1.2em" />
           </span>
         </span>
 
@@ -348,12 +348,12 @@ function onClick(): void {
 .art-card__cost {
   position: absolute;
   z-index: 8;
-  bottom: 0.72em;
-  left: 0.68em;
+  bottom: 0.64em;
+  left: 0.62em;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2em;
+  gap: 0.26em;
 }
 
 .art-card__token {
@@ -361,8 +361,8 @@ function onClick(): void {
   --token-light: #ffe2a9;
   position: relative;
   display: grid;
-  width: 3.4em;
-  height: 3.4em;
+  width: 4.1em;
+  height: 4.1em;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--token-light) 62%, rgba(255, 255, 255, 0.2));
   border-radius: 50%;
@@ -378,15 +378,15 @@ function onClick(): void {
 
 .art-card__token b {
   font-family: "Manrope Variable", "Manrope", sans-serif;
-  font-size: 1.95em;
+  font-size: 2.4em;
   font-weight: 800;
   line-height: 1;
 }
 
 .art-card__token :deep(.gem-icon) {
   position: absolute;
-  right: -0.1em;
-  bottom: -0.12em;
+  right: -0.14em;
+  bottom: -0.15em;
   filter: drop-shadow(0 0.08em 0.15em rgba(0, 0, 0, 0.45));
 }
 
