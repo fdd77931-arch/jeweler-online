@@ -36,12 +36,6 @@ const title = computed(() => {
   if (!props.card) return '';
   return `${GEM_META[props.card.bonus].label}发展卡`;
 });
-const eyebrow = computed(() => {
-  if (props.mode === 'deck') return `Tier ${ROMAN[props.tier ?? 1]} · Blind Reserve`;
-  if (props.source === 'reserved') return 'Your Reserved Card';
-  return 'At the Market';
-});
-
 const payment = computed(() => {
   if (!props.card || !props.player) return null;
   return calculatePayment(props.player, props.card);
@@ -127,7 +121,6 @@ function close(): void {
   <ModalShell
     :open="open"
     :title="title"
-    :eyebrow="eyebrow"
     size="lg"
     variant="sheet"
     panel-class="action-panel"
@@ -140,7 +133,7 @@ function close(): void {
             <GameCard :card="card" :interactive="false" />
           </div>
           <div class="card-action__preview-meta">
-            <span>TIER {{ ROMAN[card.tier] }}</span>
+            <span>{{ ROMAN[card.tier] }} 级</span>
             <i></i>
             <span>{{ card.points }} 分</span>
             <i></i>
@@ -212,7 +205,7 @@ function close(): void {
               </span>
             </div>
             <p v-if="!affordable" class="pay-ledger__short">
-              还缺少 {{ payment?.shortfall }} 枚宝石。先拿取或预留一些宝石，再回来将它收入囊中。
+              还差 {{ payment?.shortfall }} 枚宝石。可以先拿宝石，或预留这张牌。
             </p>
           </div>
 
@@ -222,7 +215,7 @@ function close(): void {
           </div>
           <div v-else-if="source === 'market' && reserveFull" class="card-action__notice">
             <Lock :size="13" :stroke-width="1.7" aria-hidden="true" />
-            你的留牌位已满（3 / 3）。购买一张留牌后，才能再次预留。
+            留牌位已满（3 / 3）。先买一张留牌，才能继续预留。
           </div>
         </div>
       </div>
@@ -236,31 +229,30 @@ function close(): void {
           <div class="deck-fan deck-fan--front"></div>
         </div>
         <div class="deck-action__copy">
-          <span class="eyebrow eyebrow--plain">{{ ROMAN[tier] === 'I' ? '初阶' : ROMAN[tier] === 'II' ? '名家' : '传奇' }}牌堆的秘密</span>
-          <h3>盲选一张，留给自己。</h3>
+          <h3>从牌堆顶拿一张牌</h3>
           <p>
-            从 {{ tier }} 级牌堆顶取走一张牌，正面朝下放入你的留牌区。在你购买它之前，对手只能看到你的留牌数量，永远看不到牌面。
+            从 {{ tier }} 级牌堆顶拿一张牌，正面朝下放进留牌区。购买之前，对手只看到你的留牌数量，看不到牌面。
           </p>
           <div class="deck-action__facts">
             <div>
               <GemIcon color="gold" size="23" />
               <span>
                 <b>{{ goldAvailable ? '可领取 1 枚黄金' : '黄金已被领完' }}</b>
-                <small>黄金会随这次预留一并进入你的手牌</small>
+                <small>会随这次预留一起进入你的手牌</small>
               </span>
             </div>
             <div>
               <Lock :size="20" :stroke-width="1.4" aria-hidden="true" />
               <span>
                 <b>留牌位 {{ player?.reservedCount ?? 0 }} / 3</b>
-                <small>最多同时保留三张卡牌</small>
+                <small>最多同时保留 3 张</small>
               </span>
             </div>
           </div>
           <p v-if="blockedReason" class="deck-action__notice">{{ blockedReason }}</p>
           <p v-else-if="reserveFull" class="deck-action__notice">你的留牌位已满（3 / 3）。</p>
           <p v-if="confirmingReserve" class="deck-action__confirm">
-            再按一次，确认从 {{ tier }} 级牌堆秘密预留。
+            再按一次确认。
           </p>
         </div>
       </div>

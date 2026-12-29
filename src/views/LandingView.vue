@@ -9,10 +9,8 @@ import {
   Github,
   LoaderCircle,
   Lock,
-  Radio,
   RefreshCw,
   Search,
-  Sparkles,
   Users,
 } from 'lucide-vue-next';
 import BrandMark from '@/components/BrandMark.vue';
@@ -76,9 +74,9 @@ const canJoin = computed(
 const previewBlockedMessage = computed(() => {
   const room = joinPreview.value;
   if (!room) return '';
-  if (room.phase === 'playing') return '这场牌局已经开始。只有原座位的玩家，才能通过自己的设备重返牌局。';
-  if (room.phase === 'finished') return '这场牌局已经结束，请开设一张新的牌桌。';
-  if (room.playerCount >= room.maxPlayers) return '这张牌桌已经座无虚席，去看看其他牌桌吧。';
+  if (room.phase === 'playing') return '牌局已经开始。只有原来的玩家可以重新进入。';
+  if (room.phase === 'finished') return '牌局已经结束，可以开设一张新牌桌。';
+  if (room.playerCount >= room.maxPlayers) return '这张牌桌已经满了，去看看其他牌桌吧。';
   return '';
 });
 
@@ -127,7 +125,7 @@ async function submitCreate(): Promise<void> {
     saveSession(session);
     rememberPlayerName(session.name);
     createOpen.value = false;
-    notify('牌桌已经备好，正在为你入席…', 'success');
+    notify('牌桌已创建，正在进入…', 'success');
     await router.push({ name: 'table', params: { code: session.roomId } });
   } catch (error) {
     createError.value = error instanceof Error ? error.message : '没能开设牌桌，请稍后再试。';
@@ -153,7 +151,7 @@ async function lookupRoom(): Promise<void> {
   const code = joinCode.value.trim().toUpperCase();
   if (!/^[A-Z0-9]{5}$/.test(code)) {
     joinPreview.value = null;
-    joinLookupError.value = '房间码是 5 位字母或数字，请再检查一下。';
+    joinLookupError.value = '房间码为 5 位字母或数字，请检查后重试。';
     return;
   }
   const existing = getSession(code);
@@ -169,10 +167,10 @@ async function lookupRoom(): Promise<void> {
     joinPreview.value = null;
     joinLookupError.value =
       error instanceof ApiRequestError && error.status === 404
-        ? '没有找到这个房间，请核对邀请码。'
+        ? '没有找到这个房间，请检查房间码。'
         : error instanceof Error
           ? error.message
-          : '暂时无法查看牌桌。';
+          : '暂时无法加载牌桌。';
   } finally {
     lookupLoading.value = false;
   }
@@ -183,7 +181,7 @@ async function submitJoin(): Promise<void> {
   joinError.value = '';
   const name = joinName.value.trim();
   if (!name) {
-    joinError.value = '入席之前，先告诉我们你的称呼。';
+    joinError.value = '请填写你的称呼。';
     return;
   }
   if (Array.from(name).length > 16) {
@@ -196,10 +194,10 @@ async function submitJoin(): Promise<void> {
     saveSession(session);
     rememberPlayerName(session.name);
     joinOpen.value = false;
-    notify('入席成功，牌桌见。', 'success');
+    notify('已加入牌桌。', 'success');
     await router.push({ name: 'table', params: { code: session.roomId } });
   } catch (error) {
-    joinError.value = error instanceof Error ? error.message : '入席失败，请稍后再试。';
+    joinError.value = error instanceof Error ? error.message : '加入失败，请稍后再试。';
     if (error instanceof ApiRequestError && ['ROOM_FULL', 'ROOM_LOCKED', 'ROOM_EXISTS'].includes(error.code ?? '')) {
       joinPreview.value = null;
       joinLookupError.value = joinError.value;
@@ -251,17 +249,15 @@ onBeforeUnmount(() => {
     <div class="landing__ambient landing__ambient--two" aria-hidden="true"></div>
 
     <header class="landing-nav">
-      <a class="brand" href="#top" aria-label="Maison Jade 宝石商人 首页">
+      <a class="brand" href="#top" aria-label="宝石商人 首页">
         <BrandMark :size="43" />
         <span class="brand__copy">
-          <b>MAISON JADE</b>
-          <small>宝石商人</small>
+          <b>宝石商人</b>
         </span>
       </a>
       <nav class="landing-nav__links" aria-label="主导航">
-        <a href="#tables">牌桌大厅</a>
-        <a href="#experience">牌桌体验</a>
-        <button type="button" @click="rulesOpen = true">玩法</button>
+        <a href="#tables">公开牌桌</a>
+        <button type="button" @click="rulesOpen = true">玩法规则</button>
       </nav>
       <div class="landing-nav__actions">
         <a
@@ -292,71 +288,26 @@ onBeforeUnmount(() => {
     </header>
 
     <main id="top">
-      <section class="hero">
-        <div class="hero__copy">
-          <span class="eyebrow hero__eyebrow">The Art of the Gem · 为知己而设的牌桌</span>
-          <h1 class="hero__title">
-            在<span class="hero__word">宝石</span>与<br />
-            野心之间，<br />
-            <em>落子无悔。</em>
-          </h1>
-          <p class="hero__description">
-            一间只属于你们的私人牌室。收集宝石、延揽贵族、读懂对手——在灯光与丝绒之间，成为今晚最耀眼的宝石商人。
-          </p>
-          <div class="hero__actions">
-            <button type="button" class="btn btn--primary btn--lg" @click="openCreate">
-              开设一张牌桌
-              <ArrowRight :size="17" :stroke-width="1.7" aria-hidden="true" />
-            </button>
-            <button type="button" class="btn btn--ghost btn--lg" @click="openJoin()">加入朋友的牌局</button>
-          </div>
-          <div class="hero__meta">
-            <span><Users :size="15" :stroke-width="1.6" aria-hidden="true" /> 2–4 人实时联机</span>
-            <i aria-hidden="true"></i>
-            <span><Sparkles :size="15" :stroke-width="1.6" aria-hidden="true" /> 免注册 · 邀请码即入席</span>
-          </div>
+      <section class="intro">
+        <h1>宝石商人</h1>
+        <p class="intro__lead">
+          和朋友们在线玩一局：收集宝石、购买发展卡、邀请贵族，先到 15 分获胜。
+        </p>
+        <div class="intro__actions">
+          <button type="button" class="btn btn--primary btn--lg" @click="openCreate">
+            开设一张牌桌
+            <ArrowRight :size="17" :stroke-width="1.7" aria-hidden="true" />
+          </button>
+          <button type="button" class="btn btn--ghost btn--lg" @click="openJoin()">加入朋友的牌局</button>
         </div>
-        <div class="hero__art">
-          <figure class="hero-painting">
-            <div class="hero-painting__frame">
-              <img
-                src="/art/backgrounds/hero.webp"
-                alt="文艺复兴时期的宝石商人在海港边的露台上查看宝石，桌上摆着珠宝、天平和账本"
-              />
-            </div>
-            <figcaption>
-              <i aria-hidden="true"></i>
-              EST. 2026 · 为知己而设的牌桌
-              <i aria-hidden="true"></i>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="ledger" aria-label="游戏概览">
-        <div class="ledger__item">
-          <span class="ledger__value">90</span>
-          <span class="ledger__label">张发展卡</span>
-        </div>
-        <div class="ledger__item">
-          <span class="ledger__value">10</span>
-          <span class="ledger__label">位贵族</span>
-        </div>
-        <div class="ledger__item">
-          <span class="ledger__value">15</span>
-          <span class="ledger__label">分加冕</span>
-        </div>
-        <div class="ledger__item">
-          <span class="ledger__value ledger__value--range">2–4</span>
-          <span class="ledger__label">位宾客同桌</span>
-        </div>
+        <p class="intro__meta">2–4 人 · 不用注册 · 有房间码就能加入</p>
+        <button type="button" class="btn btn--ghost btn--sm intro__rules" @click="rulesOpen = true">玩法规则</button>
       </section>
 
       <section id="tables" class="tables-section">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">The Salon</span>
-            <h2>此刻，等待入席的牌桌</h2>
+            <h2>公开牌桌</h2>
           </div>
           <button
             type="button"
@@ -370,13 +321,13 @@ onBeforeUnmount(() => {
               :class="{ 'is-spinning': roomsRefreshing }"
               aria-hidden="true"
             />
-            刷新大厅
+            刷新
           </button>
         </div>
 
         <div v-if="roomsError" class="lobby-error" role="status">
-          <span>大厅暂时有些安静，我们没能取回牌桌列表。</span>
-          <button type="button" class="btn btn--ghost btn--sm" @click="loadRooms()">再试一次</button>
+          <span>没能加载牌桌列表，请稍后再试。</span>
+          <button type="button" class="btn btn--ghost btn--sm" @click="loadRooms()">重试</button>
         </div>
 
         <div v-if="roomsLoading" class="rooms-grid" aria-label="正在加载牌桌">
@@ -398,13 +349,13 @@ onBeforeUnmount(() => {
             @click="openJoin(room.id)"
           >
             <span class="room-card__top">
-              <span class="room-card__status"><i></i> 等待入席</span>
-              <span class="room-card__timer"><Clock :size="12" :stroke-width="1.7" aria-hidden="true" /> {{ room.turnSeconds }} 秒 / 回合</span>
+              <span class="room-card__status"><i></i> 等待开局</span>
+              <span class="room-card__timer"><Clock :size="12" :stroke-width="1.7" aria-hidden="true" /> 每回合 {{ room.turnSeconds }} 秒</span>
             </span>
             <span class="room-card__title">{{ room.title }}</span>
             <span class="room-card__host">
               <span class="room-card__host-avatar">{{ Array.from(room.hostName)[0] }}</span>
-              房主 · {{ room.hostName }}
+              房主 {{ room.hostName }}
               <span class="room-card__host-code">#{{ room.id }}</span>
             </span>
             <span class="room-card__footer">
@@ -416,10 +367,10 @@ onBeforeUnmount(() => {
                     :class="{ 'is-filled': seat <= room.playerCount }"
                   ></i>
                 </span>
-                <b>{{ room.playerCount }}</b> / {{ room.maxPlayers }} 席
+                <b>{{ room.playerCount }}</b> / {{ room.maxPlayers }} 人
               </span>
               <span class="room-card__enter">
-                入席
+                加入
                 <ArrowUpRight :size="15" :stroke-width="1.7" aria-hidden="true" />
               </span>
             </span>
@@ -429,8 +380,8 @@ onBeforeUnmount(() => {
         <div v-else class="empty-saloon">
           <span class="empty-saloon__mark"><BrandMark :size="54" /></span>
           <div>
-            <h3>今晚的第一张牌桌，正虚位以待。</h3>
-            <p>还没有公开牌局。开设一张，让朋友们循着邀请链接入席。</p>
+            <h3>还没有公开牌桌</h3>
+            <p>开一张牌桌，再把链接发给朋友。</p>
           </div>
           <button type="button" class="btn btn--primary" @click="openCreate">
             开设牌桌
@@ -440,93 +391,37 @@ onBeforeUnmount(() => {
 
         <p class="tables-section__hint">
           <Lock :size="12" :stroke-width="1.7" aria-hidden="true" />
-          公开牌桌每 6 秒自动刷新；私人牌局不会出现在这里，只能凭邀请链接入席。
+          这里只显示公开牌桌，每 6 秒刷新一次。私人牌桌需要用房间码加入。
         </p>
       </section>
 
-      <section id="experience" class="experience-section">
-        <div class="experience-section__intro">
-          <span class="eyebrow">The Experience</span>
-          <h2>像经营一间珠宝行<br />那样，经营每一步。</h2>
-          <p>
-            从第一枚宝石到第 15 分，所有细节都被认真对待：完整的经典牌堆、优雅而克制的交互、不会让你错过的回合计时，以及无论朋友身在何处都能入席的实时牌桌。
-          </p>
-          <button type="button" class="btn btn--outline-gold" @click="rulesOpen = true">
-            读一遍规则
-            <ArrowRight :size="16" :stroke-width="1.7" aria-hidden="true" />
-          </button>
-        </div>
-        <div class="feature-list">
-          <div class="feature">
-            <span class="feature__icon">
-              <img class="feature__art" src="/art/gems/facet/green.webp" alt="" draggable="false" />
-            </span>
-            <div>
-              <span class="feature__index">01</span>
-              <h3>每一次取舍，都有回响</h3>
-              <p>拿三色、拿同色对子，还是留一张未来才能买下的牌？黄金、奖励与十枚宝石的手牌上限，让每一步都值得斟酌。</p>
-            </div>
-          </div>
-          <div class="feature">
-            <span class="feature__icon">
-              <img class="feature__art" src="/art/ui/crown.webp" alt="" draggable="false" />
-            </span>
-            <div>
-              <span class="feature__index">02</span>
-              <h3>贵族只青睐有准备的人</h3>
-              <p>集齐三张同色发展卡，或四种颜色的组合，贵族便会带着 3 分而来。别只顾着眼前，真正的胜局藏在你的牌桌版图里。</p>
-            </div>
-          </div>
-          <div class="feature">
-            <span class="feature__icon"><Radio :size="22" :stroke-width="1.4" aria-hidden="true" /></span>
-            <div>
-              <span class="feature__index">03</span>
-              <h3>朋友在哪里，牌桌就在哪里</h3>
-              <p>无需注册，复制链接就能入席。断线保留座位、回合计时自动推进、实时动态与桌边闲谈，服务器会替你们记住整场对局。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="closing">
-        <div class="closing__ornament closing__ornament--left" aria-hidden="true"></div>
-        <div class="closing__ornament closing__ornament--right" aria-hidden="true"></div>
-        <span class="eyebrow eyebrow--plain">Your Table Awaits</span>
-        <h2>牌桌已经备好，<br />只差一位懂珠宝的人。</h2>
-        <p>不必等到周末。现在开桌，把邀请链接递给你的对手。</p>
-        <button type="button" class="btn btn--primary btn--lg" @click="openCreate">
-          现在开设牌桌
-          <ArrowRight :size="17" :stroke-width="1.7" aria-hidden="true" />
-        </button>
-      </section>
     </main>
 
     <footer class="landing-footer">
       <div class="landing-footer__brand">
         <BrandMark :size="36" />
         <span>
-          <b>MAISON JADE</b>
-          <small>宝石商人 · 私人牌室</small>
+          <b>宝石商人</b>
+          <small>非官方爱好者重制</small>
         </span>
       </div>
       <p class="landing-footer__note">
-        向经典桌上游戏致敬。界面、规则引擎与实时服务均为原创实现。
+        向经典桌上游戏致敬。界面、规则引擎和实时服务均为原创实现。
         <a :href="repoUrl" target="_blank" rel="noreferrer">源代码 <ArrowUpRight :size="11" aria-hidden="true" /></a>
       </p>
-      <span class="landing-footer__copyright">© 2026 Maison Jade</span>
+      <span class="landing-footer__copyright">© 2026 宝石商人</span>
     </footer>
 
     <ModalShell
       :open="rulesOpen"
-      eyebrow="The Rules"
-      title="一局宝石商人，如何开始？"
+      title="玩法规则"
       size="lg"
       @close="rulesOpen = false"
     >
       <GameRules />
       <template #footer>
         <button type="button" class="btn btn--primary" @click="rulesOpen = false; openCreate()">
-          知道了，去开一桌
+          知道了，去开桌
           <ArrowRight :size="16" :stroke-width="1.7" aria-hidden="true" />
         </button>
       </template>
@@ -534,14 +429,13 @@ onBeforeUnmount(() => {
 
     <ModalShell
       :open="createOpen"
-      eyebrow="Host a Table"
-      title="开设你的私人牌桌"
+      title="开设牌桌"
       size="md"
       @close="createOpen = false"
     >
       <form id="create-room-form" class="form-stack" @submit.prevent="submitCreate">
         <label class="field">
-          <span class="field-label">你的称呼 <small>会展示在牌桌上</small></span>
+          <span class="field-label">你的称呼</span>
           <input
             v-model="createForm.name"
             class="field-input"
@@ -553,7 +447,7 @@ onBeforeUnmount(() => {
           />
         </label>
         <label class="field">
-          <span class="field-label">牌桌名称 <small>选填</small></span>
+          <span class="field-label">牌桌名称（选填）</span>
           <input
             v-model="createForm.title"
             class="field-input"
@@ -563,7 +457,7 @@ onBeforeUnmount(() => {
           />
         </label>
         <div class="field">
-          <span class="field-label">牌桌人数 <small>坐满即可开局，也可加入电脑对手</small></span>
+          <span class="field-label">牌桌人数</span>
           <div class="segmented" role="group" aria-label="牌桌人数">
             <button
               v-for="count in [2, 3, 4]"
@@ -580,7 +474,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="field">
-          <span class="field-label">每回合时限 <small>超时自动跳过，节奏不中断</small></span>
+          <span class="field-label">每回合时限</span>
           <div class="segmented segmented--three" role="group" aria-label="每回合时限">
             <button
               v-for="seconds in [45, 60, 90]"
@@ -599,7 +493,6 @@ onBeforeUnmount(() => {
         <div class="switch-row">
           <div>
             <span class="switch-row__title">公开牌桌</span>
-            <span class="switch-row__hint">开启后会出现在大厅，任何人都能凭房间码入席。</span>
           </div>
           <button
             type="button"
@@ -616,10 +509,10 @@ onBeforeUnmount(() => {
         <p v-if="createError" class="form-error" role="alert">{{ createError }}</p>
       </form>
       <template #footer>
-        <button type="button" class="btn btn--quiet" @click="createOpen = false">先看看</button>
+        <button type="button" class="btn btn--quiet" @click="createOpen = false">取消</button>
         <button type="submit" form="create-room-form" class="btn btn--primary" :disabled="creating">
           <LoaderCircle v-if="creating" class="is-spinning" :size="16" aria-hidden="true" />
-          {{ creating ? '正在备桌…' : '开设牌桌' }}
+          {{ creating ? '正在创建…' : '开设牌桌' }}
           <ArrowRight v-if="!creating" :size="16" :stroke-width="1.7" aria-hidden="true" />
         </button>
       </template>
@@ -627,14 +520,13 @@ onBeforeUnmount(() => {
 
     <ModalShell
       :open="joinOpen"
-      eyebrow="Take a Seat"
-      title="循着邀请码，入席"
+      title="加入牌局"
       size="md"
       @close="joinOpen = false"
     >
       <form id="join-room-form" class="form-stack" @submit.prevent="submitJoin">
         <div class="field">
-          <label class="field-label" for="join-code">房间码 <small>5 位字母或数字</small></label>
+          <label class="field-label" for="join-code">房间码</label>
           <div class="code-row">
             <input
               id="join-code"
@@ -679,18 +571,13 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div class="join-preview__meta">
-            <span><Users :size="13" :stroke-width="1.6" aria-hidden="true" /> {{ joinPreview.playerCount }} / {{ joinPreview.maxPlayers }} 席</span>
-            <span v-if="joinPreview.phase === 'waiting'"><Check :size="13" :stroke-width="1.8" aria-hidden="true" /> 正在等人入席</span>
+            <span><Users :size="13" :stroke-width="1.6" aria-hidden="true" /> {{ joinPreview.playerCount }} / {{ joinPreview.maxPlayers }} 人</span>
+            <span v-if="joinPreview.phase === 'waiting'"><Check :size="13" :stroke-width="1.8" aria-hidden="true" /> 正在等人加入</span>
           </div>
           <p v-if="previewBlockedMessage" class="join-preview__blocked">{{ previewBlockedMessage }}</p>
         </div>
-        <div v-else-if="joinCode.length === 5 && !lookupLoading" class="join-preview join-preview--empty">
-          <Search :size="19" :stroke-width="1.4" aria-hidden="true" />
-          <span>输入完整的房间码后，点击“查找”看看是哪一张牌桌。</span>
-        </div>
-
         <label v-if="joinPreview && joinPreview.phase === 'waiting'" class="field">
-          <span class="field-label">你的称呼 <small>会展示在牌桌上</small></span>
+          <span class="field-label">你的称呼</span>
           <input
             v-model="joinName"
             class="field-input"
@@ -711,7 +598,7 @@ onBeforeUnmount(() => {
           :disabled="!canJoin || joining || lookupLoading"
         >
           <LoaderCircle v-if="joining" class="is-spinning" :size="16" aria-hidden="true" />
-          {{ joining ? '正在入席…' : '确认入席' }}
+          {{ joining ? '正在加入…' : '加入牌桌' }}
           <ArrowRight v-if="!joining" :size="16" :stroke-width="1.7" aria-hidden="true" />
         </button>
       </template>
@@ -798,10 +685,10 @@ onBeforeUnmount(() => {
 
 .brand__copy b {
   color: #f3e4ca;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 20px;
+  font-family: var(--font-cn-serif);
+  font-size: 21px;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
 }
 
 .brand__copy small {
@@ -1137,10 +1024,56 @@ onBeforeUnmount(() => {
   letter-spacing: 0.08em;
 }
 
+.intro {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 84px 48px 36px;
+  text-align: center;
+}
+
+.intro h1 {
+  color: #f4eddf;
+  font-family: var(--font-cn-serif);
+  font-size: clamp(56px, 7vw, 92px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.intro__lead {
+  max-width: 620px;
+  margin: 24px auto 0;
+  color: rgba(235, 221, 200, 0.67);
+  font-size: 16px;
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.intro__meta {
+  margin: 16px 0 0;
+  color: rgba(231, 210, 178, 0.46);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.intro__rules {
+  display: none;
+  margin: 14px auto 0;
+}
+
 .tables-section {
   max-width: 1410px;
   margin: 0 auto;
-  padding: 76px 48px 86px;
+  padding: 44px 48px 86px;
 }
 
 .section-heading {
@@ -1152,7 +1085,6 @@ onBeforeUnmount(() => {
 }
 
 .section-heading h2 {
-  margin-top: 12px;
   color: #f3ebdc;
   font-family: var(--font-cn-serif);
   font-size: clamp(31px, 3vw, 42px);
@@ -1972,6 +1904,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1140px) {
   .landing-nav,
+  .intro,
   .hero,
   .tables-section,
   .experience-section,
@@ -2009,6 +1942,14 @@ onBeforeUnmount(() => {
 
   .landing-nav__actions {
     margin-left: auto;
+  }
+
+  .intro {
+    padding: 60px 32px 28px;
+  }
+
+  .intro__rules {
+    display: inline-flex;
   }
 
   .hero {
@@ -2053,6 +1994,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 700px) {
   .landing-nav,
+  .intro,
   .hero,
   .tables-section,
   .experience-section,
@@ -2086,6 +2028,32 @@ onBeforeUnmount(() => {
 
   .resume-pill {
     padding: 0 11px;
+  }
+
+  .intro {
+    padding: 44px 20px 22px;
+  }
+
+  .intro h1 {
+    font-size: clamp(46px, 15vw, 64px);
+  }
+
+  .intro__lead {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .intro__actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin: 26px auto 0;
+  }
+
+  .intro__meta {
+    margin-top: 14px;
+    font-size: 11px;
   }
 
   .hero {

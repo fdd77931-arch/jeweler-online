@@ -61,8 +61,7 @@ function confirm(): void {
 <template>
   <ModalShell
     :open="open"
-    eyebrow="Return to the Bank"
-    title="手里，拿不下这么多宝石"
+    title="请归还多余的宝石"
     size="md"
     variant="sheet"
     :closable="false"
@@ -70,7 +69,7 @@ function confirm(): void {
     <div v-if="player" class="discard">
       <p class="discard__lead">
         <b>{{ player.name }}</b>，你的宝石超过了 {{ MAX_TOKENS }} 枚的手牌上限。请把多出的
-        <strong>{{ count }}</strong> 枚放回银行，才能结束这次行动。
+        <strong>{{ count }}</strong> 枚放回银行。
       </p>
 
       <div class="discard__meter" aria-label="手牌计数">

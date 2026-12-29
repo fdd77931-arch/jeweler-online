@@ -54,10 +54,10 @@
 | 目录 | 文件 | 用途 | 尺寸与格式 |
 | --- | --- | --- | --- |
 | `gems/round/` | `white` `blue` `green` `red` `black` `gold` | 宝石银行、宾客宝石栏、发展卡费用圆币、贵族需求、支付明细 | 256 × 256 透明 WebP |
-| `gems/facet/` | `white` `blue` `green` `red` `black` `gold` | 发展卡右上角的永久奖励圆徽、首页特性图标 | 256 × 256 透明 WebP |
+| `gems/facet/` | `white` `blue` `green` `red` `black` `gold` | 发展卡右上角的永久奖励圆徽 | 256 × 256 透明 WebP |
 | `backs/` | `compass` `sphere` `sun` | 一级、二级、三级牌堆的卡背与秘密预留弹窗 | 480 × 722 WebP |
 | `backgrounds/` | `table` | 牌桌整页背景 | 1599 × 900 WebP |
-| `backgrounds/` | `hero` | 首页主视觉（海港露台上查看宝石的商人） | 1599 × 900 WebP |
+| `backgrounds/` | `hero` | 海港露台主视觉（当前首页未使用，文件保留） | 1599 × 900 WebP |
 | `ui/` | `crown` `hourglass` `pouch` `scroll` | 贵族、回合计时、留牌与规则按钮的装饰图标 | 256 × 256 透明 WebP |
 
 原始 PNG 为 512 × 512（宝石）、627 × 627（界面图标）及 1672 × 941（背景）。转码时对透明图标按可见区域裁边、保留约 3% 透明留白，再等比缩小；卡背与背景保留完整构图，不做内容改动。

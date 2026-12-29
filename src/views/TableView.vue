@@ -102,17 +102,12 @@ const blockedReason = computed(() => {
   return '';
 });
 const boardPrompt = computed(() => {
-  if (phase.value === 'finished') return '对局已落幕 · 这一晚的故事已经写完';
-  if (!online.value) return '正在重新连接牌桌…';
+  if (phase.value === 'finished') return '本局已结束';
+  if (!online.value) return '正在重新连接…';
   if (pendingForMe.value?.type === 'discard') return '请先归还多余的宝石';
   if (pendingForMe.value?.type === 'noble') return '请选择一位贵族';
-  if (myTurn.value) return '轮到你了 · 请选择这一回合的行动';
-  return `等待 ${currentPlayer.value?.name ?? '其他玩家'} 行动中`;
-});
-const boardEyebrow = computed(() => {
-  if (phase.value === 'finished') return 'The Finale';
-  if (state.value?.endgame) return 'The Final Round';
-  return 'The Table';
+  if (myTurn.value) return '轮到你了，请选择行动';
+  return `等待 ${currentPlayer.value?.name ?? '其他玩家'} 行动`;
 });
 const pendingNobles = computed(() => {
   if (!state.value || pendingForMe.value?.type !== 'noble') return [];
@@ -266,9 +261,9 @@ const gateBlockedMessage = computed(() => {
   if (connection.fatalMessage.includes('移出')) return connection.fatalMessage;
   const room = preview.value;
   if (!room) return '';
-  if (room.phase === 'playing') return '这场牌局已经开始。只有原座位的玩家，才能通过自己的设备重返牌局。';
-  if (room.phase === 'finished') return '这场牌局已经结束，请回到大厅另开一桌。';
-  if (room.playerCount >= room.maxPlayers) return '这张牌桌已经座无虚席。回到大厅看看其他牌桌吧。';
+  if (room.phase === 'playing') return '牌局已经开始。只有原来的玩家可以重新进入。';
+  if (room.phase === 'finished') return '牌局已经结束，回大厅开新桌吧。';
+  if (room.playerCount >= room.maxPlayers) return '这张牌桌已经满了。可以回大厅看看其他牌桌。';
   return '';
 });
 const gateNotice = computed(() =>
@@ -279,7 +274,7 @@ async function joinFromGate(name: string): Promise<void> {
   if (gateJoining.value) return;
   gateError.value = '';
   if (!name) {
-    gateError.value = '先留下你的称呼，牌桌会记住它。';
+    gateError.value = '请填写你的称呼。';
     return;
   }
   if (Array.from(name).length > 16) {
@@ -295,9 +290,9 @@ async function joinFromGate(name: string): Promise<void> {
     preview.value = null;
     gateError.value = '';
     attachGame(session);
-    notify('入席成功，牌桌见。', 'success');
+    notify('已加入牌桌。', 'success');
   } catch (error) {
-    gateError.value = error instanceof Error ? error.message : '入席失败，请稍后再试。';
+    gateError.value = error instanceof Error ? error.message : '加入失败，请稍后再试。';
     if (error instanceof ApiRequestError && ['ROOM_FULL', 'ROOM_LOCKED'].includes(error.code ?? '')) {
       void loadPreview();
     }
@@ -382,11 +377,11 @@ function toggleGem(color: GemColor): void {
     return;
   }
   if (colors.some((selected) => gemSelection[selected] === 2)) {
-    notify('同色两枚已是完整的一次拿取；先取消它，再换其他颜色。', 'info');
+    notify('已经选了两枚同色宝石，不能再选其他颜色。', 'info');
     return;
   }
   if (colors.length >= 3) {
-    notify('已选满三种颜色，点击已选中的宝石可以取消。', 'info');
+    notify('已经选了三种颜色，点已选中的宝石可以取消。', 'info');
     return;
   }
   gemSelection[color] = 1;
@@ -463,7 +458,7 @@ async function copyInvite(): Promise<void> {
   }
   if (done) {
     copied.value = true;
-    notify('邀请链接已复制，递给朋友们吧。', 'success');
+    notify('邀请链接已复制。', 'success');
     playSound('tap');
     if (copiedTimer !== null) window.clearTimeout(copiedTimer);
     copiedTimer = window.setTimeout(() => {
@@ -630,14 +625,14 @@ watch(canAct, (allowed) => {
 
 watch(phase, (next, previous) => {
   if (previous === 'waiting' && next === 'playing') {
-    notify(`牌局开始，${currentPlayer.value?.name ?? '第一位宾客'} 先手。`, 'success');
+    notify(`牌局开始，${currentPlayer.value?.name ?? '第一位玩家'} 先手。`, 'success');
     unreadChats.value = 0;
     sideTab.value = 'activity';
     sideOpen.value = false;
     void scrollLogs();
   }
   if (next === 'playing' && previous === 'finished') {
-    notify('新的一局开始了，愿宝石与好运都站在你这边。', 'success');
+    notify('新的一局开始了。', 'success');
     unreadChats.value = 0;
     sideTab.value = 'activity';
     sideOpen.value = false;
@@ -688,7 +683,7 @@ watch(
 onMounted(async () => {
   window.addEventListener('resize', updateNarrow);
   if (!validCode.value) {
-    notify('房间码格式不正确，已为你返回大厅。', 'error');
+    notify('房间码不正确，已返回大厅。', 'error');
     await router.replace('/');
     return;
   }
@@ -727,18 +722,16 @@ onBeforeUnmount(() => {
 
     <div v-else-if="connection.replaced && !state" class="table-takeover">
       <span class="table-takeover__icon"><Lock :size="25" :stroke-width="1.4" aria-hidden="true" /></span>
-      <span class="eyebrow eyebrow--plain">Seat Taken Over</span>
-      <h1>这个座位，已在另一个窗口打开。</h1>
-      <p>为避免两边同时操作，当前窗口已经暂停牌桌画面。</p>
-      <button type="button" class="btn btn--primary" @click="reconnectHere">继续在这个窗口游戏</button>
+      <h1>你已在另一个窗口打开这张牌桌。</h1>
+      <p>为避免同时操作，这个窗口已暂停显示。</p>
+      <button type="button" class="btn btn--primary" @click="reconnectHere">在这里继续</button>
     </div>
 
     <div v-else-if="sessionState && !state" class="table-loading">
       <BrandMark :size="58" />
-      <span class="eyebrow eyebrow--plain">Maison Jade</span>
-      <h1>正在为你拉开椅子…</h1>
-      <p v-if="connection.reconnecting">网络有些波动，正在重新连接牌桌。</p>
-      <p v-else>牌桌正在摆放宝石，请稍等片刻。</p>
+      <h1>正在进入牌桌…</h1>
+      <p v-if="connection.reconnecting">网络有波动，正在重新连接。</p>
+      <p v-else>正在加载牌桌，请稍等。</p>
       <LoaderCircle class="is-spinning" :size="20" :stroke-width="1.5" aria-hidden="true" />
     </div>
 
@@ -805,7 +798,7 @@ onBeforeUnmount(() => {
 
       <div v-if="!online && !connection.replaced" class="table-reconnect" role="status">
         <LoaderCircle class="is-spinning" :size="14" :stroke-width="1.7" aria-hidden="true" />
-        连接中断，正在为你重连牌桌。你的座位和已选宝石都会保留，计时仍在继续。
+        连接中断，正在重连。座位和已选宝石会保留，计时仍在继续。
       </div>
 
       <WaitingRoom
@@ -822,8 +815,8 @@ onBeforeUnmount(() => {
         <main class="table-layout">
           <aside class="players-rail">
             <div class="rail-heading">
-              <span class="eyebrow eyebrow--plain">At This Table</span>
-              <small>{{ state.players.length }} 位宾客</small>
+              <span class="eyebrow eyebrow--plain">玩家</span>
+              <small>{{ state.players.length }} 人</small>
             </div>
             <p class="rail-legend">宝石数字 = 永久奖励 + 手牌</p>
             <div class="rail-list">
@@ -838,18 +831,17 @@ onBeforeUnmount(() => {
             </div>
             <div class="rail-note">
               <span class="rail-note__line"></span>
-              <p>点击任意一位宾客，<br />查看对方的奖励、贵族与留牌。</p>
+              <p>点一位玩家，查看奖励、贵族和留牌。</p>
             </div>
           </aside>
 
           <section class="board">
             <header class="board__masthead">
               <div class="board__prompt-wrap">
-                <span class="eyebrow eyebrow--plain">{{ boardEyebrow }}</span>
                 <p class="board__prompt" :class="{ 'is-mine': canAct }">{{ boardPrompt }}</p>
               </div>
               <div class="board__round">
-                <span>Round</span>
+                <span>轮次</span>
                 <b>{{ state.round }}</b>
               </div>
             </header>
@@ -864,8 +856,8 @@ onBeforeUnmount(() => {
 
             <section class="nobles">
               <div class="section-label">
-                <span><img class="section-art-icon" src="/art/ui/crown.webp" alt="" draggable="false" /> 贵族的青睐</span>
-                <small>满足任意一位的条件，即可受邀 · 每位 3 分</small>
+                <span><img class="section-art-icon" src="/art/ui/crown.webp" alt="" draggable="false" /> 贵族</span>
+                <small>满足任意一位的条件即可获得 · 每位 3 分</small>
               </div>
               <div class="nobles__row">
                 <NobleCard
@@ -874,7 +866,7 @@ onBeforeUnmount(() => {
                   :noble="noble"
                   :met="nobleMet(noble)"
                 />
-                <p v-if="state.nobles.length === 0" class="nobles__empty">所有贵族都已受邀入席。</p>
+                <p v-if="state.nobles.length === 0" class="nobles__empty">贵族已被全部赢走。</p>
               </div>
             </section>
 
@@ -1139,10 +1131,9 @@ onBeforeUnmount(() => {
 
       <div v-if="connection.replaced" class="table-takeover table-takeover--overlay">
         <span class="table-takeover__icon"><Lock :size="25" :stroke-width="1.4" aria-hidden="true" /></span>
-        <span class="eyebrow eyebrow--plain">Seat Taken Over</span>
-        <h1>这个座位，已在另一个窗口打开。</h1>
-        <p>为避免两边同时操作，当前窗口已经暂停牌桌画面。</p>
-        <button type="button" class="btn btn--primary" @click="reconnectHere">继续在这个窗口游戏</button>
+        <h1>你已在另一个窗口打开这张牌桌。</h1>
+        <p>为避免同时操作，这个窗口已暂停显示。</p>
+        <button type="button" class="btn btn--primary" @click="reconnectHere">在这里继续</button>
       </div>
 
       <EndGameModal
@@ -1193,8 +1184,7 @@ onBeforeUnmount(() => {
 
       <ModalShell
         :open="rulesOpen"
-        eyebrow="The Rules"
-        title="一局宝石商人，如何开始？"
+        title="玩法规则"
         size="lg"
         @close="rulesOpen = false"
       >
@@ -1203,8 +1193,7 @@ onBeforeUnmount(() => {
 
       <ModalShell
         :open="settingsOpen"
-        eyebrow="Table Settings"
-        title="调校你的牌桌体验"
+        title="设置"
         size="sm"
         @close="settingsOpen = false"
       >
@@ -1216,7 +1205,7 @@ onBeforeUnmount(() => {
             </span>
             <div>
               <b>牌桌音效</b>
-              <small>拿取、购买、轮到你时的轻提示音</small>
+              <small>拿取、购买和轮到你时的提示音</small>
             </div>
             <button
               type="button"
@@ -1236,7 +1225,7 @@ onBeforeUnmount(() => {
             </span>
             <div>
               <b>界面动效</b>
-              <small>关闭后，卡牌与柔光不再随时间移动</small>
+              <small>关闭后，界面不再有动画</small>
             </div>
             <button
               type="button"
@@ -1251,34 +1240,33 @@ onBeforeUnmount(() => {
             </button>
           </div>
           <p class="settings-note">
-            偏好只保存在这台设备上。对局进度由服务器保管，换一台设备也可以凭邀请链接重新入席。
+            设置只保存在这台设备。对局进度保存在服务器，换设备可以用邀请链接重新进入。
           </p>
         </div>
       </ModalShell>
 
       <ModalShell
         :open="leaveOpen"
-        :eyebrow="phase === 'waiting' ? 'Leave the Salon' : phase === 'finished' ? 'Until Next Time' : 'Stand Up for a Moment'"
-        :title="phase === 'waiting' ? '要离开这张还未开局的牌桌吗？' : phase === 'finished' ? '要回到大厅了吗？' : '要暂时离开牌桌吗？'"
+        :title="phase === 'waiting' ? '要离开这张牌桌吗？' : phase === 'finished' ? '回到大厅？' : '暂时离开牌桌？'"
         size="sm"
         @close="leaveOpen = false"
       >
         <p class="leave-copy">
           <template v-if="phase === 'waiting'">
-            你正在等待入席。离开后，这张牌桌上的座位会空出来；若你是房主，房主身份会自动移交给下一位宾客。若牌桌因此无人，房间会关闭。
+            离开后，你的座位会空出来。如果你是房主，房主会转给下一位玩家；没有人的话，房间会关闭。
           </template>
           <template v-else-if="phase === 'finished'">
-            对局已经结束。你仍可凭邀请链接回到这里，回看最后的牌桌与结算。
+            对局已经结束。之后仍可以通过邀请链接回来看结果。
           </template>
           <template v-else>
-            对局仍会继续，你的座位会被保留。倒计时到你的回合时，若你不在，系统会为你跳过；你可以在之后通过邀请链接重新入席。
+            对局会继续，你的座位会保留。轮到你时如果不在，系统会自动跳过；之后可以用邀请链接回来。
           </template>
         </p>
         <template #footer>
           <button type="button" class="btn btn--quiet" @click="leaveOpen = false">留下</button>
           <button type="button" class="btn btn--ghost" @click="confirmLeave">
             <LogOut :size="15" :stroke-width="1.6" aria-hidden="true" />
-            {{ phase === 'waiting' ? '离开并让出席位' : phase === 'finished' ? '返回大厅' : '暂时离开' }}
+            {{ phase === 'waiting' ? '离开牌桌' : phase === 'finished' ? '返回大厅' : '暂时离开' }}
           </button>
         </template>
       </ModalShell>

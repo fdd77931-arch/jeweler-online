@@ -21,15 +21,14 @@ const winners = computed(() => props.state.finalScores.filter((row) => props.sta
 const winnerNames = computed(() => winners.value.map((row) => row.name).join('、'));
 const selfWon = computed(() => props.state.winners.includes(props.selfId));
 const headline = computed(() => {
-  if (winners.value.length > 1) return `${winnerNames.value} 共享今晚的荣耀`;
-  if (selfWon.value) return '今晚，你是最耀眼的宝石商人';
-  return `${winnerNames.value} 成为今晚最耀眼的宝石商人`;
+  if (winners.value.length > 1) return `${winnerNames.value} 并列获胜`;
+  return `${winnerNames.value} 获胜`;
 });
 const subline = computed(() => {
-  if (winners.value.length > 1) return '同样的声望，同样少的发展卡——这是一场势均力敌的胜利。';
-  if (winners.value[0]?.isBot) return '电脑对手赢得了这一局。牌桌还在，下一局再把它赢回来。';
-  if (selfWon.value) return '贵族、奖励与每一次取舍，都在此刻为你加冕。';
-  return '牌局已经落定。握一握对手的手，下一局的故事由你重新开篇。';
+  if (winners.value.length > 1) return '得分和发展卡数量相同。';
+  if (winners.value[0]?.isBot) return '电脑对手赢了这一局。';
+  if (selfWon.value) return '这局你赢了。';
+  return '下一局再赢回来。';
 });
 const winnerScore = computed(() => winners.value[0]?.score ?? 0);
 const ranks = computed(() => {
@@ -65,8 +64,7 @@ function isWinner(row: ScoreRow): boolean {
 <template>
   <ModalShell
     :open="open"
-    eyebrow="The Finale"
-    title="对局落幕"
+    title="本局结束"
     size="lg"
     :closable="false"
   >
@@ -98,12 +96,12 @@ function isWinner(row: ScoreRow): boolean {
             :size="winners.length > 1 ? 54 : 68"
           />
         </div>
-        <span class="finale__eyebrow">{{ winners.length > 1 ? 'SHARED VICTORY' : 'THE WINNER' }}</span>
+        <span class="finale__eyebrow">{{ winners.length > 1 ? '并列获胜' : '获胜' }}</span>
         <h3>{{ headline }}</h3>
         <p>{{ subline }}</p>
         <div class="finale__score">
           <b>{{ winnerScore }}</b>
-          <span>分 · 声望</span>
+          <span>声望</span>
           <em v-if="winners.length > 1">并列</em>
         </div>
       </section>
@@ -111,7 +109,7 @@ function isWinner(row: ScoreRow): boolean {
       <section class="finale__ranking" aria-label="最终排名">
         <div class="finale__ranking-head">
           <span>最终排名</span>
-          <small>同分时，发展卡更少者优先</small>
+          <small>同分时，发展卡少的人排名靠前</small>
         </div>
         <div class="finale__table">
           <div class="finale__row finale__row--header">
@@ -140,7 +138,7 @@ function isWinner(row: ScoreRow): boolean {
               <span>
                 <b>{{ row.name }}</b>
                 <small>
-                  {{ row.playerId === selfId ? '你' : row.isBot ? '电脑对手' : '宾客' }}
+                  {{ row.playerId === selfId ? '你' : row.isBot ? '电脑对手' : '玩家' }}
                   <template v-if="row.playerId === state.hostId"> · 房主</template>
                 </small>
               </span>
@@ -155,14 +153,14 @@ function isWinner(row: ScoreRow): boolean {
     </div>
 
     <template #footer>
-      <button type="button" class="btn btn--quiet finale__review" @click="emit('review')">回看牌桌</button>
+      <button type="button" class="btn btn--quiet finale__review" @click="emit('review')">查看牌桌</button>
       <button type="button" class="btn btn--ghost" @click="emit('leave')">
         <Home :size="15" :stroke-width="1.7" aria-hidden="true" />
         返回大厅
       </button>
       <button v-if="isHost" type="button" class="btn btn--primary" @click="emit('rematch')">
         <RotateCcw :size="15" :stroke-width="1.7" aria-hidden="true" />
-        原班人马，再开一局
+        再来一局
       </button>
       <span v-else class="finale__waiting">
         <Bot :size="14" :stroke-width="1.6" aria-hidden="true" />

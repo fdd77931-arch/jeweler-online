@@ -3,7 +3,6 @@ import { computed, ref } from 'vue';
 import { ArrowLeft, ArrowRight, Check, Clock, LoaderCircle, Lock, RefreshCw, Users } from 'lucide-vue-next';
 import type { RoomPreview } from '@/lib/api';
 import BrandMark from './BrandMark.vue';
-import HeroArt from './HeroArt.vue';
 import { getPlayerName } from '@/lib/storage';
 
 const props = defineProps<{
@@ -53,8 +52,7 @@ function submit(): void {
       <RouterLink to="/" class="gate__brand">
         <BrandMark :size="42" />
         <span>
-          <b>MAISON JADE</b>
-          <small>宝石商人</small>
+          <b>宝石商人</b>
         </span>
       </RouterLink>
       <RouterLink to="/" class="btn btn--ghost btn--sm">
@@ -66,14 +64,10 @@ function submit(): void {
     <main class="gate__main">
       <div class="gate__card">
         <section class="gate__visual">
-          <span class="eyebrow">An Invitation</span>
-          <h1>{{ preview?.roomTitle ?? '一封来自牌桌的邀请' }}</h1>
+          <h1>{{ preview?.roomTitle ?? '牌桌邀请' }}</h1>
           <p>
-            有人在这张牌桌上，为你留了一个位置。确认称呼，便可入席。
+            你收到一张牌桌邀请。填个称呼就能加入。
           </p>
-          <div class="gate__art">
-            <HeroArt />
-          </div>
           <div v-if="preview" class="gate__meta">
             <div>
               <span>房主</span>
@@ -81,12 +75,12 @@ function submit(): void {
             </div>
             <i></i>
             <div>
-              <span>入席</span>
+              <span>人数</span>
               <b>{{ preview.playerCount }} / {{ preview.maxPlayers }}</b>
             </div>
             <i></i>
             <div>
-              <span>回合</span>
+              <span>每回合</span>
               <b>{{ preview.turnSeconds }} 秒</b>
             </div>
           </div>
@@ -94,23 +88,23 @@ function submit(): void {
 
         <section class="gate__form">
           <div class="gate__form-head">
-            <span class="gate__kicker">TAKE A SEAT · #{{ code }}</span>
-            <h2>{{ preview ? '入席之前，先让我们认识你。' : '正在寻找这张牌桌…' }}</h2>
+            <span class="gate__kicker">房间码 #{{ code }}</span>
+            <h2>{{ preview ? '填写你的称呼' : '正在打开牌桌…' }}</h2>
           </div>
 
           <div v-if="previewLoading" class="gate__loading" role="status">
             <LoaderCircle class="is-spinning" :size="22" :stroke-width="1.5" aria-hidden="true" />
-            <span>正在查看牌桌的席位…</span>
+            <span>正在加载牌桌…</span>
           </div>
 
           <div v-else-if="previewError" class="gate__error" role="alert">
             <Lock :size="22" :stroke-width="1.4" aria-hidden="true" />
-            <h3>这张牌桌暂时无法抵达</h3>
+            <h3>无法打开牌桌</h3>
             <p>{{ previewError }}</p>
             <div>
               <button type="button" class="btn btn--ghost btn--sm" @click="emit('retry')">
                 <RefreshCw :size="13" :stroke-width="1.7" aria-hidden="true" />
-                再试一次
+                重试
               </button>
               <RouterLink to="/" class="btn btn--quiet btn--sm">回到大厅</RouterLink>
             </div>
@@ -129,9 +123,9 @@ function submit(): void {
               </div>
               <div class="gate__room-title">{{ preview.roomTitle }}</div>
               <div class="gate__room-meta">
-                <span><Users :size="13" :stroke-width="1.6" aria-hidden="true" /> {{ preview.playerCount }} / {{ preview.maxPlayers }} 席</span>
+                <span><Users :size="13" :stroke-width="1.6" aria-hidden="true" /> {{ preview.playerCount }} / {{ preview.maxPlayers }} 人</span>
                 <span><Clock :size="13" :stroke-width="1.6" aria-hidden="true" /> 每回合 {{ preview.turnSeconds }} 秒</span>
-                <span v-if="preview.phase === 'waiting'"><Check :size="13" :stroke-width="1.8" aria-hidden="true" /> 正在等待入席</span>
+                <span v-if="preview.phase === 'waiting'"><Check :size="13" :stroke-width="1.8" aria-hidden="true" /> 正在等人加入</span>
               </div>
             </div>
 
@@ -139,14 +133,14 @@ function submit(): void {
             <div v-if="blockedMessage" class="gate__blocked" role="alert">
               <Lock :size="18" :stroke-width="1.5" aria-hidden="true" />
               <div>
-                <b>暂时无法入席</b>
+                <b>现在不能加入</b>
                 <p>{{ blockedMessage }}</p>
               </div>
             </div>
 
             <form v-if="canJoin" class="gate__join" @submit.prevent="submit">
               <label class="gate__field">
-                <span class="field-label">你的称呼 <small>会展示在牌桌上</small></span>
+                <span class="field-label">你的称呼</span>
                 <input
                   v-model="name"
                   class="field-input"
@@ -160,17 +154,17 @@ function submit(): void {
               <p v-if="joinError" class="gate__inline-error" role="alert">{{ joinError }}</p>
               <button type="submit" class="btn btn--primary btn--lg btn--block" :disabled="joining || !name.trim()">
                 <LoaderCircle v-if="joining" class="is-spinning" :size="17" aria-hidden="true" />
-                {{ joining ? '正在为你拉开椅子…' : '确认入席' }}
+                {{ joining ? '正在加入…' : '确认入席' }}
                 <ArrowRight v-if="!joining" :size="17" :stroke-width="1.7" aria-hidden="true" />
               </button>
               <p class="gate__fineprint">
                 <Lock :size="11" :stroke-width="1.7" aria-hidden="true" />
-                无需注册。入席后，请不要关闭这个页面，牌桌会为你保留座位。
+                不用注册。加入后请保持页面打开，座位会为你保留。
               </p>
             </form>
 
             <div v-else-if="blockedMessage" class="gate__back">
-              <RouterLink to="/" class="btn btn--ghost btn--block">回到大厅，另开一桌</RouterLink>
+              <RouterLink to="/" class="btn btn--ghost btn--block">回到大厅</RouterLink>
             </div>
           </template>
         </section>
@@ -229,10 +223,10 @@ function submit(): void {
 
 .gate__brand b {
   color: #f0dfc4;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 19px;
+  font-family: var(--font-cn-serif);
+  font-size: 21px;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
 }
 
 .gate__brand small {
@@ -270,7 +264,7 @@ function submit(): void {
 .gate__visual {
   position: relative;
   display: flex;
-  min-height: 590px;
+  justify-content: center;
   flex-direction: column;
   padding: 47px 44px 34px;
   overflow: hidden;
@@ -329,6 +323,7 @@ function submit(): void {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 22px;
   padding: 15px 18px;
   border: 1px solid rgba(231, 201, 149, 0.13);
   border-radius: 15px;

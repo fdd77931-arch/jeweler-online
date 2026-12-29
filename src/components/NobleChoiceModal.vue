@@ -30,15 +30,14 @@ function choose(): void {
 <template>
   <ModalShell
     :open="open"
-    eyebrow="A Patron Calls"
-    title="不止一位贵族，向你递来了橄榄枝"
+    title="选择一位贵族"
     size="lg"
     variant="sheet"
     :closable="false"
   >
     <div class="noble-choice">
       <p class="noble-choice__lead">
-        你已同时满足了这几位贵族的要求。选择其中一位加入你的牌桌，获得 <b>3 分</b>声望；其余的会继续留在牌桌上等待下一位商人。
+        你同时满足了这几位贵族的要求。选择一位，获得 <b>3 分</b>声望；其他贵族会留在牌桌上。
       </p>
       <div class="noble-choice__options" role="radiogroup" aria-label="选择一位贵族">
         <button
@@ -60,12 +59,12 @@ function choose(): void {
       </div>
       <p class="noble-choice__hint">
         <Crown :size="13" :stroke-width="1.5" aria-hidden="true" />
-        若超时未选择，系统会为你邀请第一位贵族。
+        超时未选择时，会自动选择第一位。
       </p>
     </div>
     <template #footer>
       <button type="button" class="btn btn--primary" :disabled="!chosen" @click="choose">
-        {{ chosen ? '邀请这位贵族 · +3 分' : '请先选择一位贵族' }}
+        {{ chosen ? '选择这位贵族 · +3 分' : '请先选择一位贵族' }}
       </button>
     </template>
   </ModalShell>

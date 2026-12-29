@@ -20,7 +20,7 @@ const emit = defineEmits<{ close: [] }>();
 const tokenCount = computed(() =>
   props.player ? Object.values(props.player.tokens).reduce((sum, count) => sum + count, 0) : 0,
 );
-const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'Guest Tableau · 宾客牌桌'));
+const eyebrow = computed(() => (props.self ? '你的牌桌' : '对方的牌桌'));
 </script>
 
 <template>
@@ -42,7 +42,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
             <span v-if="player.isBot" class="tableau__tag"><Bot :size="11" aria-hidden="true" /> 电脑</span>
             <span v-if="!player.connected" class="tableau__tag tableau__tag--offline">暂时离线</span>
           </div>
-          <p>{{ self ? '这是你正在经营的牌桌版图。' : '奖励、宝石与贵族对所有人公开；留牌牌面是私密信息。' }}</p>
+          <p>{{ self ? '这是你的牌桌。' : '奖励、宝石和贵族是公开的；留牌看不到。' }}</p>
         </div>
         <div class="tableau__score">
           <span class="tableau__score-label">声望</span>
@@ -54,7 +54,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
       <div class="tableau__stats">
         <div>
           <Gem :size="17" :stroke-width="1.5" aria-hidden="true" />
-          <span><b>{{ tokenCount }}</b><small>枚宝石在握</small></span>
+          <span><b>{{ tokenCount }}</b><small>枚宝石</small></span>
         </div>
         <div>
           <ScrollText :size="17" :stroke-width="1.5" aria-hidden="true" />
@@ -112,7 +112,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
           <div v-if="player.nobles.length" class="tableau__nobles">
             <NobleCard v-for="noble in player.nobles" :key="noble.id" :noble="noble" quiet />
           </div>
-          <p v-else class="tableau__empty">还没有贵族来访。集齐永久奖励，他们会不请自来。</p>
+          <p v-else class="tableau__empty">还没有贵族。</p>
         </section>
 
         <section class="tableau__block tableau__block--full">
@@ -123,7 +123,7 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
           <div v-if="player.purchased.length" class="tableau__cards">
             <GameCard v-for="card in player.purchased" :key="card.id" :card="card" mini :interactive="false" />
           </div>
-          <p v-else class="tableau__empty">还没有购得发展卡。第一张发展卡，往往决定整晚的节奏。</p>
+          <p v-else class="tableau__empty">还没有发展卡。</p>
         </section>
 
         <section class="tableau__block tableau__block--full">
@@ -135,15 +135,15 @@ const eyebrow = computed(() => (props.self ? 'Your Tableau · 你的牌桌' : 'G
             <div v-if="player.reserved.length" class="tableau__cards">
               <GameCard v-for="card in player.reserved" :key="card.id" :card="card" mini :interactive="false" />
             </div>
-            <p v-else class="tableau__empty">还没有留牌。点击市场卡牌或牌堆，可以为未来预留一张。</p>
+            <p v-else class="tableau__empty">还没有留牌。</p>
           </template>
           <template v-else>
             <div v-if="player.reservedCount" class="tableau__backs" aria-label="对手的留牌背面">
               <div v-for="index in player.reservedCount" :key="index" class="tableau__back">
                 <Lock :size="16" :stroke-width="1.4" aria-hidden="true" />
-                <span>MAISON JADE</span>
+                <span>留牌</span>
               </div>
-              <p>对方保留了 {{ player.reservedCount }} 张牌。牌面会在对方购买时揭晓。</p>
+              <p>对手有 {{ player.reservedCount }} 张留牌，购买时会公开。</p>
             </div>
             <p v-else class="tableau__empty">对方没有预留卡牌。</p>
           </template>

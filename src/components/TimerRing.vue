@@ -67,7 +67,6 @@ const label = computed(() => {
     </div>
     <img class="timer-ring__hourglass" src="/art/ui/hourglass.webp" alt="" draggable="false" />
     <div class="timer-ring__copy">
-      <span class="timer-ring__eyebrow">{{ pending ? 'DECISION' : active ? 'YOUR TURN' : 'TABLE CLOCK' }}</span>
       <strong class="timer-ring__label">{{ label }}</strong>
     </div>
   </div>

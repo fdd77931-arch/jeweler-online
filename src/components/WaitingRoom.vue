@@ -24,8 +24,8 @@ const humanCount = computed(() => props.state.players.filter((player) => !player
 const spacedCode = computed(() => props.state.id.split('').join(' '));
 const emptySeats = computed(() => Math.max(0, props.state.config.maxPlayers - props.state.players.length));
 const startHint = computed(() => {
-  if (props.state.players.length < 2) return '至少需要 2 位玩家才能开局';
-  if (isHost.value) return '所有准备都已就绪，随时可以开局';
+  if (props.state.players.length < 2) return '至少需要 2 位玩家才能开始';
+  if (isHost.value) return '可以开始了。';
   return `等待房主 ${props.state.players.find((player) => player.id === props.state.hostId)?.name ?? ''} 开始对局`;
 });
 </script>
@@ -35,9 +35,8 @@ const startHint = computed(() => {
     <div class="waiting__ambient" aria-hidden="true"></div>
     <div class="waiting__inner">
       <header class="waiting__head">
-        <span class="eyebrow">The Private Salon</span>
         <h1>{{ state.title }}</h1>
-        <p>牌桌已备好，灯光已就位。等宾客坐满，第一枚宝石便会落上桌面。</p>
+        <p>牌桌已创建。等人到齐后，房主就可以开始。</p>
       </header>
 
       <section class="waiting__invite">
@@ -45,7 +44,7 @@ const startHint = computed(() => {
           <BrandMark :size="48" />
         </div>
         <div class="waiting__invite-copy">
-          <span>凭此房间码入席</span>
+          <span>房间码</span>
           <b>{{ spacedCode }}</b>
         </div>
         <button type="button" class="btn btn--primary" @click="emit('copy')">
@@ -55,7 +54,7 @@ const startHint = computed(() => {
       </section>
 
       <div class="waiting__meta">
-        <span><Users :size="14" :stroke-width="1.6" aria-hidden="true" /> {{ state.players.length }} / {{ state.config.maxPlayers }} 席已定</span>
+        <span><Users :size="14" :stroke-width="1.6" aria-hidden="true" /> {{ state.players.length }} / {{ state.config.maxPlayers }} 人</span>
         <span><Clock :size="14" :stroke-width="1.6" aria-hidden="true" /> 每回合 {{ state.config.turnSeconds }} 秒</span>
         <span>
           <Lock v-if="!state.config.isPublic" :size="13" :stroke-width="1.6" aria-hidden="true" />
@@ -90,7 +89,7 @@ const startHint = computed(() => {
                 <small>
                   <template v-if="state.players[seat - 1].isBot">电脑对手</template>
                   <template v-else-if="!state.players[seat - 1].connected">连接中断，座位会保留</template>
-                  <template v-else>已入席</template>
+                  <template v-else>已加入</template>
                 </small>
               </div>
               <span v-if="state.players[seat - 1].isHost" class="wait-seat__host" title="房主">
@@ -100,7 +99,7 @@ const startHint = computed(() => {
             <div class="wait-seat__bottom">
               <span class="wait-seat__state">
                 <i :class="{ 'is-offline': !state.players[seat - 1].connected }"></i>
-                {{ state.players[seat - 1].isHost ? '房主 · 负责开局' : state.players[seat - 1].isBot ? '由电脑托管' : '等待开局' }}
+                {{ state.players[seat - 1].isHost ? '房主' : state.players[seat - 1].isBot ? '由电脑托管' : '等待开局' }}
               </span>
               <button
                 v-if="isHost && state.players[seat - 1].id !== you"
@@ -117,8 +116,8 @@ const startHint = computed(() => {
           <template v-else>
             <div class="wait-seat__empty">
               <span class="wait-seat__plus"><Plus :size="19" :stroke-width="1.5" aria-hidden="true" /></span>
-              <b>虚位以待</b>
-              <small>把邀请链接递给朋友</small>
+              <b>空位</b>
+              <small>把链接发给朋友</small>
             </div>
           </template>
         </div>
@@ -126,10 +125,9 @@ const startHint = computed(() => {
 
       <section class="waiting__actions">
         <div class="waiting__action-copy">
-          <span class="waiting__action-kicker">{{ isHost ? 'Host’s Table' : 'Waiting for the Host' }}</span>
           <p>{{ startHint }}</p>
-          <small v-if="isHost && !full">也可以再邀请 {{ emptySeats }} 位朋友，或让电脑对手先补上空位。</small>
-          <small v-else-if="!isHost">牌局开始后，页面会自动切换到牌桌，无需刷新。</small>
+          <small v-if="isHost && !full">还可以邀请 {{ emptySeats }} 位朋友，或添加电脑对手。</small>
+          <small v-else-if="!isHost">开局后会自动进入牌桌。</small>
         </div>
         <div v-if="isHost" class="waiting__action-buttons">
           <button
