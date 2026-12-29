@@ -85,9 +85,6 @@ const currentPlayer = computed<PlayerView | null>(
 const me = computed<PlayerView | null>(
   () => state.value?.players.find((player) => player.id === connection.you) ?? null,
 );
-const opponents = computed(
-  () => state.value?.players.filter((player) => player.id !== connection.you) ?? [],
-);
 const online = computed(() => connection.connected && connection.authenticated);
 const isHost = computed(() => !!state.value && state.value.hostId === connection.you);
 const myTurn = computed(() => phase.value === 'playing' && currentPlayer.value?.id === connection.you);
@@ -159,13 +156,16 @@ let copiedTimer: number | null = null;
 
 const sideTab = ref<'activity' | 'chat'>('activity');
 const sideOpen = ref(false);
+const isNarrow = ref(window.matchMedia('(max-width: 1160px)').matches);
 const chatText = ref('');
 const unreadChats = ref(0);
 const chatList = ref<HTMLElement | null>(null);
 const logList = ref<HTMLElement | null>(null);
 const knownChatIds = new Set<string>();
 let chatInitialized = false;
-const chatVisible = computed(() => sideTab.value === 'chat' && sideOpen.value);
+const chatVisible = computed(
+  () => sideTab.value === 'chat' && (!isNarrow.value || sideOpen.value),
+);
 
 const marketOrder = [3, 2, 1] as const;
 const marketSlots = [0, 1, 2, 3] as const;
@@ -526,7 +526,7 @@ async function scrollLogs(): Promise<void> {
 
 function selectSideTab(tab: 'activity' | 'chat'): void {
   sideTab.value = tab;
-  sideOpen.value = true;
+  if (isNarrow.value) sideOpen.value = true;
   if (tab === 'chat') {
     unreadChats.value = 0;
     void scrollChat();
@@ -540,9 +540,10 @@ function openChatPanel(): void {
   playSound('tap');
 }
 
-function openActivityPanel(): void {
-  selectSideTab('activity');
-  playSound('tap');
+function setNarrow(): void {
+  const next = window.matchMedia('(max-width: 1160px)').matches;
+  isNarrow.value = next;
+  if (!next) sideOpen.value = false;
 }
 
 function syncChats(): void {
@@ -604,6 +605,10 @@ function closeAllOnFinish(): void {
   sideOpen.value = false;
 }
 
+function updateNarrow(): void {
+  setNarrow();
+}
+
 watch(
   () => connection.fatal,
   async (fatal) => {
@@ -656,7 +661,7 @@ watch(
 watch(
   () => state.value?.logs.map((log) => log.id).join('|') ?? '',
   () => {
-    if (sideTab.value === 'activity' && sideOpen.value) void scrollLogs();
+    if (sideTab.value === 'activity' && (!isNarrow.value || sideOpen.value)) void scrollLogs();
   },
 );
 
@@ -683,6 +688,7 @@ watch(
 );
 
 onMounted(async () => {
+  window.addEventListener('resize', updateNarrow);
   if (!validCode.value) {
     notify('房间码格式不正确，已为你返回大厅。', 'error');
     await router.replace('/');
@@ -699,6 +705,7 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateNarrow);
   if (copiedTimer !== null) window.clearTimeout(copiedTimer);
   detachGame();
 });
@@ -773,21 +780,10 @@ onBeforeUnmount(() => {
         <div class="table-topbar__right">
           <button
             type="button"
-            class="icon-button topbar-activity"
-            aria-label="打开对局动态"
-            title="对局动态"
-            :aria-expanded="sideOpen && sideTab === 'activity'"
-            @click="openActivityPanel"
-          >
-            <Activity :size="18" :stroke-width="1.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
             class="icon-button topbar-chat"
             :class="{ 'has-unread': unreadChats > 0 }"
             aria-label="打开桌边闲谈"
             title="桌边闲谈"
-            :aria-expanded="sideOpen && sideTab === 'chat'"
             @click="openChatPanel"
           >
             <MessageCircle :size="18" :stroke-width="1.5" aria-hidden="true" />
@@ -834,19 +830,11 @@ onBeforeUnmount(() => {
             <p class="rail-legend">宝石数字 = 永久奖励 + 手牌</p>
             <div class="rail-list">
               <PlayerCard
-                v-if="me"
-                :player="me"
-                :active="phase === 'playing' && currentPlayer?.id === me.id"
-                self
-                @inspect="inspectPlayer"
-              />
-              <p v-if="opponents.length" class="rail-subtitle">其他宝石商人</p>
-              <PlayerCard
-                v-for="player in opponents"
+                v-for="player in state.players"
                 :key="player.id"
                 :player="player"
                 :active="phase === 'playing' && currentPlayer?.id === player.id"
-                :self="false"
+                :self="player.id === connection.you"
                 @inspect="inspectPlayer"
               />
             </div>
@@ -1020,18 +1008,13 @@ onBeforeUnmount(() => {
           </section>
 
           <button
-            v-if="sideOpen"
+            v-if="isNarrow && sideOpen"
             type="button"
             class="side-backdrop"
             aria-label="关闭侧栏"
             @click="sideOpen = false"
           ></button>
-          <aside
-            class="side-panel"
-            :class="{ 'is-open': sideOpen }"
-            :inert="!sideOpen"
-            :aria-hidden="!sideOpen"
-          >
+          <aside class="side-panel" :class="{ 'is-open': sideOpen }">
             <header class="side-panel__head">
               <div class="side-tabs" role="tablist" aria-label="牌桌侧栏">
                 <button
@@ -1543,22 +1526,21 @@ onBeforeUnmount(() => {
 }
 
 .table-layout {
-  --rail-w: 384px;
+  --rail-w: 408px;
+  --side-w: 204px;
   --rail-inline: 18px;
   --market-card-w: clamp(92px, min(7.9vw, 11.5vh), 128px);
   --noble-tile-size: clamp(92px, min(7.8vw, 10.6vh), 112px);
   display: grid;
   min-height: 0;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) var(--rail-w);
-  grid-template-areas: "board rail";
+  grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--side-w);
   gap: 13px;
   padding: 12px 18px 17px;
 }
 
 .players-rail {
   display: flex;
-  grid-area: rail;
   min-height: 0;
   flex-direction: column;
   overflow-y: auto;
@@ -1603,23 +1585,6 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
-.rail-subtitle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 2px 4px 0;
-  color: rgba(235, 216, 181, 0.54);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-}
-
-.rail-subtitle::after {
-  height: 1px;
-  flex: 1;
-  content: "";
-  background: rgba(229, 199, 148, 0.12);
-}
-
 .rail-note {
   display: flex;
   align-items: flex-start;
@@ -1641,7 +1606,6 @@ onBeforeUnmount(() => {
 
 .board {
   display: flex;
-  grid-area: board;
   min-width: 0;
   min-height: 0;
   flex-direction: column;
@@ -1819,8 +1783,7 @@ onBeforeUnmount(() => {
 
 .market-tier {
   display: grid;
-  grid-template-columns: 38px auto;
-  justify-content: center;
+  grid-template-columns: 38px minmax(0, 1fr);
   align-items: stretch;
   gap: 8px;
 }
@@ -2099,7 +2062,7 @@ onBeforeUnmount(() => {
   position: fixed;
   z-index: 30;
   bottom: 17px;
-  right: var(--rail-inline);
+  left: var(--rail-inline);
   width: var(--rail-w);
   flex: none;
   padding: 10px 12px 11px;
@@ -2337,37 +2300,21 @@ onBeforeUnmount(() => {
 }
 
 .side-panel {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  right: 0;
-  bottom: 0;
   display: flex;
   min-width: 0;
   min-height: 0;
-  width: min(90vw, 380px);
-  max-height: 100dvh;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(231, 203, 156, 0.12);
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-  border-top-left-radius: 19px;
-  border-bottom-left-radius: 19px;
+  border-radius: 18px;
   background:
     radial-gradient(100% 110% at 100% 0%, rgba(49, 112, 86, 0.13), transparent 50%),
-    rgba(7, 21, 15, 0.98);
+    rgba(5, 17, 12, 0.6);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    -20px 0 60px rgba(0, 0, 0, 0.4);
+    0 14px 30px rgba(0, 0, 0, 0.17);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transform: translateX(103%);
-  transition: transform 280ms var(--ease-out);
-}
-
-.side-panel.is-open {
-  transform: translateX(0);
 }
 
 .side-panel__head {
@@ -2444,7 +2391,7 @@ onBeforeUnmount(() => {
 }
 
 .side-panel__close {
-  display: inline-grid;
+  display: none;
   width: 29px;
   height: 29px;
 }
@@ -2716,14 +2663,7 @@ onBeforeUnmount(() => {
 }
 
 .side-backdrop {
-  position: fixed;
-  z-index: 50;
-  display: block;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  background: rgba(1, 8, 5, 0.68);
-  backdrop-filter: blur(5px);
+  display: none;
 }
 
 .settings-list {
@@ -2840,7 +2780,8 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1400px) {
   .table-layout {
-    --rail-w: 368px;
+    --rail-w: 392px;
+    --side-w: 190px;
     --rail-inline: 13px;
     gap: 11px;
     padding-right: 13px;
@@ -2848,7 +2789,7 @@ onBeforeUnmount(() => {
   }
 
   .market-tier {
-    grid-template-columns: 34px auto;
+    grid-template-columns: 34px minmax(0, 1fr);
     gap: 6px;
   }
 
@@ -2921,10 +2862,6 @@ onBeforeUnmount(() => {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-  }
-
-  .rail-subtitle {
-    display: none;
   }
 
   .rail-list :deep(.player-card) {
@@ -3189,10 +3126,6 @@ onBeforeUnmount(() => {
   .table-topbar__right .icon-button {
     width: 31px;
     height: 31px;
-  }
-
-  .topbar-activity {
-    display: none;
   }
 
   .table-layout {
