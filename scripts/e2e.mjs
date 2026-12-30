@@ -85,7 +85,7 @@ async function createPair(attempt) {
   const guestName = '苏小姐';
 
   await host.goto(BASE, { waitUntil: 'networkidle' });
-  await host.getByRole('button', { name: '开设一张牌桌' }).first().click();
+  await host.getByRole('button', { name: '开设牌桌' }).first().click();
   await host.locator('.modal-panel input').nth(0).fill(hostName);
   await host.locator('.modal-panel input').nth(1).fill('周五夜 · 老友局');
   await host.locator('.modal-panel .segmented__item').filter({ hasText: '2' }).first().click();
@@ -154,7 +154,8 @@ async function confirmTake(page) {
   const button = page.locator('.bank__confirm');
   await page.waitForTimeout(120);
   if (await button.isDisabled()) {
-    throw new Error(`Take button disabled: ${await page.locator('.bank__copy small').innerText()}`);
+    const prompt = await page.locator('.board__prompt').innerText().catch(() => '');
+    throw new Error(`Take button disabled: ${prompt}`);
   }
   await button.click();
   await turnPassed(page);
@@ -292,7 +293,7 @@ async function runScenario() {
   await waitForTurn([host, guest]);
   await reserveOne(host);
   await host.waitForFunction(
-    () => document.querySelector('.player-card.is-self .player-card__meta')?.textContent?.includes('留牌 1'),
+    () => document.querySelectorAll('.reserved-zone .gem-card-hit').length === 1,
     null,
     { timeout: 8000 },
   );

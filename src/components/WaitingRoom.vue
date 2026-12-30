@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Clock, Copy, Crown, Link2, Lock, Play, Plus, UserMinus, UserPlus, Users } from 'lucide-vue-next';
+import { Clock, Crown, Link2, Lock, Play, Plus, UserMinus, UserPlus, Users } from 'lucide-vue-next';
 import type { GameView } from '@shared/types';
 import BrandMark from './BrandMark.vue';
 import PlayerAvatar from './PlayerAvatar.vue';
@@ -22,7 +22,6 @@ const canStart = computed(() => props.state.players.length >= 2);
 const full = computed(() => props.state.players.length >= props.state.config.maxPlayers);
 const humanCount = computed(() => props.state.players.filter((player) => !player.isBot).length);
 const spacedCode = computed(() => props.state.id.split('').join(' '));
-const emptySeats = computed(() => Math.max(0, props.state.config.maxPlayers - props.state.players.length));
 const startHint = computed(() => {
   if (props.state.players.length < 2) return '至少需要 2 位玩家才能开始';
   if (isHost.value) return '可以开始了。';
@@ -32,11 +31,9 @@ const startHint = computed(() => {
 
 <template>
   <div class="waiting">
-    <div class="waiting__ambient" aria-hidden="true"></div>
     <div class="waiting__inner">
       <header class="waiting__head">
         <h1>{{ state.title }}</h1>
-        <p>牌桌已创建。等人到齐后，房主就可以开始。</p>
       </header>
 
       <section class="waiting__invite">
@@ -117,7 +114,6 @@ const startHint = computed(() => {
             <div class="wait-seat__empty">
               <span class="wait-seat__plus"><Plus :size="19" :stroke-width="1.5" aria-hidden="true" /></span>
               <b>空位</b>
-              <small>把链接发给朋友</small>
             </div>
           </template>
         </div>
@@ -126,8 +122,6 @@ const startHint = computed(() => {
       <section class="waiting__actions">
         <div class="waiting__action-copy">
           <p>{{ startHint }}</p>
-          <small v-if="isHost && !full">还可以邀请 {{ emptySeats }} 位朋友，或添加电脑对手。</small>
-          <small v-else-if="!isHost">开局后会自动进入牌桌。</small>
         </div>
         <div v-if="isHost" class="waiting__action-buttons">
           <button
@@ -150,10 +144,6 @@ const startHint = computed(() => {
         </div>
       </section>
 
-      <p class="waiting__note">
-        <Copy :size="11" :stroke-width="1.7" aria-hidden="true" />
-        房间码 {{ state.id }} · 最多 {{ state.config.maxPlayers }} 人 · 每位玩家最多预留 3 张卡牌
-      </p>
     </div>
   </div>
 </template>
@@ -163,9 +153,7 @@ const startHint = computed(() => {
   position: relative;
   min-height: calc(100dvh - 68px);
   overflow-y: auto;
-  background:
-    radial-gradient(900px 500px at 50% -5%, rgba(52, 125, 96, 0.17), transparent 60%),
-    radial-gradient(600px 400px at 5% 110%, rgba(126, 82, 36, 0.1), transparent 65%);
+  background: transparent;
 }
 
 .waiting__ambient {

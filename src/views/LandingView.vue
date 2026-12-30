@@ -3,12 +3,8 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router';
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
-  Clock,
-  Github,
   LoaderCircle,
-  Lock,
   RefreshCw,
   Search,
   Users,
@@ -28,7 +24,6 @@ import { notify } from '@/lib/toast';
 import type { RoomSummary, SessionInfo } from '@shared/types';
 
 const router = useRouter();
-const repoUrl = 'https://github.com/fdd77931-arch/jeweler-online';
 
 const rooms = ref<RoomSummary[]>([]);
 const roomsLoading = ref(true);
@@ -244,173 +239,72 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="landing">
-    <div class="landing__grain" aria-hidden="true"></div>
-    <div class="landing__ambient landing__ambient--one" aria-hidden="true"></div>
-    <div class="landing__ambient landing__ambient--two" aria-hidden="true"></div>
+    <nav class="landing__top" aria-label="页面导航">
+      <a v-if="rooms.length" href="#tables" class="landing__top-link">公开牌桌</a>
+      <button type="button" class="landing__top-link" @click="rulesOpen = true">玩法规则</button>
+    </nav>
 
-    <header class="landing-nav">
-      <a class="brand" href="#top" aria-label="宝石商人 首页">
-        <BrandMark :size="43" />
-        <span class="brand__copy">
-          <b>宝石商人</b>
-        </span>
-      </a>
-      <nav class="landing-nav__links" aria-label="主导航">
-        <a href="#tables">公开牌桌</a>
-        <button type="button" @click="rulesOpen = true">玩法规则</button>
-      </nav>
-      <div class="landing-nav__actions">
-        <a
-          class="icon-button landing-nav__github"
-          :href="repoUrl"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="在 GitHub 查看源代码"
-        >
-          <Github :size="18" :stroke-width="1.6" aria-hidden="true" />
-        </a>
+    <main class="entry">
+      <BrandMark :size="72" class="entry__mark" />
+      <h1 class="entry__title">宝石商人</h1>
+      <div class="entry__actions">
         <button
           v-if="lastSession"
           type="button"
-          class="resume-pill"
+          class="btn entry__btn entry__btn--primary"
           :aria-label="`继续房间 ${lastSession.roomId} 的牌局`"
           @click="resumeGame"
         >
-          <span class="resume-pill__dot"></span>
-          <span class="resume-pill__copy">
-            <small>继续牌局</small>
-            <b>{{ lastSession.roomId }}</b>
-          </span>
-          <ArrowUpRight :size="15" :stroke-width="1.7" aria-hidden="true" />
+          继续牌局
         </button>
-        <button v-else type="button" class="btn btn--ghost btn--sm" @click="openJoin()">输入房间码</button>
+        <button
+          type="button"
+          class="btn entry__btn"
+          :class="{ 'entry__btn--primary': !lastSession }"
+          @click="openCreate"
+        >
+          开设牌桌
+        </button>
+        <button type="button" class="btn entry__btn" @click="openJoin()">加入牌局</button>
       </div>
-    </header>
-
-    <main id="top">
-      <section class="intro">
-        <h1>宝石商人</h1>
-        <p class="intro__lead">
-          和朋友们在线玩一局：收集宝石、购买发展卡、邀请贵族，先到 15 分获胜。
-        </p>
-        <div class="intro__actions">
-          <button type="button" class="btn btn--primary btn--lg" @click="openCreate">
-            开设一张牌桌
-            <ArrowRight :size="17" :stroke-width="1.7" aria-hidden="true" />
-          </button>
-          <button type="button" class="btn btn--ghost btn--lg" @click="openJoin()">加入朋友的牌局</button>
-        </div>
-        <p class="intro__meta">2–4 人 · 不用注册 · 有房间码就能加入</p>
-        <button type="button" class="btn btn--ghost btn--sm intro__rules" @click="rulesOpen = true">玩法规则</button>
-      </section>
-
-      <section id="tables" class="tables-section">
-        <div class="section-heading">
-          <div>
-            <h2>公开牌桌</h2>
-          </div>
-          <button
-            type="button"
-            class="btn btn--quiet btn--sm refresh-button"
-            :disabled="roomsRefreshing"
-            @click="loadRooms()"
-          >
-            <RefreshCw
-              :size="14"
-              :stroke-width="1.7"
-              :class="{ 'is-spinning': roomsRefreshing }"
-              aria-hidden="true"
-            />
-            刷新
-          </button>
-        </div>
-
-        <div v-if="roomsError" class="lobby-error" role="status">
-          <span>没能加载牌桌列表，请稍后再试。</span>
-          <button type="button" class="btn btn--ghost btn--sm" @click="loadRooms()">重试</button>
-        </div>
-
-        <div v-if="roomsLoading" class="rooms-grid" aria-label="正在加载牌桌">
-          <div v-for="index in 3" :key="index" class="room-card room-card--skeleton">
-            <span class="skeleton skeleton--short"></span>
-            <span class="skeleton skeleton--title"></span>
-            <span class="skeleton skeleton--wide"></span>
-            <span class="skeleton skeleton--wide"></span>
-          </div>
-        </div>
-
-        <div v-else-if="rooms.length" class="rooms-grid">
-          <button
-            v-for="room in rooms"
-            :key="room.id"
-            type="button"
-            class="room-card"
-            :aria-label="`加入 ${room.title}，房主 ${room.hostName}，${room.playerCount}/${room.maxPlayers} 人，每回合 ${room.turnSeconds} 秒`"
-            @click="openJoin(room.id)"
-          >
-            <span class="room-card__top">
-              <span class="room-card__status"><i></i> 等待开局</span>
-              <span class="room-card__timer"><Clock :size="12" :stroke-width="1.7" aria-hidden="true" /> 每回合 {{ room.turnSeconds }} 秒</span>
-            </span>
-            <span class="room-card__title">{{ room.title }}</span>
-            <span class="room-card__host">
-              <span class="room-card__host-avatar">{{ Array.from(room.hostName)[0] }}</span>
-              房主 {{ room.hostName }}
-              <span class="room-card__host-code">#{{ room.id }}</span>
-            </span>
-            <span class="room-card__footer">
-              <span class="room-card__seats">
-                <span class="room-card__seats-dots" aria-hidden="true">
-                  <i
-                    v-for="seat in room.maxPlayers"
-                    :key="seat"
-                    :class="{ 'is-filled': seat <= room.playerCount }"
-                  ></i>
-                </span>
-                <b>{{ room.playerCount }}</b> / {{ room.maxPlayers }} 人
-              </span>
-              <span class="room-card__enter">
-                加入
-                <ArrowUpRight :size="15" :stroke-width="1.7" aria-hidden="true" />
-              </span>
-            </span>
-          </button>
-        </div>
-
-        <div v-else class="empty-saloon">
-          <span class="empty-saloon__mark"><BrandMark :size="54" /></span>
-          <div>
-            <h3>还没有公开牌桌</h3>
-            <p>开一张牌桌，再把链接发给朋友。</p>
-          </div>
-          <button type="button" class="btn btn--primary" @click="openCreate">
-            开设牌桌
-            <ArrowRight :size="16" :stroke-width="1.7" aria-hidden="true" />
-          </button>
-        </div>
-
-        <p class="tables-section__hint">
-          <Lock :size="12" :stroke-width="1.7" aria-hidden="true" />
-          这里只显示公开牌桌，每 6 秒刷新一次。私人牌桌需要用房间码加入。
-        </p>
-      </section>
-
     </main>
 
-    <footer class="landing-footer">
-      <div class="landing-footer__brand">
-        <BrandMark :size="36" />
-        <span>
-          <b>宝石商人</b>
-          <small>非官方爱好者重制</small>
-        </span>
+    <section v-if="rooms.length" id="tables" class="public-rooms" aria-label="公开牌桌">
+      <div class="public-rooms__head">
+        <h2>公开牌桌</h2>
+        <button
+          type="button"
+          class="public-rooms__refresh"
+          :disabled="roomsRefreshing"
+          aria-label="刷新公开牌桌"
+          title="刷新"
+          @click="loadRooms()"
+        >
+          <RefreshCw
+            :size="16"
+            :stroke-width="1.6"
+            :class="{ 'is-spinning': roomsRefreshing }"
+            aria-hidden="true"
+          />
+        </button>
       </div>
-      <p class="landing-footer__note">
-        向经典桌上游戏致敬。界面、规则引擎和实时服务均为原创实现。
-        <a :href="repoUrl" target="_blank" rel="noreferrer">源代码 <ArrowUpRight :size="11" aria-hidden="true" /></a>
-      </p>
-      <span class="landing-footer__copyright">© 2026 宝石商人</span>
-    </footer>
+      <div class="public-rooms__list">
+        <button
+          v-for="room in rooms"
+          :key="room.id"
+          type="button"
+          class="public-room"
+          :aria-label="`加入 ${room.title}，房主 ${room.hostName}，${room.playerCount}/${room.maxPlayers} 人`"
+          @click="openJoin(room.id)"
+        >
+          <span class="public-room__copy">
+            <b class="public-room__title">{{ room.title }}</b>
+            <span class="public-room__meta">房主 {{ room.hostName }} · {{ room.playerCount }}/{{ room.maxPlayers }} 人</span>
+          </span>
+          <span class="public-room__enter">加入</span>
+        </button>
+      </div>
+    </section>
 
     <ModalShell
       :open="rulesOpen"
@@ -2287,6 +2181,239 @@ onBeforeUnmount(() => {
 
   .code-row .btn {
     padding: 0 13px;
+  }
+}
+
+/* Minimal entry */
+.landing {
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #071811;
+}
+
+.landing__top {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 22px;
+  padding: 26px 34px;
+}
+
+.landing__top-link {
+  padding: 4px 0;
+  border: 0;
+  color: rgba(236, 222, 199, 0.62);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.landing__top-link:hover {
+  color: #f2e6d2;
+}
+
+.entry {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 76px 24px 48px;
+  text-align: center;
+}
+
+.entry__mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+}
+
+.entry__title {
+  margin: 0;
+  color: #f2e9db;
+  font-family: var(--font-cn-serif);
+  font-size: clamp(64px, 9vw, 112px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.entry__actions {
+  display: flex;
+  width: min(100%, 286px);
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.entry__btn {
+  width: 100%;
+  min-height: 52px;
+  overflow: visible;
+  border: 1px solid rgba(236, 218, 188, 0.2);
+  border-radius: 10px;
+  color: #f0e7d8;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: none;
+}
+
+.entry__btn:hover {
+  border-color: rgba(236, 218, 188, 0.36);
+  background: rgba(255, 255, 255, 0.06);
+  transform: none;
+}
+
+.entry__btn--primary {
+  border-color: transparent;
+  color: #142016;
+  background: #d9b678;
+}
+
+.entry__btn--primary:hover {
+  background: #e6c58b;
+}
+
+.entry__btn:active {
+  transform: translateY(1px);
+}
+
+.public-rooms {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 840px);
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.public-rooms__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.public-rooms__head h2 {
+  margin: 0;
+  color: #e8dcc6;
+  font-family: var(--font-cn-serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.public-rooms__refresh {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(236, 218, 188, 0.16);
+  border-radius: 50%;
+  color: rgba(236, 218, 188, 0.68);
+  background: transparent;
+  cursor: pointer;
+}
+
+.public-rooms__refresh:hover {
+  border-color: rgba(236, 218, 188, 0.34);
+  color: #f5ead8;
+}
+
+.public-rooms__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.public-room {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(236, 218, 188, 0.12);
+  border-radius: 12px;
+  color: #f0e6d5;
+  font: inherit;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+}
+
+.public-room:hover {
+  border-color: rgba(236, 218, 188, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.public-room__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.public-room__title {
+  overflow: hidden;
+  font-family: var(--font-cn-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.public-room__meta {
+  color: rgba(233, 218, 194, 0.5);
+  font-size: 12.5px;
+}
+
+.public-room__enter {
+  flex: none;
+  color: #dfbd84;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .landing__top {
+    gap: 16px;
+    padding: 20px 20px;
+  }
+
+  .landing__top-link {
+    font-size: 12px;
+  }
+
+  .entry {
+    padding: 86px 20px 40px;
+  }
+
+  .entry__mark {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+  }
+
+  .entry__actions {
+    max-width: 280px;
+    margin-top: 40px;
+  }
+
+  .public-rooms {
+    padding: 0 18px 48px;
   }
 }
 </style>

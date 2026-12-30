@@ -14,9 +14,6 @@ const props = defineProps<{
 const emit = defineEmits<{ inspect: [player: PlayerView] }>();
 const initial = computed(() => Array.from(props.player.name)[0] ?? '宾');
 const accent = computed(() => seatAccent(props.player.seat));
-const tokenCount = computed(() =>
-  Object.values(props.player.tokens).reduce((sum, count) => sum + count, 0),
-);
 const gems = computed(() =>
   TOKEN_ORDER.map((color) => {
     const bonus = color === 'gold' ? 0 : props.player.bonuses[color];
@@ -90,15 +87,6 @@ const gemsAria = computed(
           <b>{{ gem.total }}</b>
         </span>
       </span>
-      <span class="player-card__meta">
-        <span>手牌 {{ tokenCount }}</span>
-        <i></i>
-        <span>留牌 {{ player.reservedCount }}</span>
-        <i></i>
-        <span v-if="player.isBot">电脑</span>
-        <span v-else-if="!player.connected" class="player-card__offline-text">离线</span>
-        <span v-else>{{ active ? '行动中' : '在场' }}</span>
-      </span>
     </span>
   </button>
 </template>
@@ -109,38 +97,29 @@ const gemsAria = computed(
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 100px;
+  min-height: 86px;
   align-items: center;
   gap: 10px;
   overflow: hidden;
-  padding: 10px 14px 9px 15px;
+  padding: 9px 14px 8px 15px;
   border: 1px solid rgba(233, 215, 184, 0.09);
   border-radius: 14px;
   color: #f2eadc;
   font: inherit;
   text-align: left;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.045), transparent 58%),
-    rgba(7, 21, 16, 0.58);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 8px 18px rgba(0, 0, 0, 0.14);
+  background: #0a1b14;
   cursor: pointer;
   transition:
     border-color 180ms ease,
     background 180ms ease,
     transform 180ms ease;
-  backdrop-filter: blur(12px);
   appearance: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .player-card:hover {
   border-color: rgba(228, 192, 132, 0.28);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.065), transparent 58%),
-    rgba(9, 27, 20, 0.72);
-  transform: translateX(2px);
+  background: #0d2118;
 }
 
 .player-card:focus-visible {
@@ -150,14 +129,7 @@ const gemsAria = computed(
 
 .player-card.is-active {
   border-color: color-mix(in srgb, var(--seat-accent) 60%, #f3dfb9 15%);
-  background:
-    radial-gradient(110% 150% at 0% 0%, color-mix(in srgb, var(--seat-accent) 16%, transparent), transparent 60%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.075), transparent 62%),
-    rgba(12, 33, 25, 0.82);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 10px 24px rgba(0, 0, 0, 0.22),
-    0 0 0 1px color-mix(in srgb, var(--seat-accent) 16%, transparent);
+  background: #0e241a;
 }
 
 .player-card.is-offline {
@@ -177,7 +149,6 @@ const gemsAria = computed(
 
 .player-card.is-active .player-card__accent {
   opacity: 1;
-  box-shadow: 0 0 12px var(--seat-accent);
 }
 
 .player-card__avatar {

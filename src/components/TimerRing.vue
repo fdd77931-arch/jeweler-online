@@ -65,10 +65,6 @@ const label = computed(() => {
       </svg>
       <span class="timer-ring__seconds">{{ seconds }}</span>
     </div>
-    <img class="timer-ring__hourglass" src="/art/ui/hourglass.webp" alt="" draggable="false" />
-    <div class="timer-ring__copy">
-      <strong class="timer-ring__label">{{ label }}</strong>
-    </div>
   </div>
 </template>
 

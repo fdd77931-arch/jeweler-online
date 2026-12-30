@@ -12,7 +12,6 @@ import {
   Lock,
   LogOut,
   MessageCircle,
-  Plus,
   Send,
   Settings,
   Sparkles,
@@ -106,8 +105,8 @@ const boardPrompt = computed(() => {
   if (!online.value) return '正在重新连接…';
   if (pendingForMe.value?.type === 'discard') return '请先归还多余的宝石';
   if (pendingForMe.value?.type === 'noble') return '请选择一位贵族';
-  if (myTurn.value) return '轮到你了，请选择行动';
-  return `等待 ${currentPlayer.value?.name ?? '其他玩家'} 行动`;
+  if (myTurn.value) return '轮到你了';
+  return `等待 ${currentPlayer.value?.name ?? '其他玩家'}`;
 });
 const pendingNobles = computed(() => {
   if (!state.value || pendingForMe.value?.type !== 'noble') return [];
@@ -162,7 +161,6 @@ const chatVisible = computed(
 
 const marketOrder = [3, 2, 1] as const;
 const marketSlots = [0, 1, 2, 3] as const;
-const TIER_NAMES: Record<1 | 2 | 3, string> = { 1: '初阶', 2: '名家', 3: '传奇' };
 
 const gemSelection = reactive<Record<GemColor, number>>({
   white: 0,
@@ -215,17 +213,8 @@ const gemValidation = computed<{ valid: boolean; message: string }>(() => {
   }
   return { valid: false, message: '再选两种不同颜色，或取消后改为同色 2 枚' };
 });
-const bankHint = computed(() => {
-  if (!online.value || blockedReason.value) return blockedReason.value || '正在连接牌桌…';
-  if (!canAct.value && selectedGemTotal.value === 0) return blockedReason.value;
-  return gemValidation.value.message;
-});
 const selectionHeld = computed(() =>
   GEM_ORDER.some((color) => gemSelection[color] > 0),
-);
-
-const emptyReservedSlots = computed(() =>
-  Math.max(0, MAX_RESERVED - (me.value?.reservedCount ?? 0)),
 );
 
 function seatFor(playerId: string): number {
@@ -814,11 +803,6 @@ onBeforeUnmount(() => {
       <template v-else>
         <main class="table-layout">
           <aside class="players-rail">
-            <div class="rail-heading">
-              <span class="eyebrow eyebrow--plain">玩家</span>
-              <small>{{ state.players.length }} 人</small>
-            </div>
-            <p class="rail-legend">宝石数字 = 永久奖励 + 手牌</p>
             <div class="rail-list">
               <PlayerCard
                 v-for="player in state.players"
@@ -829,10 +813,6 @@ onBeforeUnmount(() => {
                 @inspect="inspectPlayer"
               />
             </div>
-            <div class="rail-note">
-              <span class="rail-note__line"></span>
-              <p>点一位玩家，查看奖励、贵族和留牌。</p>
-            </div>
           </aside>
 
           <section class="board">
@@ -840,24 +820,11 @@ onBeforeUnmount(() => {
               <div class="board__prompt-wrap">
                 <p class="board__prompt" :class="{ 'is-mine': canAct }">{{ boardPrompt }}</p>
               </div>
-              <div class="board__round">
-                <span>轮次</span>
-                <b>{{ state.round }}</b>
-              </div>
             </header>
-
-            <div class="board__objective" role="note">
-              <span class="board__objective-main">
-                <Trophy :size="15" :stroke-width="1.6" aria-hidden="true" />
-                获胜条件：率先达到 <b>15 声望</b>
-              </span>
-              <span class="board__objective-note">同分时，发展卡更少者获胜</span>
-            </div>
 
             <section class="nobles">
               <div class="section-label">
-                <span><img class="section-art-icon" src="/art/ui/crown.webp" alt="" draggable="false" /> 贵族</span>
-                <small>满足任意一位的条件即可获得 · 每位 3 分</small>
+                <span>贵族</span>
               </div>
               <div class="nobles__row">
                 <NobleCard
@@ -872,10 +839,6 @@ onBeforeUnmount(() => {
 
             <section class="market" aria-label="发展卡市场">
               <div v-for="tier in marketOrder" :key="tier" class="market-tier">
-                <div class="market-tier__sign" :class="`market-tier__sign--${tier}`">
-                  <b>{{ ROMAN[tier] }}</b>
-                  <span>{{ TIER_NAMES[tier] }}</span>
-                </div>
                 <div class="market-tier__cards">
                   <button
                     type="button"
@@ -888,10 +851,7 @@ onBeforeUnmount(() => {
                     <span class="deck-tile__stack deck-tile__stack--back" aria-hidden="true"></span>
                     <span class="deck-tile__stack deck-tile__stack--mid" aria-hidden="true"></span>
                     <span class="deck-tile__cover">
-                      <BrandMark class="deck-tile__crest" :size="25" />
                       <span class="deck-tile__roman">{{ ROMAN[tier] }}</span>
-                      <span class="deck-tile__label">{{ state.deckCounts[tier] > 0 ? '秘密预留' : '牌堆已空' }}</span>
-                      <span class="deck-tile__count">余 {{ state.deckCounts[tier] }} 张</span>
                     </span>
                   </button>
                   <template v-for="slot in marketSlots" :key="slot">
@@ -900,20 +860,14 @@ onBeforeUnmount(() => {
                       :card="state.market[tier][slot]"
                       @click="openMarketCard(state.market[tier][slot])"
                     />
-                    <div v-else class="market-empty" aria-label="此位置已售罄">
-                      <span>已售罄</span>
-                    </div>
+                    <div v-else class="market-empty" aria-label="此位置已售罄"></div>
                   </template>
                 </div>
               </div>
             </section>
 
             <div class="board__bottom">
-            <section v-if="me" class="reserved-zone">
-              <div class="section-label section-label--inline">
-                <span><img class="section-art-icon" src="/art/ui/pouch.webp" alt="" draggable="false" /> 我的留牌</span>
-                <small>{{ me.reservedCount }} / 3{{ me.reservedCount >= 3 ? ' · 留牌位已满' : ' · 点击查看或购买' }}</small>
-              </div>
+            <section v-if="me && me.reserved.length" class="reserved-zone" aria-label="我的留牌">
               <div class="reserved-zone__cards">
                 <GameCard
                   v-for="card in me.reserved"
@@ -922,10 +876,6 @@ onBeforeUnmount(() => {
                   mini
                   @click="openReservedCard(card)"
                 />
-                <span v-for="index in emptyReservedSlots" :key="`empty-${index}`" class="reserved-empty">
-                  <span><Plus :size="13" :stroke-width="1.5" aria-hidden="true" /></span>
-                  留牌空位
-                </span>
               </div>
             </section>
 
@@ -933,7 +883,6 @@ onBeforeUnmount(() => {
               <div class="bank__head">
                 <div class="bank__copy">
                   <span class="bank__title">宝石银行</span>
-                  <small :class="{ 'is-invalid': selectedGemTotal > 0 && !gemValidation.valid }">{{ bankHint }}</small>
                 </div>
                 <div class="bank__actions">
                   <button
@@ -990,7 +939,7 @@ onBeforeUnmount(() => {
                     <GemIcon color="gold" :size="32" :muted="state.bank.gold === 0" />
                     <b>{{ state.bank.gold }}</b>
                   </span>
-                  <span class="bank-token__name">黄金 <i>万能</i></span>
+                  <span class="bank-token__name">黄金</span>
                 </div>
               </div>
             </section>
@@ -1277,10 +1226,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .table-view {
   min-height: 100dvh;
-  background:
-    linear-gradient(180deg, rgba(7, 19, 14, 0.72), rgba(5, 14, 10, 0.88)),
-    radial-gradient(1100px 600px at 70% -10%, rgba(34, 93, 70, 0.2), transparent 60%),
-    url('/art/backgrounds/table.webp') center / cover no-repeat;
+  background: #06130e;
 }
 
 .table-loading,
@@ -1366,10 +1312,7 @@ onBeforeUnmount(() => {
   gap: 16px;
   padding: 0 22px;
   border-bottom: 1px solid rgba(230, 204, 160, 0.1);
-  background: rgba(5, 17, 12, 0.72);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #06130e;
 }
 
 .table-topbar__left {
@@ -1390,8 +1333,8 @@ onBeforeUnmount(() => {
 .table-topbar__room > b {
   overflow: hidden;
   color: #f1e5d2;
-  font-family: var(--font-cn-serif);
-  font-size: 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.025em;
   text-overflow: ellipsis;
@@ -1521,17 +1464,17 @@ onBeforeUnmount(() => {
 }
 
 .table-layout {
-  --rail-w: 408px;
-  --side-w: 204px;
-  --rail-inline: 18px;
-  --market-card-w: clamp(92px, min(7.9vw, 11.5vh), 128px);
+  --rail-w: 380px;
+  --side-w: 190px;
+  --rail-inline: 14px;
+  --market-card-w: clamp(96px, min(10.4vw, 14vh), 152px);
   --noble-tile-size: clamp(92px, min(7.8vw, 10.6vh), 112px);
   display: grid;
   min-height: 0;
   flex: 1;
   grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--side-w);
-  gap: 13px;
-  padding: 12px 18px 17px;
+  gap: 10px;
+  padding: 10px 14px 14px;
 }
 
 .players-rail {
@@ -1604,9 +1547,9 @@ onBeforeUnmount(() => {
   min-width: 0;
   min-height: 0;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
   overflow-y: auto;
-  padding: 1px 4px 8px 2px;
+  padding: 1px 4px 6px 2px;
   scrollbar-color: rgba(224, 188, 126, 0.28) transparent;
   scrollbar-width: thin;
 }
@@ -1632,17 +1575,16 @@ onBeforeUnmount(() => {
 }
 
 .board__prompt {
-  color: rgba(243, 230, 209, 0.8);
-  font-family: var(--font-cn-serif);
-  font-size: 21px;
+  color: rgba(243, 230, 209, 0.82);
+  font-family: var(--font-sans);
+  font-size: 19px;
   font-weight: 600;
-  letter-spacing: 0.015em;
+  letter-spacing: 0;
   line-height: 1.3;
 }
 
 .board__prompt.is-mine {
   color: #f0d19e;
-  text-shadow: 0 0 28px rgba(222, 176, 102, 0.18);
 }
 
 .board__round {
@@ -1781,14 +1723,14 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   flex: none;
-  gap: 8px;
+  gap: 6px;
 }
 
 .market-tier {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  gap: 8px;
+  gap: 0;
 }
 
 .market-tier__sign {
@@ -1836,7 +1778,7 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(5, var(--market-card-w));
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -1899,13 +1841,12 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3.4cqw;
+  gap: 2.8cqw;
   padding: 5cqw 4cqw;
   color: #efd5a6;
   text-align: center;
   background:
-    linear-gradient(180deg, rgba(4, 14, 10, 0.7) 0%, rgba(4, 14, 10, 0.08) 32%, rgba(4, 14, 10, 0.18) 60%, rgba(4, 14, 10, 0.84) 100%),
-    radial-gradient(ellipse at 50% 45%, rgba(3, 10, 7, 0.72) 0%, rgba(3, 10, 7, 0.28) 38%, transparent 68%),
+    linear-gradient(180deg, rgba(4, 14, 10, 0.16) 0%, transparent 24%, transparent 56%, rgba(4, 14, 10, 0.82) 100%),
     var(--deck-art) center / 100% 100% no-repeat;
   box-shadow:
     inset 0 0 0 5px rgba(4, 16, 11, 0.32),
@@ -1938,6 +1879,7 @@ onBeforeUnmount(() => {
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 0.8;
+  text-shadow: 0 0.08em 0.22em rgba(0, 0, 0, 0.55);
 }
 
 .deck-tile__label {
@@ -1957,6 +1899,7 @@ onBeforeUnmount(() => {
   font-weight: 550;
   letter-spacing: 0.07em;
   white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .deck-tile.is-empty {
@@ -2061,14 +2004,8 @@ onBeforeUnmount(() => {
   flex: none;
   padding: 10px 12px 11px;
   border: 1px solid rgba(229, 199, 149, 0.14);
-  border-radius: 16px;
-  background:
-    radial-gradient(100% 140% at 100% 0%, rgba(48, 113, 86, 0.15), transparent 52%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent 48%),
-    rgba(4, 16, 11, 0.96);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 18px 38px rgba(0, 0, 0, 0.38);
+  border-radius: 14px;
+  background: #08170f;
 }
 
 .bank__head {
@@ -2300,15 +2237,8 @@ onBeforeUnmount(() => {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid rgba(231, 203, 156, 0.12);
-  border-radius: 18px;
-  background:
-    radial-gradient(100% 110% at 100% 0%, rgba(49, 112, 86, 0.13), transparent 50%),
-    rgba(5, 17, 12, 0.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 14px 30px rgba(0, 0, 0, 0.17);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-radius: 14px;
+  background: #08170f;
 }
 
 .side-panel__head {
@@ -2774,17 +2704,17 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1400px) {
   .table-layout {
-    --rail-w: 392px;
-    --side-w: 190px;
-    --rail-inline: 13px;
-    gap: 11px;
-    padding-right: 13px;
-    padding-left: 13px;
+    --rail-w: 350px;
+    --side-w: 178px;
+    --rail-inline: 12px;
+    gap: 9px;
+    padding-right: 12px;
+    padding-left: 12px;
   }
 
   .market-tier {
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
   .market-tier__cards {
@@ -2792,11 +2722,23 @@ onBeforeUnmount(() => {
   }
 
   .market {
-    gap: 7px;
+    gap: 5px;
   }
 
   .nobles__row {
     gap: 7px;
+  }
+}
+
+@media (min-width: 1161px) and (min-height: 980px) {
+  .table-layout {
+    --market-card-w: clamp(112px, min(10.5vw, 15vh), 160px);
+  }
+}
+
+@media (min-width: 1161px) and (max-height: 850px) {
+  .table-layout {
+    --market-card-w: clamp(88px, min(9.5vw, 12.8vh), 112px);
   }
 }
 
@@ -3025,6 +2967,7 @@ onBeforeUnmount(() => {
 
   .market-tier__cards {
     display: flex;
+    justify-content: flex-start;
     gap: 7px;
     margin: -2px -2px -5px;
     padding: 2px 2px 5px;
@@ -3040,7 +2983,7 @@ onBeforeUnmount(() => {
   }
 
   .market-tier__cards > * {
-    flex: 0 0 126px;
+    flex: 0 0 156px;
     scroll-snap-align: start;
   }
 
@@ -3050,7 +2993,7 @@ onBeforeUnmount(() => {
   }
 
   .market {
-    gap: 9px;
+    gap: 7px;
   }
 
   .reserved-zone__cards {
