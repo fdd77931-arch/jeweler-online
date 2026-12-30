@@ -68,7 +68,7 @@
 
 ### 界面与可访问性
 
-- 界面风格：墨绿色与金色、写实宝石和大幅卡面插画。首页只保留「宝石商人」标题、必要的继续 / 开桌 / 加入按钮与规则入口；公开牌桌在有房间时从右上角进入；不再使用大幅封面。
+- 界面风格：墨绿色与金色、写实宝石和大幅卡面插画。入口页使用《宝石商人》完整封面作为主视觉，下方只保留继续 / 开桌 / 加入按钮与规则、公开牌桌入口；不再堆叠说明文字。
 - **发展卡牌面**：发展卡采用约 63.5 × 88 mm 的竖版比例，贵族采用方形版式；15 张发展卡使用项目专用 AI 原创插画，10 位贵族使用 The Met Open Access 的公版肖像。左上角是声望点数，右上角是永久奖励宝石，左下角是竖排圆形费用筹码，双金线细框与右下角的三枚菱形标记区分等级。
 - **三款竖版卡背**：一级、二级、三级牌堆分别使用墨绿罗盘、深蓝浑天仪与酒红太阳金线卡背；牌堆只保留等级标识，点击即可秘密预留。
 - **牌桌信息层级**：对局中只保留当前回合提示、贵族、市场、留牌与必要操作；费用数字、奖励宝石、贵族条件、银行数量与左侧玩家宝石均已放大，玩家分数与宝石分行排布，避免挤压和重叠。
@@ -78,7 +78,7 @@
 - 卡牌详情会实时拆解费用：哪些用奖励抵扣、哪些用彩色宝石支付、哪些用黄金补足；宝石不足时会明确说明差多少，并标注牌面画作的标题与来源。
 - 桌面端三栏牌桌采用「玩家栏、主牌桌、窄动态栏」：玩家栏 350–380px，动态 / 闲谈栏 178–190px；1440 × 1000 下市场发展卡放大到约 150px（旧版约 114px）。宝石银行固定在玩家栏底部，页面无需向下滚动即可直接看到银行余量。
 - 平板与手机端自动切换为横向玩家栏、可横向滑动的贵族和卡牌行、侧滑面板；牌堆卡背始终保留在卡牌行开头，桌面端的固定银行恢复为牌桌底部区域。
-- 美术资源随站点打包：发展卡、宝石、卡背与规则按钮图标为项目专用 AI 生成素材；首页 / 牌桌背景、皇冠、沙漏与留牌袋图标保留在资源目录，但当前界面未使用。贵族肖像为 The Met Open Access 公版作品；品牌标识、卡框与界面样式由 SVG / CSS 绘制。完整来源记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
+- 美术资源随站点打包：发展卡、宝石、卡背、网页封面与规则按钮图标为项目专用 AI 生成素材；封面由本项目三张发展卡、宝石和牌桌背景素材排版制作，其余首页 / 牌桌背景、皇冠、沙漏与留牌袋图标保留在资源目录，当前界面未使用。贵族肖像为 The Met Open Access 公版作品；品牌标识、卡框与界面样式由 SVG / CSS 绘制。完整来源记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
 - 音效由 Web Audio 合成，无外链资源；可在设置中关闭，动效偏好同样会保存。
 - 完整中文规则说明、清晰的倒计时与紧急状态提示、键盘焦点样式、`prefers-reduced-motion` 与减少动效选项。
 - 响应头包含 CSP、`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy` 等基础安全设置。
@@ -209,7 +209,7 @@ jeweler-online/
 │  ├─ gems/round/               # 6 种圆形宝石图标（银行、费用、玩家栏）
 │  ├─ gems/facet/               # 6 种切面宝石图标（发展卡奖励徽章）
 │  ├─ backs/                    # 三款竖版卡背（罗盘 / 浑天仪 / 太阳）
-│  ├─ backgrounds/              # 保留的首页 / 牌桌背景（当前界面未使用）
+│  ├─ backgrounds/              # 入口页封面 cover.webp；其余背景保留备用
 │  ├─ ui/                       # 卷轴规则图标；皇冠、沙漏、留牌袋保留备用
 │  └─ CREDITS.md                # AI 素材说明与 The Met 贵族肖像来源
 ├─ shared/
@@ -235,7 +235,7 @@ jeweler-online/
 - 经典卡牌与贵族数值来自公开数据集 [TheGoldenChicken/splendor](https://github.com/TheGoldenChicken/splendor)，经由 [CalvinNeo/OpenBoardGame](https://github.com/CalvinNeo/OpenBoardGame) 的 `game/splendor_data.py` 可验证，完整数据保存在 [`shared/cards.ts`](shared/cards.ts)。
 - 品牌名「Maison Jade / 宝石商人」、界面构图与文案均为本项目原创。官方 Splendor 参考图只用于确认竖卡、方形贵族和四角信息层级，没有把官方插画、Logo 或牌面直接用于游戏。
 - 发展卡的 15 幅画作为本项目专用 AI 生成原创插画，不来自官方 Splendor 产品、规则书或第三方美术库；它们经过裁切、缩放与界面压缩，记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
-- 宝石、卡背、保留的首页 / 牌桌背景与部分界面图标同样为本项目专用 AI 生成素材，由项目作者另行生成；不来自官方 Splendor 产品或第三方美术库，记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
+- 宝石、卡背、网页封面与部分界面图标同样为本项目专用 AI 生成素材，由项目作者另行生成；不来自官方 Splendor 产品或第三方美术库，记录见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
 - 贵族的 10 幅肖像来自 [The Metropolitan Museum of Art Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)，为公版作品；在本项目中经过裁切、缩放与界面调色，完整署名与馆藏链接见 [`public/art/CREDITS.md`](public/art/CREDITS.md)。
 
 ## 致谢与许可

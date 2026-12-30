@@ -56,7 +56,8 @@
 | `gems/round/` | `white` `blue` `green` `red` `black` `gold` | 宝石银行、玩家宝石栏、发展卡费用圆币、贵族需求、支付明细 | 256 × 256 透明 WebP |
 | `gems/facet/` | `white` `blue` `green` `red` `black` `gold` | 发展卡右上角的永久奖励圆徽 | 256 × 256 透明 WebP |
 | `backs/` | `compass` `sphere` `sun` | 一级、二级、三级牌堆的卡背与秘密预留弹窗 | 480 × 722 WebP |
-| `backgrounds/` | `table` | 原牌桌背景（当前界面改用纯色底，文件保留） | 1599 × 900 WebP |
+| `backgrounds/` | `table` | 原牌桌背景（当前游戏内改用纯色底；同时作为网页封面的合成底图） | 1599 × 900 WebP |
+| `backgrounds/` | `cover` | 入口页主视觉；由本项目三张发展卡（`green-3`、`white-2`、`blue-3`）、宝石与 `table` 背景排版制作 | 1600 × 1000 WebP |
 | `backgrounds/` | `hero` | 海港露台主视觉（当前首页未使用，文件保留） | 1599 × 900 WebP |
 | `ui/` | `scroll` | 牌桌右上角的玩法规则按钮图标 | 256 × 256 透明 WebP |
 | `ui/` | `crown` `hourglass` `pouch` | 当前界面未使用，文件保留备用 | 256 × 256 透明 WebP |

@@ -9,7 +9,6 @@ import {
   Search,
   Users,
 } from 'lucide-vue-next';
-import BrandMark from '@/components/BrandMark.vue';
 import GameRules from '@/components/GameRules.vue';
 import ModalShell from '@/components/ModalShell.vue';
 import { ApiRequestError, createRoom, fetchRooms, joinRoom, previewRoom, type RoomPreview } from '@/lib/api';
@@ -239,33 +238,42 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="landing">
-    <nav class="landing__top" aria-label="页面导航">
-      <a v-if="rooms.length" href="#tables" class="landing__top-link">公开牌桌</a>
-      <button type="button" class="landing__top-link" @click="rulesOpen = true">玩法规则</button>
-    </nav>
-
     <main class="entry">
-      <BrandMark :size="72" class="entry__mark" />
-      <h1 class="entry__title">宝石商人</h1>
-      <div class="entry__actions">
-        <button
-          v-if="lastSession"
-          type="button"
-          class="btn entry__btn entry__btn--primary"
-          :aria-label="`继续房间 ${lastSession.roomId} 的牌局`"
-          @click="resumeGame"
-        >
-          继续牌局
-        </button>
-        <button
-          type="button"
-          class="btn entry__btn"
-          :class="{ 'entry__btn--primary': !lastSession }"
-          @click="openCreate"
-        >
-          开设牌桌
-        </button>
-        <button type="button" class="btn entry__btn" @click="openJoin()">加入牌局</button>
+      <h1 class="entry__sr">宝石商人</h1>
+      <img
+        class="entry__cover"
+        src="/art/backgrounds/cover.webp"
+        width="1600"
+        height="1000"
+        alt="宝石商人封面：三张发展卡扇形叠放，前景是一颗钻石与彩色宝石"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="entry__bar">
+        <div class="entry__actions">
+          <button
+            v-if="lastSession"
+            type="button"
+            class="btn entry__btn entry__btn--primary"
+            :aria-label="`继续房间 ${lastSession.roomId} 的牌局`"
+            @click="resumeGame"
+          >
+            继续牌局
+          </button>
+          <button
+            type="button"
+            class="btn entry__btn"
+            :class="{ 'entry__btn--primary': !lastSession }"
+            @click="openCreate"
+          >
+            开设牌桌
+          </button>
+          <button type="button" class="btn entry__btn" @click="openJoin()">加入牌局</button>
+        </div>
+        <nav class="entry__links" aria-label="更多">
+          <button type="button" class="entry__link" @click="rulesOpen = true">玩法规则</button>
+          <a v-if="rooms.length" href="#tables" class="entry__link">公开牌桌</a>
+        </nav>
       </div>
     </main>
 
@@ -2184,39 +2192,11 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Minimal entry */
+/* Cover entry */
 .landing {
   overflow-x: hidden;
   overflow-y: auto;
-  background: #071811;
-}
-
-.landing__top {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  right: 0;
-  display: flex;
-  gap: 22px;
-  padding: 26px 34px;
-}
-
-.landing__top-link {
-  padding: 4px 0;
-  border: 0;
-  color: rgba(236, 222, 199, 0.62);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 550;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  background: none;
-  cursor: pointer;
-  transition: color 160ms ease;
-}
-
-.landing__top-link:hover {
-  color: #f2e6d2;
+  background: #001111;
 }
 
 .entry {
@@ -2227,38 +2207,56 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 76px 24px 48px;
+  padding: 0;
   text-align: center;
 }
 
-.entry__mark {
-  width: 76px;
-  height: 76px;
-  margin-bottom: 22px;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+.entry__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0 0 0 0);
 }
 
-.entry__title {
-  margin: 0;
-  color: #f2e9db;
-  font-family: var(--font-cn-serif);
-  font-size: clamp(64px, 9vw, 112px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1;
+.entry__cover {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.26);
+}
+
+.entry__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  width: 100%;
+  padding: 14px 24px 16px;
 }
 
 .entry__actions {
   display: flex;
-  width: min(100%, 286px);
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  margin-top: 0;
 }
 
 .entry__btn {
-  width: 100%;
-  min-height: 52px;
+  width: auto;
+  min-width: 154px;
+  min-height: 46px;
+  padding: 0 24px;
   overflow: visible;
   border: 1px solid rgba(236, 218, 188, 0.2);
   border-radius: 10px;
@@ -2288,6 +2286,30 @@ onBeforeUnmount(() => {
 
 .entry__btn:active {
   transform: translateY(1px);
+}
+
+.entry__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.entry__link {
+  padding: 4px 0;
+  border: 0;
+  color: rgba(236, 222, 199, 0.62);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.entry__link:hover {
+  color: #f2e6d2;
 }
 
 .public-rooms {
@@ -2388,28 +2410,20 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 700px) {
-  .landing__top {
-    gap: 16px;
-    padding: 20px 20px;
-  }
-
-  .landing__top-link {
-    font-size: 12px;
-  }
-
-  .entry {
-    padding: 86px 20px 40px;
-  }
-
-  .entry__mark {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 18px;
+  .entry__bar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 20px 18px;
   }
 
   .entry__actions {
+    flex-direction: column;
+    width: 100%;
     max-width: 280px;
-    margin-top: 40px;
+  }
+
+  .entry__btn {
+    width: 100%;
   }
 
   .public-rooms {
